@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suzana Ferreira — Group Product Manager | Data & AI</title>
+    <meta name="description" content="Portfolio profissional de Suzana Ferreira — Group Product Manager especialista em Data & AI, Transformacao Digital e Gestao de Produtos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============ RESET & BASE ============ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: rgba(59, 130, 246, 0.3);
+            color: #e2e8f0;
+        }
+
+        a {
+            color: #3b82f6;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #60a5fa;
+        }
+
+        /* ============ LAYOUT ============ */
+        .wrapper {
+            display: flex;
+            max-width: 1280px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            position: sticky;
+            top: 0;
+            width: 420px;
+            min-width: 420px;
+            height: 100vh;
+            padding: 80px 48px 48px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+            border: 3px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar .title {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #3b82f6;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .sidebar .location {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sidebar .location svg {
+            width: 14px;
+            height: 14px;
+            fill: #94a3b8;
+        }
+
+        /* NAV */
+        .sidebar nav {
+            margin-top: 48px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav li {
+            margin-bottom: 4px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #64748b;
+            transition: color 0.2s ease;
+        }
+
+        .sidebar nav a .nav-line {
+            display: inline-block;
+            width: 32px;
+            height: 1px;
+            background: #64748b;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: #e2e8f0;
+        }
+
+        .sidebar nav a:hover .nav-line,
+        .sidebar nav a.active .nav-line {
+            width: 64px;
+            background: #e2e8f0;
+        }
+
+        /* SOCIAL */
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: auto;
+            padding-top: 40px;
+        }
+
+        .social-links a {
+            color: #64748b;
+            transition: color 0.2s ease, transform 0.2s ease;
+            display: flex;
+        }
+
+        .social-links a:hover {
+            color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .social-links a svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .content {
+            flex: 1;
+            padding: 80px 48px 120px 48px;
+            max-width: 860px;
+        }
+
+        section {
+            margin-bottom: 96px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #3b82f6;
+            margin-bottom: 32px;
+            display: none; /* hidden on desktop, shown on mobile */
+        }
+
+        /* ============ SOBRE ============ */
+        .about-text {
+            font-size: 1rem;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .about-text strong {
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .highlight-stat {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        /* ============ EXPERIENCE CARDS ============ */
+        .exp-card {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 16px;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            margin-bottom: 8px;
+        }
+
+        .exp-card:hover {
+            background: rgba(30, 41, 59, 0.5);
+            border-color: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+        }
+
+        .exp-date {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #64748b;
+            padding-top: 4px;
+            white-space: nowrap;
+        }
+
+        .exp-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .exp-body h3 a {
+            color: #e2e8f0;
+            transition: color 0.2s ease;
+        }
+
+        .exp-body h3 a:hover {
+            color: #3b82f6;
+        }
+
+        .exp-body .exp-company {
+            font-size: 0.875rem;
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .exp-body .exp-client {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .exp-body p {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        .exp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 9999px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ============ EDUCATION ============ */
+        .edu-card {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 16px;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            margin-bottom: 8px;
+        }
+
+        .edu-card:hover {
+            background: rgba(30, 41, 59, 0.5);
+            border-color: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+        }
+
+        .edu-date {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #64748b;
+            padding-top: 4px;
+        }
+
+        .edu-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .edu-body .edu-school {
+            font-size: 0.875rem;
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .edu-body p {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* ============ CERTIFICATIONS ============ */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .cert-item {
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .cert-item:hover {
+            background: rgba(30, 41, 59, 0.7);
+            border-color: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+        }
+
+        .cert-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .cert-item p {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* ============ SKILLS ============ */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #334155;
+            border-radius: 9999px;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        /* ============ LANGUAGES ============ */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .lang-item {
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            text-align: center;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .lang-item:hover {
+            background: rgba(30, 41, 59, 0.7);
+            border-color: #334155;
+            transform: translateY(-2px);
+        }
+
+        .lang-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .lang-item p {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* ============ CONTACT ============ */
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            color: #94a3b8;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .contact-link:hover {
+            color: #3b82f6;
+            transform: translateX(4px);
+        }
+
+        .contact-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        /* ============ FADE-IN ANIMATION ============ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ CURSOR GLOW (subtle) ============ */
+        .glow-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            transition: background 0.15s ease;
+        }
+
+        /* ============ FOOTER ============ */
+        .footer-note {
+            margin-top: 96px;
+            font-size: 0.8rem;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .footer-note a {
+            color: #64748b;
+        }
+
+        .footer-note a:hover {
+            color: #3b82f6;
+        }
+
+        /* ============ MOBILE HAMBURGER ============ */
+        .mobile-header {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #e2e8f0;
+            margin: 5px 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .mobile-nav-overlay {
+            display: none;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1024px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-width: unset;
+                height: auto;
+                padding: 48px 24px 32px;
+            }
+
+            .sidebar nav {
+                display: none;
+            }
+
+            .content {
+                padding: 32px 24px 80px;
+                max-width: 100%;
+            }
+
+            .section-label {
+                display: block;
+            }
+
+            .exp-card,
+            .edu-card {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lang-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile header */
+            .mobile-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                background: rgba(15, 23, 42, 0.9);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                padding: 16px 24px;
+                z-index: 100;
+                border-bottom: 1px solid #1e293b;
+            }
+
+            .mobile-header .mobile-name {
+                font-size: 1rem;
+                font-weight: 600;
+                color: #e2e8f0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .mobile-nav-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                z-index: 200;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+
+            .mobile-nav-overlay.open {
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .mobile-nav-overlay nav ul {
+                list-style: none;
+                text-align: center;
+            }
+
+            .mobile-nav-overlay nav li {
+                margin-bottom: 24px;
+            }
+
+            .mobile-nav-overlay nav a {
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #94a3b8;
+                transition: color 0.2s ease;
+            }
+
+            .mobile-nav-overlay nav a:hover {
+                color: #e2e8f0;
+            }
+
+            .mobile-nav-close {
+                position: absolute;
+                top: 20px;
+                right: 24px;
+                background: none;
+                border: none;
+                color: #e2e8f0;
+                font-size: 2rem;
+                cursor: pointer;
+                line-height: 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .sidebar {
+                padding: 32px 20px 24px;
+            }
+
+            .content {
+                padding: 24px 20px 64px;
+            }
+
+            .sidebar h1 {
+                font-size: 2rem;
+            }
+
+            .avatar {
+                width: 96px;
+                height: 96px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CURSOR GLOW -->
+    <div class="glow-overlay" id="glow"></div>
+
+    <!-- MOBILE HEADER -->
+    <div class="mobile-header">
+        <span class="mobile-name">Suzana Ferreira</span>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+
+    <!-- MOBILE NAV OVERLAY -->
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar menu">&times;</button>
+        <nav>
+            <ul>
+                <li><a href="#sobre" class="mobile-nav-link">Sobre</a></li>
+                <li><a href="#experiencia" class="mobile-nav-link">Experiencia</a></li>
+                <li><a href="#formacao" class="mobile-nav-link">Formacao</a></li>
+                <li><a href="#certificacoes" class="mobile-nav-link">Certificacoes</a></li>
+                <li><a href="#competencias" class="mobile-nav-link">Competencias</a></li>
+                <li><a href="#idiomas" class="mobile-nav-link">Idiomas</a></li>
+                <li><a href="#contato" class="mobile-nav-link">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="wrapper">
+
+        <!-- ============ SIDEBAR ============ -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="avatar"><img src="imagem-suzana.jpg" alt="Suzana Ferreira"></div>
+                <h1>Suzana Ferreira</h1>
+                <p class="title">Group Product Manager | Data & AI</p>
+                <p class="location">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+                    Rio de Janeiro, Brasil
+                </p>
+
+                <nav>
+                    <ul>
+                        <li><a href="#sobre" data-target="sobre"><span class="nav-line"></span>Sobre</a></li>
+                        <li><a href="#experiencia" data-target="experiencia"><span class="nav-line"></span>Experiencia</a></li>
+                        <li><a href="#formacao" data-target="formacao"><span class="nav-line"></span>Formacao</a></li>
+                        <li><a href="#certificacoes" data-target="certificacoes"><span class="nav-line"></span>Certificacoes</a></li>
+                        <li><a href="#competencias" data-target="competencias"><span class="nav-line"></span>Competencias</a></li>
+                        <li><a href="#idiomas" data-target="idiomas"><span class="nav-line"></span>Idiomas</a></li>
+                        <li><a href="#contato" data-target="contato"><span class="nav-line"></span>Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="social-links">
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/suzanapfernandes" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <!-- Email -->
+                <a href="mailto:suzanafernandes@suzanafernandes.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ============ MAIN CONTENT ============ -->
+        <main class="content">
+
+            <!-- SOBRE -->
+            <section id="sobre">
+                <h2 class="section-label">Sobre</h2>
+                <div class="about-text fade-in">
+                    <p>
+                        Profissional senior em <strong>Gestao de Projetos, Produtos e Agilidade</strong>, com mais de 10 anos de experiencia liderando iniciativas estrategicas em tecnologia, marketing e transformacao digital. Especialista em estruturar produtos que transformam dados em decisoes estrategicas, com resultados comprovados: <span class="highlight-stat">+35% em eficiencia operacional</span>, reducao de <span class="highlight-stat">R$ 2,5M/ano em custos</span>, <span class="highlight-stat">+40 dashboards estrategicos</span> entregues e crescimento de <span class="highlight-stat">200% em engajamento</span> de produtos digitais.
+                    </p>
+                </div>
+            </section>
+
+            <!-- EXPERIENCIA -->
+            <section id="experiencia">
+                <h2 class="section-label">Experiencia</h2>
+
+                <!-- HVAR 1 -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">mar 2025 — presente</div>
+                    <div class="exp-body">
+                        <h3>Gerente de Produtos Senior</h3>
+                        <div class="exp-company">HVAR Consulting</div>
+                        <p>Gestao de produtos de engenharia e tecnologia, definicao de roadmaps estrategicos e acompanhamento de OKRs para entregas de alto impacto.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Product Management</span>
+                            <span class="tag">Roadmaps</span>
+                            <span class="tag">OKRs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HVAR 2 -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">jul 2023 — abr 2025</div>
+                    <div class="exp-body">
+                        <h3>Enterprise Agile Coach | Product Manager</h3>
+                        <div class="exp-company">HVAR Consulting</div>
+                        <div class="exp-client">Cliente: Renault</div>
+                        <p>Transformacao agil em escala, gestao de produtos de engenharia e tecnologia, estruturacao de roadmaps e definicao de OKRs para areas estrategicas.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Agile Coaching</span>
+                            <span class="tag">Transformacao Agil</span>
+                            <span class="tag">OKRs</span>
+                            <span class="tag">Roadmaps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultora -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">jan 2023 — nov 2023</div>
+                    <div class="exp-body">
+                        <h3>Digital Product & Strategy Consultant</h3>
+                        <div class="exp-company">Consultoria Independente</div>
+                        <p>Consultoria estrategica em produtos digitais, PMO, go-to-market e discovery para empresas em fase de transformacao digital.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Estrategia Digital</span>
+                            <span class="tag">PMO</span>
+                            <span class="tag">Go-to-Market</span>
+                            <span class="tag">Discovery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grupo Boticario -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">jan 2021 — jan 2023</div>
+                    <div class="exp-body">
+                        <h3>Digital Transformation Manager</h3>
+                        <div class="exp-company">Grupo Boticario</div>
+                        <p>Gestao de portfolio de produtos digitais, estruturacao da area de Venda Direta e formacao de times ageis de alta performance.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Transformacao Digital</span>
+                            <span class="tag">Portfolio</span>
+                            <span class="tag">Times Ageis</span>
+                            <span class="tag">Venda Direta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BIP -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">fev 2020 — jan 2021</div>
+                    <div class="exp-body">
+                        <h3>Product Manager</h3>
+                        <div class="exp-company">BIP — Business Integration Partners</div>
+                        <p>Transformacao agil no setor de Oil & Gas, desenvolvimento de MVPs e mentoria de times em metodologias ageis.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Product Management</span>
+                            <span class="tag">MVPs</span>
+                            <span class="tag">Oil & Gas</span>
+                            <span class="tag">Mentoria</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meta / TV Globo -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">ago 2018 — dez 2019</div>
+                    <div class="exp-body">
+                        <h3>Enterprise Agile Coach / Agile Coach</h3>
+                        <div class="exp-company">Meta</div>
+                        <div class="exp-client">Cliente: TV Globo</div>
+                        <p>Transformacao agil no Centro de Excelencia (CoE), coaching de lideranca, facilitacao de Design Thinking e Lean Inception.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Agile Coaching</span>
+                            <span class="tag">Design Thinking</span>
+                            <span class="tag">Lean Inception</span>
+                            <span class="tag">CoE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BossaBox -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">mar 2019 — jul 2019</div>
+                    <div class="exp-body">
+                        <h3>Product Manager</h3>
+                        <div class="exp-company">BossaBox</div>
+                        <p>Lancamento de produtos digitais e lideranca de squads ageis em ambiente de startup.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Startup</span>
+                            <span class="tag">Squads Ageis</span>
+                            <span class="tag">Lancamento</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MJV -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">jul 2018 — dez 2018</div>
+                    <div class="exp-body">
+                        <h3>Head of Agile</h3>
+                        <div class="exp-company">MJV Technology & Innovation</div>
+                        <p>Estrategia comercial da pratica Agile, lideranca de Agile Coaches e desenvolvimento de treinamentos corporativos.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Lideranca</span>
+                            <span class="tag">Estrategia Comercial</span>
+                            <span class="tag">Treinamentos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OLX -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">nov 2013 — out 2017</div>
+                    <div class="exp-body">
+                        <h3>QA Engineer | Agile Coach</h3>
+                        <div class="exp-company">OLX Brasil</div>
+                        <p>Automacao de testes, CI/CD, BDD e A/B Testing. Transicao para Agile Coaching com foco em melhoria continua de processos.</p>
+                        <div class="exp-tags">
+                            <span class="tag">QA</span>
+                            <span class="tag">Automacao</span>
+                            <span class="tag">CI/CD</span>
+                            <span class="tag">BDD</span>
+                            <span class="tag">A/B Testing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Earlier -->
+                <div class="exp-card fade-in">
+                    <div class="exp-date">2007 — 2013</div>
+                    <div class="exp-body">
+                        <h3>Posicoes Anteriores</h3>
+                        <div class="exp-company">RSI, Stefanini, Centralcard, Estacio de Sa</div>
+                        <p>Atuacao em desenvolvimento, qualidade de software e suporte tecnico, construindo a base tecnica que sustenta a visao estrategica de produto atual.</p>
+                        <div class="exp-tags">
+                            <span class="tag">Desenvolvimento</span>
+                            <span class="tag">QA</span>
+                            <span class="tag">Suporte</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORMACAO -->
+            <section id="formacao">
+                <h2 class="section-label">Formacao</h2>
+
+                <div class="edu-card fade-in">
+                    <div class="edu-date">2013</div>
+                    <div class="edu-body">
+                        <h3>Executive Education</h3>
+                        <div class="edu-school">Harvard Business School</div>
+                    </div>
+                </div>
+
+                <div class="edu-card fade-in">
+                    <div class="edu-date">2020 — 2021</div>
+                    <div class="edu-body">
+                        <h3>MBA em Lideranca, Inovacao e Gestao 4.0</h3>
+                        <div class="edu-school">PUCRS</div>
+                    </div>
+                </div>
+
+                <div class="edu-card fade-in">
+                    <div class="edu-date">2017 — 2018</div>
+                    <div class="edu-body">
+                        <h3>MBA</h3>
+                        <div class="edu-school">Ohio University</div>
+                    </div>
+                </div>
+
+                <div class="edu-card fade-in">
+                    <div class="edu-date">2015 — 2016</div>
+                    <div class="edu-body">
+                        <h3>Gestao de Projetos</h3>
+                        <div class="edu-school">PUC-RJ</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CERTIFICACOES -->
+            <section id="certificacoes">
+                <h2 class="section-label">Certificacoes & Conquistas</h2>
+
+                <div class="cert-grid">
+                    <div class="cert-item fade-in">
+                        <h4>AI Product Management 10x</h4>
+                        <p>Gestao de Produtos com Inteligencia Artificial</p>
+                    </div>
+                    <div class="cert-item fade-in">
+                        <h4>Change Management</h4>
+                        <p>Gestao de Mudanca Organizacional</p>
+                    </div>
+                    <div class="cert-item fade-in">
+                        <h4>ITIL Foundation</h4>
+                        <p>Gestao de Servicos de TI</p>
+                    </div>
+                    <div class="cert-item fade-in">
+                        <h4>Team Design</h4>
+                        <p>Design e Estruturacao de Times</p>
+                    </div>
+                    <div class="cert-item fade-in">
+                        <h4>LGPD + IA para Lideres</h4>
+                        <p>Privacidade de Dados e Inteligencia Artificial</p>
+                    </div>
+                    <div class="cert-item fade-in">
+                        <h4>Doutor Honoris Causa em TI</h4>
+                        <p>Reconhecimento academico em Tecnologia da Informacao</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPETENCIAS -->
+            <section id="competencias">
+                <h2 class="section-label">Competencias</h2>
+
+                <div class="skills-wrap fade-in">
+                    <span class="skill-tag">Comunicacao</span>
+                    <span class="skill-tag">Gestao de Produtos</span>
+                    <span class="skill-tag">Scrum</span>
+                    <span class="skill-tag">Kanban</span>
+                    <span class="skill-tag">SAFe</span>
+                    <span class="skill-tag">OKRs</span>
+                    <span class="skill-tag">Design Thinking</span>
+                    <span class="skill-tag">Transformacao Digital</span>
+                    <span class="skill-tag">Data & AI</span>
+                    <span class="skill-tag">Gestao de Times</span>
+                    <span class="skill-tag">Metodologias Ageis</span>
+                </div>
+            </section>
+
+            <!-- IDIOMAS -->
+            <section id="idiomas">
+                <h2 class="section-label">Idiomas</h2>
+
+                <div class="lang-grid fade-in">
+                    <div class="lang-item">
+                        <h4>Portugues</h4>
+                        <p>Nativo</p>
+                    </div>
+                    <div class="lang-item">
+                        <h4>Ingles</h4>
+                        <p>Fluente profissional</p>
+                    </div>
+                    <div class="lang-item">
+                        <h4>Espanhol</h4>
+                        <p>Nativo / Bilingue</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTATO -->
+            <section id="contato">
+                <h2 class="section-label">Contato</h2>
+
+                <div class="contact-links fade-in">
+                    <a href="mailto:suzanafernandes@suzanafernandes.com" class="contact-link">
+                        <svg viewBox="0 0 24 24"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg>
+                        suzanafernandes@suzanafernandes.com
+                    </a>
+                    <a href="https://linkedin.com/in/suzanapfernandes" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        linkedin.com/in/suzanapfernandes
+                    </a>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer-note">
+                <p>Desenvolvido com carinho. Design inspirado em <a href="https://brittanychiang.com" target="_blank" rel="noopener noreferrer">Brittany Chiang</a>.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        /* ============ INTERSECTION OBSERVER — FADE IN ============ */
+        const fadeEls = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeEls.forEach(el => fadeObserver.observe(el));
+
+        /* ============ INTERSECTION OBSERVER — NAV HIGHLIGHT ============ */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.sidebar nav a[data-target]');
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.dataset.target === entry.target.id);
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        });
+
+        sections.forEach(s => navObserver.observe(s));
+
+        /* ============ CURSOR GLOW ============ */
+        const glow = document.getElementById('glow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.background = `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, rgba(59, 130, 246, 0.04), transparent 80%)`;
+        });
+
+        /* ============ MOBILE NAV ============ */
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', () => mobileNav.classList.add('open'));
+            mobileNavClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => mobileNav.classList.remove('open'));
+            });
+        }
+    </script>
+</body>
+</html>

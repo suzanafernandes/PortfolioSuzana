@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Suzana Ferreira - Escolha o Layout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 30px var(--glow);
+        }
+
+        .card:nth-child(1) { --accent: #3b82f6; --glow: rgba(59,130,246,0.15); }
+        .card:nth-child(2) { --accent: #f97316; --glow: rgba(249,115,22,0.15); }
+        .card:nth-child(3) { --accent: #8b5cf6; --glow: rgba(139,92,246,0.15); }
+
+        .card-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            opacity: 0.15;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #f1f5f9;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card .tag {
+            display: inline-block;
+            margin-top: 1.2rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            color: #475569;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Portfolio Suzana Ferreira</h1>
+    <p class="subtitle">Escolha um dos 3 layouts para visualizar</p>
+
+    <div class="cards">
+        <a href="layout1/" class="card">
+            <div class="card-number">01</div>
+            <h2>Executive Dark</h2>
+            <p>Design elegante e minimalista com tema escuro. Sidebar fixa com navegacao lateral e conteudo rolavel. Inspirado nos melhores portfolios tech.</p>
+            <span class="tag">Dark Theme</span>
+        </a>
+
+        <a href="layout2/" class="card">
+            <div class="card-number">02</div>
+            <h2>Clean & Bold</h2>
+            <p>Tema claro com tipografia impactante e cores quentes. Layout editorial com bastante espaco em branco e cards modernos.</p>
+            <span class="tag">Light Theme</span>
+        </a>
+
+        <a href="layout3/" class="card">
+            <div class="card-number">03</div>
+            <h2>Creative Gradient</h2>
+            <p>Visual premium com gradientes animados, efeitos glassmorphism e timeline interativa. O mais visualmente impressionante dos tres.</p>
+            <span class="tag">Animated</span>
+        </a>
+    </div>
+
+    <p class="footer-note">Clique em um layout para visualizar em tela cheia</p>
+</body>
+</html>
