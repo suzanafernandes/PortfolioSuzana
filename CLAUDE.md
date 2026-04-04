@@ -34,8 +34,8 @@ All layouts share:
 
 Hosted via GitHub Pages from the `main` branch root. The landing page at `/` links to each `/layoutN/` subfolder.
 
-**GitHub:** https://github.com/rbferreira/PortifolioSuzana
-**Live:** https://rbferreira.github.io/PortifolioSuzana/
+**GitHub:** https://github.com/rbferreira/PortfolioSuzana
+**Live:** https://rbferreira.github.io/PortfolioSuzana/
 
 ## Content source
 
