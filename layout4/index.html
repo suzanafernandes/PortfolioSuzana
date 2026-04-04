@@ -27,6 +27,60 @@
       --teal-l:  #e0f5f5;
       --bg:      #f5ede8;
     }
+
+    [data-theme="dark"] {
+      --cream:   #1e1a24;
+      --ink:     #f0e8ec;
+      --ink2:    #c4b8c0;
+      --muted:   #9a8d96;
+      --border:  #3a2e38;
+      --white:   #141018;
+      --teal:    #2cc5c5;
+      --teal-l:  #1a2e2e;
+      --bg:      #0e0b12;
+    }
+
+    [data-theme="dark"] body::before { opacity: .15; }
+    [data-theme="dark"] .store-header { background: #0e0b12; border-color: var(--rose); }
+    [data-theme="dark"] .cat-bar { background: #8a1f36; }
+    [data-theme="dark"] .hero-banner { background: linear-gradient(135deg, #0e0b12 0%, #1a0a14 50%, #0e1520 100%); }
+    [data-theme="dark"] .cert-strip { background: var(--white); border-color: var(--border); }
+    [data-theme="dark"] .product-card { background: #1a1520; box-shadow: 0 2px 12px rgba(0,0,0,.3); }
+    [data-theme="dark"] .buy-box { background: #1a1520; box-shadow: 0 2px 12px rgba(0,0,0,.3); }
+    [data-theme="dark"] .seller-box { background: #1a1520; box-shadow: 0 2px 12px rgba(0,0,0,.2); }
+    [data-theme="dark"] .trust-box { background: #1a1520; box-shadow: 0 2px 12px rgba(0,0,0,.2); }
+    [data-theme="dark"] .specs-table tr:nth-child(odd) td { background: #1e1a24; }
+    [data-theme="dark"] .main-photo { background: linear-gradient(145deg, #1a1520, #0e0b12); border-color: var(--border); }
+    [data-theme="dark"] .thumb { background: #1e1a24; border-color: var(--border); }
+    [data-theme="dark"] .achievement-card { background: linear-gradient(135deg, #1e1a24, #141018); }
+    [data-theme="dark"] .faq-q { background: #1e1a24; }
+    [data-theme="dark"] .faq-q:hover { background: #2a2030; }
+    [data-theme="dark"] .review-card { background: #1e1a24; }
+    [data-theme="dark"] .bundle-item { background: #1e1a24; }
+    [data-theme="dark"] .bundle-item:hover { background: #2a2030; }
+    [data-theme="dark"] .term-item { background: #1e1a24; }
+    [data-theme="dark"] .term-item:hover { background: #2a2030; }
+    [data-theme="dark"] .shipping-block { background: #2a2015; border-color: #4a3a20; }
+    [data-theme="dark"] .verified-badge { background: #1a2e24; color: #3cc580; }
+    [data-theme="dark"] .btn-secondary { background: #1e1a24; color: var(--ink); border-color: var(--border); }
+    [data-theme="dark"] .btn-secondary:hover { background: #2a2030; }
+    [data-theme="dark"] .stat-pill { background: #1e1a24; }
+    [data-theme="dark"] .stat-pill:hover { background: #2a2030; }
+    [data-theme="dark"] .cert-pill { background: #1e1a24; border-color: var(--border); }
+    [data-theme="dark"] .cert-pill:hover { box-shadow: 0 4px 12px rgba(232,57,90,.2); }
+    [data-theme="dark"] .store-footer { background: #08060a; }
+    [data-theme="dark"] #toast { background: #2a2030; border-color: rgba(232,57,90,.3); }
+    [data-theme="dark"] .breadcrumb { color: var(--muted); }
+
+    /* Theme toggle */
+    .theme-toggle {
+      background: none; border: 1.5px solid rgba(255,255,255,.25);
+      border-radius: 20px; padding: .35rem .7rem;
+      cursor: pointer; font-size: .8rem; color: rgba(255,255,255,.75);
+      transition: all .2s; display: flex; align-items: center; gap: .3rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+    }
+    .theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -94,7 +148,7 @@
 
     /* ── CATEGORY BAR ── */
     .cat-bar {
-      background: var(--rose);
+      background: #c42e4b;
       padding: .45rem 2rem;
       display: flex; gap: 2rem; overflow-x: auto;
     }
@@ -540,50 +594,71 @@
       .store-search { max-width: 340px; }
       .hero-stats { gap: 1rem; }
       .achievements-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-inner { justify-content: center; text-align: center; }
+      .hero-text p { margin: 0 auto; }
+      .hero-stats { justify-content: center; }
     }
 
     /* Mobile */
     @media (max-width: 640px) {
       /* Header */
-      .store-header { padding: .6rem 1rem; gap: .6rem; }
+      .store-header { padding: .6rem 1rem; gap: .5rem; }
       .store-search { display: none; }
       .store-logo { font-size: 1.1rem; }
+      .back-link { font-size: .7rem; }
+      .theme-toggle { font-size: .7rem; padding: .25rem .5rem; }
 
       /* Category bar */
-      .cat-bar { padding: .4rem 1rem; gap: 1.2rem; }
+      .cat-bar { padding: .4rem 1rem; gap: 1.2rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .cat-bar::-webkit-scrollbar { display: none; }
 
       /* Hero */
       .hero-banner { padding: 1.8rem 1rem; }
-      .hero-text h2 { font-size: 1.6rem; }
-      .hero-stats { gap: .8rem; }
-      .hero-stat .val { font-size: 1.1rem; }
-      .hero-stat .lbl { font-size: .65rem; }
+      .hero-text h2 { font-size: 1.5rem; }
+      .hero-stats { gap: .6rem; }
+      .hero-stat .val { font-size: 1rem; }
+      .hero-stat .lbl { font-size: .62rem; }
+      .hero-tag { font-size: .65rem; padding: .25rem .7rem; }
 
       /* Cert strip */
-      .cert-strip { padding: .8rem 1rem; }
-      .cert-inner { gap: .6rem; }
+      .cert-strip { padding: .6rem 1rem; }
+      .cert-inner { gap: .5rem; }
+      .cert-label { font-size: .68rem; }
+      .cert-pill { font-size: .68rem; padding: .2rem .6rem; }
 
       /* Breadcrumb */
-      .breadcrumb { padding: 0 1rem; font-size: .72rem; }
+      .breadcrumb { padding: 0 1rem; font-size: .7rem; }
 
       /* Layout */
-      .product-layout { padding: 0 1rem 2rem; gap: 1rem; }
+      .product-layout { padding: 0 .75rem 2rem; gap: 1rem; }
 
       /* Gallery — stack vertically, thumbs go horizontal below */
       .product-gallery { grid-template-columns: 1fr; gap: .8rem; }
-      .thumb-list { flex-direction: row; gap: .4rem; }
+      .thumb-list { flex-direction: row; gap: .4rem; order: 2; }
       .thumb { width: 52px; height: 52px; }
 
       /* Cards */
-      .product-card { padding: 1rem; }
+      .product-card { padding: 1rem; border-radius: 8px; }
 
       /* Title */
-      .product-title-area h1 { font-size: 1.15rem; }
-      .price-main { font-size: 1.5rem; }
+      .product-title-area h1 { font-size: 1.1rem; }
+      .price-main { font-size: 1.4rem; }
+      .rating-row { gap: .4rem; }
+      .stars-display { font-size: .9rem; }
+      .rating-count, .sold-count { font-size: .75rem; }
 
       /* Achievements */
       .achievements-grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
-      .achievement-card .ach-val { font-size: 1.2rem; }
+      .achievement-card .ach-val { font-size: 1.1rem; }
+      .achievement-card { padding: .8rem; }
+
+      /* Section titles */
+      .section-title { font-size: 1.1rem; }
+
+      /* Specs table */
+      .specs-table { font-size: .8rem; }
+      .specs-table td { padding: .5rem .6rem; }
+      .specs-table td:first-child { width: 35%; }
 
       /* Rating grid */
       .rating-grid { grid-template-columns: 1fr; }
@@ -591,21 +666,38 @@
       /* Reviews summary */
       .reviews-summary { flex-direction: column; align-items: flex-start; gap: 1rem; }
       .breakdown-bars { width: 100%; }
+      .big-rating .num { font-size: 2.8rem; }
+
+      /* Bundle */
+      .bundle-item { font-size: .8rem; padding: .5rem .6rem; }
+
+      /* FAQ */
+      .faq-q { font-size: .82rem; padding: .7rem .8rem; }
+      .faq-a { font-size: .8rem; }
+
+      /* Review cards */
+      .review-card { padding: .9rem; }
+      .review-text { font-size: .78rem; }
 
       /* Buy box */
-      .buy-box .price-main { font-size: 1.4rem; }
+      .buy-box { padding: 1.1rem; }
+      .buy-box .price-main { font-size: 1.3rem; }
 
       /* Seller stats */
-      .seller-stats { grid-template-columns: repeat(4, 1fr); }
+      .seller-stats { grid-template-columns: repeat(2, 1fr); }
       .stat-pill strong { font-size: .88rem; }
       .stat-pill span { font-size: .62rem; }
 
+      /* Trust box */
+      .trust-item { font-size: .74rem; }
+
       /* Toast */
-      #toast { font-size: .78rem; padding: .7rem 1rem; white-space: normal; text-align: center; max-width: 90vw; }
+      #toast { font-size: .76rem; padding: .7rem 1rem; white-space: normal; text-align: center; max-width: 90vw; }
 
       /* Footer */
-      .store-footer { padding: 1.8rem 1rem; }
+      .store-footer { padding: 1.5rem 1rem; margin-top: 2rem; }
       .footer-contact { flex-direction: column; gap: .5rem; align-items: flex-start; }
+      .footer-logo { font-size: 1.3rem; }
     }
 
     /* Very small screens */
@@ -613,6 +705,9 @@
       .achievements-grid { grid-template-columns: 1fr 1fr; }
       .seller-stats { grid-template-columns: repeat(2, 1fr); }
       .cert-pills { gap: .3rem; }
+      .hero-text h2 { font-size: 1.3rem; }
+      .hero-stats { flex-direction: column; gap: .5rem; }
+      .product-title-area h1 { font-size: 1rem; }
     }
   </style>
 </head>
@@ -637,6 +732,7 @@
       <a href="#">Cases</a>
       <a href="#">Contato</a>
     </nav>
+    <button class="theme-toggle" @click="toggleTheme">{{ isDark ? '☀️ Light' : '🌙 Dark' }}</button>
   </header>
 
   <!-- CATEGORY BAR -->
@@ -673,11 +769,10 @@
       <span class="cert-label">Certificações</span>
       <div class="cert-pills">
         <span class="cert-pill"><span class="dot"></span>AI Product Management 10x</span>
-        <span class="cert-pill"><span class="dot"></span>ITIL Foundation</span>
         <span class="cert-pill"><span class="dot"></span>Change Management</span>
         <span class="cert-pill"><span class="dot"></span>Team Design</span>
-        <span class="cert-pill"><span class="dot"></span>LGPD + IA para Líderes</span>
-        <span class="cert-pill" style="background:#fff8e8;border-color:#f5c842;color:#5a4200">🏅 Doutor Honoris Causa em TI</span>
+        <span class="cert-pill"><span class="dot"></span>Scrum & Kanban</span>
+        <span class="cert-pill"><span class="dot"></span>SAFe Practitioner</span>
       </div>
     </div>
   </div>
@@ -866,7 +961,7 @@
           <span style="font-size:.9rem">🟢</span> Último exemplar disponível!
         </div>
 
-        <button class="btn-buy btn-primary" @click="addToCart">🛒 Contratar Agora</button>
+        <a href="https://wa.me/5521999185691?text=Ol%C3%A1%20Suzana!%20Vi%20seu%20portfolio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade." target="_blank" class="btn-buy btn-primary" style="display:block;text-align:center;text-decoration:none">🛒 Contratar Agora</a>
         <button class="btn-buy btn-secondary" @click="wishlist">💛 Salvar nos Favoritos</button>
 
         <div style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:.5rem">
@@ -895,9 +990,9 @@
       </div>
 
       <div class="trust-box">
-        <div class="trust-item"><span class="icon">🏅</span> Doutor Honoris Causa em TI</div>
-        <div class="trust-item"><span class="icon">🎓</span> MBA Harvard Business School</div>
-        <div class="trust-item"><span class="icon">🎓</span> MBA PUCRS · Liderança & Inovação 4.0</div>
+        <div class="trust-item"><span class="icon">🎓</span> Harvard Business School Executive Education</div>
+        <div class="trust-item"><span class="icon">🎓</span> MBA Ohio University · Professional Coaching</div>
+        <div class="trust-item"><span class="icon">🎓</span> PUC-RJ · Project Management</div>
         <div class="trust-item"><span class="icon">🤝</span> Experiência em Renault, Boticário, TV Globo</div>
         <div class="trust-item"><span class="icon">📱</span> (21) 99918-5691</div>
         <div class="trust-item"><span class="icon">🔗</span> <a href="https://linkedin.com/in/suzanapfernandes" target="_blank" style="color:var(--teal)">linkedin.com/in/suzanapfernandes</a></div>
@@ -943,6 +1038,16 @@ const { createApp, ref } = Vue;
 createApp({
   setup() {
 
+    const isDark = ref(false);
+    function toggleTheme() {
+      isDark.value = !isDark.value;
+      document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
+      localStorage.setItem('suzanastore-theme', isDark.value ? 'dark' : 'light');
+    }
+    // Restore saved theme
+    const saved = localStorage.getItem('suzanastore-theme');
+    if (saved === 'dark') { isDark.value = true; document.documentElement.setAttribute('data-theme', 'dark'); }
+
     const activeThumb = ref(0);
     const thumbEmojis = ['', '🚀', '📊', '🏆', '💡'];
     const thumbTitles = ['', 'Transformação Ágil', 'Dashboards Estratégicos', 'Resultados Comprovados', 'Discovery & Inovação'];
@@ -976,8 +1081,8 @@ createApp({
       { key: 'Idiomas', val: 'Português (nativo), Inglês (profissional), Espanhol (bilíngue)' },
       { key: 'Metodologias', val: 'Scrum, Kanban, SAFe, Design Thinking, OKR' },
       { key: 'Empresas Top', val: 'HVAR · Renault · Grupo Boticário · TV Globo · BIP' },
-      { key: 'Formação', val: 'Harvard Business School · PUCRS MBA · Ohio University MBA' },
-      { key: 'Certificações', val: 'AI PM 10x · ITIL · Change Management · LGPD+IA' },
+      { key: 'Formação', val: 'Harvard Business School · Ohio University MBA · PUC-RJ' },
+      { key: 'Certificações', val: 'AI PM 10x · Change Management · Team Design · SAFe' },
       { key: 'Localização', val: 'Rio de Janeiro, RJ · Aceita remoto e híbrido' },
       { key: 'Consumo', val: 'Problemas complexos · Times engajados · Café · Desafios' },
       { key: 'Compatibilidade', val: 'Culturas ágeis · Times multidisciplinares · Alta performance' },
@@ -1060,7 +1165,7 @@ createApp({
       activeThumb, thumbEmojis, thumbTitles, thumbDescs,
       achievements, ratingBreakdown, specs, bundle, qas,
       starBars, reviews, terms,
-      addToCart, wishlist, likeReview, searchFocus
+      isDark, toggleTheme, addToCart, wishlist, likeReview, searchFocus
     };
   },
 
