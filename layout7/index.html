@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuzanaOS — Suzana Ferreira</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --glass:#ffffff22;
+  --glass-border:#ffffff33;
+  --glass-heavy:#ffffffcc;
+  --glass-dark:#00000018;
+  --shadow:0 8px 32px rgba(0,0,0,.18);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.25);
+  --radius:12px;
+  --radius-lg:16px;
+  --titlebar-h:38px;
+  --dock-h:72px;
+  --menubar-h:28px;
+  --accent:#6366f1;
+  --accent2:#8b5cf6;
+  --text:#1e293b;
+  --text-light:#64748b;
+  --red:#ff5f57;--yellow:#febc2e;--green:#28c840;
+}
+html,body{height:100%;overflow:hidden;font-family:"SF Pro Display",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+
+/* ── Boot Screen ── */
+#boot-screen{position:fixed;inset:0;z-index:99999;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
+#boot-screen.hidden{opacity:0;pointer-events:none}
+#boot-screen .logo{font-size:72px;margin-bottom:32px;animation:pulse 1.2s infinite alternate}
+#boot-screen h1{color:#fff;font-size:28px;font-weight:300;letter-spacing:2px;margin-bottom:40px}
+#boot-screen .progress-track{width:240px;height:5px;background:#333;border-radius:3px;overflow:hidden}
+#boot-screen .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#06b6d4);border-radius:3px;transition:width .08s linear}
+@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+
+/* ── Desktop ── */
+#desktop{position:fixed;inset:0;background:linear-gradient(135deg,#c084fc 0%,#818cf8 25%,#6366f1 45%,#38bdf8 70%,#2dd4bf 100%);display:none;flex-direction:column}
+#desktop.visible{display:flex}
+
+/* ── Menu Bar ── */
+#menubar{height:var(--menubar-h);background:rgba(30,30,30,.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff;font-size:13px;font-weight:500;z-index:9000;flex-shrink:0;user-select:none}
+#menubar .left{display:flex;gap:18px;align-items:center}
+#menubar .left .apple{font-weight:700;font-size:14px;cursor:default}
+#menubar .left span{cursor:default;opacity:.85}
+#menubar .left span:hover{opacity:1}
+#menubar .right{display:flex;gap:14px;align-items:center;font-size:12px}
+#menubar .right .profile-pic{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid #fff5}
+
+/* ── Desktop Icons Area ── */
+#icons-area{flex:1;padding:24px 20px 10px;display:grid;grid-template-columns:repeat(auto-fill,90px);grid-template-rows:repeat(auto-fill,96px);gap:8px;align-content:start;justify-content:end;z-index:100}
+.desktop-icon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:10px;cursor:pointer;transition:background .15s;user-select:none;text-align:center}
+.desktop-icon:hover{background:rgba(255,255,255,.18)}
+.desktop-icon:active{background:rgba(255,255,255,.28)}
+.desktop-icon .ico{font-size:42px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.desktop-icon .label{font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);line-height:1.2;max-width:80px;word-wrap:break-word}
+
+/* ── Dock ── */
+#dock-wrapper{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:8000;display:flex;justify-content:center}
+#dock{display:flex;align-items:flex-end;gap:4px;padding:4px 10px;background:rgba(255,255,255,.2);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.3);border-radius:20px;box-shadow:0 4px 30px rgba(0,0,0,.15)}
+.dock-icon{font-size:38px;line-height:1;padding:4px 6px;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),margin .18s;border-radius:12px;position:relative}
+.dock-icon:hover{transform:scale(1.45) translateY(-12px)}
+.dock-icon:hover~.dock-icon,.dock-icon:has(~.dock-icon:hover){transform:scale(1.15) translateY(-4px)}
+.dock-icon .tooltip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:rgba(30,30,30,.85);color:#fff;font-size:11px;padding:3px 10px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;font-family:system-ui,sans-serif}
+.dock-icon:hover .tooltip{opacity:1}
+.dock-dot{width:4px;height:4px;background:#fff;border-radius:50%;position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+.dock-dot.active{opacity:.9}
+
+/* ── Windows ── */
+.app-window{position:absolute;min-width:520px;max-width:92vw;background:rgba(255,255,255,.88);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);border:1px solid rgba(255,255,255,.5);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);z-index:1000;display:none;flex-direction:column;overflow:hidden;animation:windowOpen .28s cubic-bezier(.16,1,.3,1)}
+.app-window.open{display:flex}
+.app-window.focused{z-index:2000}
+@keyframes windowOpen{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+
+.win-titlebar{height:var(--titlebar-h);background:rgba(245,245,247,.92);backdrop-filter:blur(12px);display:flex;align-items:center;padding:0 14px;cursor:grab;flex-shrink:0;border-bottom:1px solid #e5e5e5;user-select:none}
+.win-titlebar:active{cursor:grabbing}
+.traffic-lights{display:flex;gap:8px;margin-right:12px}
+.tl{width:12px;height:12px;border-radius:50%;cursor:pointer;position:relative;transition:filter .15s}
+.tl:hover{filter:brightness(1.1)}
+.tl-close{background:var(--red)}
+.tl-minimize{background:var(--yellow)}
+.tl-maximize{background:var(--green)}
+.tl::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;opacity:0;transition:opacity .15s}
+.win-titlebar:hover .tl-close::after{content:'✕';opacity:1;color:#6a0000;font-size:9px;display:flex;align-items:center;justify-content:center}
+.win-titlebar:hover .tl-minimize::after{content:'−';opacity:1;color:#6a5500;font-size:11px;display:flex;align-items:center;justify-content:center}
+.win-titlebar:hover .tl-maximize::after{content:'+';opacity:1;color:#006a00;font-size:10px;display:flex;align-items:center;justify-content:center}
+.win-title{flex:1;text-align:center;font-size:13px;font-weight:600;color:#333;letter-spacing:-.01em}
+
+.win-body{flex:1;overflow-y:auto;padding:20px;font-size:14px;line-height:1.6;max-height:60vh;scrollbar-width:thin;scrollbar-color:#c5c5c5 transparent}
+.win-body::-webkit-scrollbar{width:7px}
+.win-body::-webkit-scrollbar-thumb{background:#c5c5c5;border-radius:4px}
+
+/* ── About / Profile Card ── */
+.profile-header{display:flex;gap:20px;align-items:center;margin-bottom:20px}
+.profile-header img{width:100px;height:100px;border-radius:20px;object-fit:cover;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.profile-header .info h2{font-size:22px;font-weight:700;margin-bottom:2px}
+.profile-header .info .role{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:4px}
+.profile-header .info .loc{font-size:12px;color:var(--text-light)}
+.bio{background:linear-gradient(135deg,#f8f7ff,#f0f4ff);padding:16px;border-radius:12px;margin-bottom:16px;font-size:14px;border-left:3px solid var(--accent)}
+.lang-badges{display:flex;gap:8px;flex-wrap:wrap}
+.lang-badge{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;background:#f1f5f9;border:1px solid #e2e8f0}
+
+/* ── Carreira (Finder-style) ── */
+.finder-layout{display:flex;height:100%;gap:0}
+.finder-sidebar{width:180px;background:rgba(240,240,245,.6);border-right:1px solid #e5e5ea;padding:10px 0;flex-shrink:0;overflow-y:auto;max-height:55vh}
+.finder-sidebar .section-label{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;padding:6px 14px 4px}
+.finder-item{padding:6px 14px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s;color:#333;white-space:nowrap}
+.finder-item:hover{background:rgba(0,0,0,.05)}
+.finder-item.active{background:var(--accent);color:#fff;border-radius:5px;margin:0 6px;padding:6px 8px}
+.finder-item .fi-icon{font-size:14px;flex-shrink:0}
+.finder-main{flex:1;padding:16px;overflow-y:auto;max-height:55vh}
+.career-card{display:none}
+.career-card.active{display:block;animation:fadeIn .2s}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}
+.career-card h3{font-size:18px;font-weight:700;margin-bottom:2px}
+.career-card .period{font-size:12px;color:var(--text-light);margin-bottom:10px}
+.career-card .desc{font-size:13px;line-height:1.6;color:#444}
+.career-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.career-card .tag{padding:3px 10px;background:#ede9fe;color:var(--accent);font-size:11px;border-radius:12px;font-weight:600}
+
+/* ── Formacao (Notes style) ── */
+.notes-item{padding:14px 16px;border-bottom:1px solid #eee;position:relative}
+.notes-item:last-child{border-bottom:none}
+.notes-item .school{font-weight:700;font-size:15px}
+.notes-item .degree{font-size:13px;color:var(--text-light);margin-top:2px}
+.notes-item .year{font-size:11px;color:var(--accent);font-weight:600;margin-top:4px}
+
+/* ── Conquistas (badges) ── */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.badge-card{background:linear-gradient(135deg,#faf5ff,#f0f4ff);border:1px solid #e9e5f5;border-radius:14px;padding:16px;text-align:center;transition:transform .15s,box-shadow .15s}
+.badge-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(99,102,241,.12)}
+.badge-card .badge-ico{font-size:36px;margin-bottom:8px}
+.badge-card .badge-title{font-size:13px;font-weight:700}
+.badge-card .badge-sub{font-size:11px;color:var(--text-light);margin-top:2px}
+
+/* ── Resultados (Activity Monitor) ── */
+.monitor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.stat-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;text-align:center}
+.stat-val{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:12px;color:var(--text-light);margin-top:4px}
+.stat-bar{height:6px;background:#e2e8f0;border-radius:3px;margin-top:10px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),#06b6d4);transition:width 1s ease}
+
+/* ── Habilidades (App Store grid) ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.skill-app{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:14px 8px;text-align:center;cursor:default;transition:transform .15s,box-shadow .15s}
+.skill-app:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.skill-app .sa-icon{font-size:30px;margin-bottom:6px}
+.skill-app .sa-name{font-size:11px;font-weight:700}
+.skill-app .sa-cat{font-size:9px;color:var(--text-light);margin-top:2px;text-transform:uppercase}
+
+/* ── Contato (Mail compose) ── */
+.mail-compose{font-size:13px}
+.mail-field{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #eee;gap:8px}
+.mail-field .mf-label{font-size:12px;color:var(--text-light);min-width:36px;font-weight:600}
+.mail-field .mf-value{color:var(--text);font-size:13px}
+.mail-field a{color:var(--accent);text-decoration:none;font-weight:500}
+.mail-field a:hover{text-decoration:underline}
+.mail-body{margin-top:16px;padding:14px;background:#fafbfc;border-radius:10px;font-size:13px;line-height:1.7;color:#555;min-height:100px}
+
+/* ── Lixeira Easter Egg ── */
+.trash-content{text-align:center;padding:40px 20px}
+.trash-content .big-ico{font-size:64px;margin-bottom:16px}
+.trash-content p{font-size:14px;color:var(--text-light);margin-top:8px}
+
+/* ── Mobile ── */
+@media(max-width:768px){
+  #menubar{font-size:11px;padding:0 8px}
+  #menubar .left span:not(.apple){display:none}
+  #icons-area{grid-template-columns:repeat(auto-fill,80px);justify-content:center;padding:16px 10px}
+  .desktop-icon .ico{font-size:36px}
+  .desktop-icon .label{font-size:10px}
+  #dock{gap:2px;padding:3px 8px}
+  .dock-icon{font-size:28px;padding:3px}
+  .dock-icon:hover{transform:scale(1.25) translateY(-6px)}
+  .app-window{min-width:auto!important;width:96vw!important;left:2vw!important;top:40px!important;max-height:85vh;border-radius:var(--radius)}
+  .finder-layout{flex-direction:column}
+  .finder-sidebar{width:100%;max-height:120px;border-right:none;border-bottom:1px solid #e5e5ea;display:flex;flex-wrap:wrap;gap:0;padding:6px}
+  .finder-item{font-size:11px;padding:4px 8px}
+  .profile-header{flex-direction:column;text-align:center}
+  .badge-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .monitor-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+
+/* ── Notifications ── */
+.notification{position:fixed;top:40px;right:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border:1px solid #e5e5ea;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);z-index:99000;animation:slideInNotif .35s cubic-bezier(.16,1,.3,1);max-width:320px;display:none}
+.notification.show{display:block}
+@keyframes slideInNotif{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1;transform:translateY(0)}}
+.notification .notif-title{font-size:13px;font-weight:700;margin-bottom:2px}
+.notification .notif-body{font-size:12px;color:var(--text-light)}
+</style>
+</head>
+<body>
+
+<!-- Boot Screen -->
+<div id="boot-screen">
+  <div class="logo">🍎</div>
+  <h1>SuzanaOS</h1>
+  <div class="progress-track"><div class="progress-fill" id="boot-progress"></div></div>
+</div>
+
+<!-- Desktop -->
+<div id="desktop">
+
+  <!-- Menu Bar -->
+  <div id="menubar">
+    <div class="left">
+      <span class="apple">🍎 SuzanaOS</span>
+      <span>Arquivo</span>
+      <span>Editar</span>
+      <span>Ver</span>
+      <span>Ajuda</span>
+    </div>
+    <div class="right">
+      <span>📶</span>
+      <span>🔋 100%</span>
+      <span id="menu-clock"></span>
+      <img src="imagem-suzana.jpg" alt="Suzana" class="profile-pic" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <!-- Desktop Icons -->
+  <div id="icons-area">
+    <div class="desktop-icon" onclick="openWindow('sobre')">
+      <div class="ico">📁</div>
+      <div class="label">Sobre Mim</div>
+    </div>
+    <div class="desktop-icon" onclick="openWindow('carreira')">
+      <div class="ico">💼</div>
+      <div class="label">Carreira</div>
+    </div>
+    <div class="desktop-icon" onclick="openWindow('formacao')">
+      <div class="ico">🎓</div>
+      <div class="label">Formação</div>
+    </div>
+    <div class="desktop-icon" onclick="openWindow('conquistas')">
+      <div class="ico">🏆</div>
+      <div class="label">Conquistas</div>
+    </div>
+    <div class="desktop-icon" onclick="openWindow('resultados')">
+      <div class="ico">📊</div>
+      <div class="label">Resultados</div>
+    </div>
+    <div class="desktop-icon" onclick="openWindow('habilidades')">
+      <div class="ico">🛠</div>
+      <div class="label">Habilidades</div>
+    </div>
+    <div class="desktop-icon" onclick="openWindow('contato')">
+      <div class="ico">📧</div>
+      <div class="label">Contato</div>
+    </div>
+    <div class="desktop-icon" onclick="window.open('https://www.linkedin.com/in/suzanapfernandes','_blank')">
+      <div class="ico">📄</div>
+      <div class="label">Currículo.pdf</div>
+    </div>
+    <div class="desktop-icon" onclick="openWindow('lixeira')">
+      <div class="ico">🗑</div>
+      <div class="label">Lixeira</div>
+    </div>
+  </div>
+
+  <!-- ═══════ WINDOWS ═══════ -->
+
+  <!-- Sobre Mim -->
+  <div class="app-window" id="win-sobre" style="width:560px;top:60px;left:80px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-sobre')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('sobre')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('sobre')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">📁 Sobre Mim — Finder</div>
+    </div>
+    <div class="win-body">
+      <div class="profile-header">
+        <img src="imagem-suzana.jpg" alt="Suzana Ferreira" onerror="this.outerHTML='<div style=&quot;width:100px;height:100px;border-radius:20px;background:linear-gradient(135deg,#c084fc,#6366f1);display:flex;align-items:center;justify-content:center;font-size:40px&quot;>👩‍💼</div>'">
+        <div class="info">
+          <h2>Suzana Ferreira</h2>
+          <div class="role">Group Product Manager | Data & AI</div>
+          <div class="loc">📍 Rio de Janeiro, Brasil</div>
+        </div>
+      </div>
+      <div class="bio">
+        Mais de 10 anos transformando organizações através de produtos digitais estratégicos, metodologias ágeis e decisões orientadas por dados. Experiência em liderança de squads multidisciplinares, transformação digital e cultura de inovação.
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-light)">🌐 Idiomas</div>
+      <div class="lang-badges">
+        <span class="lang-badge">🇧🇷 Português — Nativo</span>
+        <span class="lang-badge">🇺🇸 Inglês — Fluente</span>
+        <span class="lang-badge">🇪🇸 Espanhol — Bilíngue</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carreira -->
+  <div class="app-window" id="win-carreira" style="width:720px;top:70px;left:120px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-carreira')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('carreira')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('carreira')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">💼 Carreira — Finder</div>
+    </div>
+    <div class="win-body" style="padding:0">
+      <div class="finder-layout">
+        <div class="finder-sidebar">
+          <div class="section-label">Recentes</div>
+          <div class="finder-item active" onclick="showCareer(this,0)"><span class="fi-icon">🚗</span>HVAR / Renault</div>
+          <div class="finder-item" onclick="showCareer(this,1)"><span class="fi-icon">💡</span>Consultoria</div>
+          <div class="finder-item" onclick="showCareer(this,2)"><span class="fi-icon">🧴</span>Grupo Boticário</div>
+          <div class="finder-item" onclick="showCareer(this,3)"><span class="fi-icon">🛢</span>BIP</div>
+          <div class="finder-item" onclick="showCareer(this,4)"><span class="fi-icon">📺</span>Meta / TV Globo</div>
+          <div class="finder-item" onclick="showCareer(this,5)"><span class="fi-icon">📦</span>BossaBox</div>
+          <div class="finder-item" onclick="showCareer(this,6)"><span class="fi-icon">🏢</span>MJV</div>
+          <div class="finder-item" onclick="showCareer(this,7)"><span class="fi-icon">🛒</span>OLX Brasil</div>
+          <div class="section-label">Arquivo</div>
+          <div class="finder-item" onclick="showCareer(this,8)"><span class="fi-icon">📂</span>Início de Carreira</div>
+        </div>
+        <div class="finder-main">
+          <div class="career-card active" data-idx="0">
+            <h3>HVAR Consulting / Renault</h3>
+            <div class="period">2023 — Presente</div>
+            <div class="desc">Gerente de Produtos Sênior e Enterprise Agile Coach atuando na transformação digital do grupo Renault. Liderança de iniciativas estratégicas de produto com foco em Data & AI, otimização de processos e escalação de práticas ágeis na organização.</div>
+            <div class="tags"><span class="tag">Product Management</span><span class="tag">SAFe</span><span class="tag">Data & AI</span><span class="tag">Enterprise Agile</span></div>
+          </div>
+          <div class="career-card" data-idx="1">
+            <h3>Consultoria Independente</h3>
+            <div class="period">2023</div>
+            <div class="desc">Consultoria em Digital Product & Strategy para empresas em fase de transformação. Definição de roadmaps de produto, implementação de OKRs e mentorias de liderança para times de tecnologia.</div>
+            <div class="tags"><span class="tag">Strategy</span><span class="tag">OKRs</span><span class="tag">Mentoria</span></div>
+          </div>
+          <div class="career-card" data-idx="2">
+            <h3>Grupo Boticário</h3>
+            <div class="period">2021 — 2023</div>
+            <div class="desc">Gerente de Transformação Digital liderando a evolução de processos e cultura digital em uma das maiores empresas de beleza do Brasil. Implementação de metodologias ágeis em escala e estruturação de squads de produto.</div>
+            <div class="tags"><span class="tag">Transformação Digital</span><span class="tag">Agile@Scale</span><span class="tag">Squads</span></div>
+          </div>
+          <div class="career-card" data-idx="3">
+            <h3>BIP — Business Integration Partners</h3>
+            <div class="period">2020 — 2021</div>
+            <div class="desc">Product Manager no setor de Oil & Gas, conduzindo projetos de digitalização e otimização de operações em ambiente de alta complexidade regulatória.</div>
+            <div class="tags"><span class="tag">Oil & Gas</span><span class="tag">Product Manager</span><span class="tag">Digitalização</span></div>
+          </div>
+          <div class="career-card" data-idx="4">
+            <h3>Meta / TV Globo</h3>
+            <div class="period">2018 — 2019</div>
+            <div class="desc">Agile Coach suportando times de engenharia e produto na TV Globo. Facilitação de cerimônias, coaching de líderes e estruturação de fluxos de entrega contínua para produtos de mídia digital.</div>
+            <div class="tags"><span class="tag">Agile Coach</span><span class="tag">Mídia Digital</span><span class="tag">Scrum</span></div>
+          </div>
+          <div class="career-card" data-idx="5">
+            <h3>BossaBox</h3>
+            <div class="period">2019</div>
+            <div class="desc">Product Manager em plataforma de gestão de squads remotos. Definição de backlog, priorização de features e colaboração com times distribuídos de design e engenharia.</div>
+            <div class="tags"><span class="tag">Remote Teams</span><span class="tag">Product</span><span class="tag">Startup</span></div>
+          </div>
+          <div class="career-card" data-idx="6">
+            <h3>MJV Technology & Innovation</h3>
+            <div class="period">2018</div>
+            <div class="desc">Head of Agile responsável pela prática ágil da consultoria. Estruturação de frameworks, treinamento de consultores e mentoria de clientes em transformação ágil.</div>
+            <div class="tags"><span class="tag">Head of Agile</span><span class="tag">Frameworks</span><span class="tag">Treinamento</span></div>
+          </div>
+          <div class="career-card" data-idx="7">
+            <h3>OLX Brasil</h3>
+            <div class="period">2013 — 2017</div>
+            <div class="desc">Trajetória de QA Engineer a Agile Coach. Construção da cultura de qualidade e agilidade em um dos maiores marketplaces da América Latina. Liderança de iniciativas de automação e melhoria contínua.</div>
+            <div class="tags"><span class="tag">QA</span><span class="tag">Agile Coach</span><span class="tag">Marketplace</span><span class="tag">Automação</span></div>
+          </div>
+          <div class="career-card" data-idx="8">
+            <h3>Início de Carreira</h3>
+            <div class="period">2007 — 2013</div>
+            <div class="desc">Formação sólida em empresas como RSI Informática, Stefanini IT Solutions e Centralcard, desenvolvendo competências em tecnologia, qualidade de software e processos corporativos.</div>
+            <div class="tags"><span class="tag">RSI</span><span class="tag">Stefanini</span><span class="tag">Centralcard</span><span class="tag">Fundamentos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formação -->
+  <div class="app-window" id="win-formacao" style="width:500px;top:90px;left:180px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-formacao')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('formacao')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('formacao')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">🎓 Formação — Notas</div>
+    </div>
+    <div class="win-body" style="padding:0">
+      <div class="notes-item">
+        <div class="school">Harvard Business School</div>
+        <div class="degree">Business & Management Program</div>
+        <div class="year">2013</div>
+      </div>
+      <div class="notes-item">
+        <div class="school">PUCRS</div>
+        <div class="degree">MBA em Gestão Empresarial</div>
+        <div class="year">2020 — 2021</div>
+      </div>
+      <div class="notes-item">
+        <div class="school">Ohio University</div>
+        <div class="degree">MBA — Business Administration</div>
+        <div class="year">2017 — 2018</div>
+      </div>
+      <div class="notes-item">
+        <div class="school">PUC-Rio</div>
+        <div class="degree">Gerenciamento de Projetos</div>
+        <div class="year">2015 — 2016</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conquistas -->
+  <div class="app-window" id="win-conquistas" style="width:560px;top:80px;left:200px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-conquistas')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('conquistas')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('conquistas')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">🏆 Conquistas — Certificações</div>
+    </div>
+    <div class="win-body">
+      <div class="badge-grid">
+        <div class="badge-card">
+          <div class="badge-ico">🏅</div>
+          <div class="badge-title">Doutor Honoris Causa em TI</div>
+          <div class="badge-sub">Reconhecimento acadêmico</div>
+        </div>
+        <div class="badge-card">
+          <div class="badge-ico">🤖</div>
+          <div class="badge-title">AI Product Management 10x</div>
+          <div class="badge-sub">Gestão de Produto com IA</div>
+        </div>
+        <div class="badge-card">
+          <div class="badge-ico">📜</div>
+          <div class="badge-title">ITIL Foundation</div>
+          <div class="badge-sub">Gestão de Serviços de TI</div>
+        </div>
+        <div class="badge-card">
+          <div class="badge-ico">🔄</div>
+          <div class="badge-title">Change Management</div>
+          <div class="badge-sub">Gestão de Mudanças</div>
+        </div>
+        <div class="badge-card">
+          <div class="badge-ico">👥</div>
+          <div class="badge-title">Team Design</div>
+          <div class="badge-sub">Design de Times</div>
+        </div>
+        <div class="badge-card">
+          <div class="badge-ico">⚖️</div>
+          <div class="badge-title">LGPD + IA para Líderes</div>
+          <div class="badge-sub">Proteção de Dados & IA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  <div class="app-window" id="win-resultados" style="width:580px;top:75px;left:160px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-resultados')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('resultados')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('resultados')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">📊 Resultados — Monitor de Atividade</div>
+    </div>
+    <div class="win-body">
+      <div class="monitor-grid">
+        <div class="stat-card">
+          <div class="stat-val">+35%</div>
+          <div class="stat-label">Eficiência Operacional</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:0" data-target="85"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">R$2,5M</div>
+          <div class="stat-label">Economia Gerada</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:0" data-target="72"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">200%</div>
+          <div class="stat-label">Aumento de Engajamento</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:0" data-target="95"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">-30%</div>
+          <div class="stat-label">Time-to-Market</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:0" data-target="70"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">+40</div>
+          <div class="stat-label">Dashboards Criados</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:0" data-target="60"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habilidades -->
+  <div class="app-window" id="win-habilidades" style="width:520px;top:85px;left:140px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-habilidades')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('habilidades')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('habilidades')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">🛠 Habilidades — App Store</div>
+    </div>
+    <div class="win-body">
+      <div class="skills-grid">
+        <div class="skill-app"><div class="sa-icon">🔄</div><div class="sa-name">Scrum</div><div class="sa-cat">Agile</div></div>
+        <div class="skill-app"><div class="sa-icon">📋</div><div class="sa-name">Kanban</div><div class="sa-cat">Agile</div></div>
+        <div class="skill-app"><div class="sa-icon">🏗</div><div class="sa-name">SAFe</div><div class="sa-cat">Framework</div></div>
+        <div class="skill-app"><div class="sa-icon">🎯</div><div class="sa-name">OKRs</div><div class="sa-cat">Estratégia</div></div>
+        <div class="skill-app"><div class="sa-icon">💡</div><div class="sa-name">Design Thinking</div><div class="sa-cat">Inovação</div></div>
+        <div class="skill-app"><div class="sa-icon">🤖</div><div class="sa-name">Data & AI</div><div class="sa-cat">Tecnologia</div></div>
+        <div class="skill-app"><div class="sa-icon">🚀</div><div class="sa-name">Lean Inception</div><div class="sa-cat">Discovery</div></div>
+        <div class="skill-app"><div class="sa-icon">🗺</div><div class="sa-name">Roadmaps</div><div class="sa-cat">Produto</div></div>
+        <div class="skill-app"><div class="sa-icon">📊</div><div class="sa-name">JIRA</div><div class="sa-cat">Ferramenta</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contato -->
+  <div class="app-window" id="win-contato" style="width:500px;top:95px;left:220px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-contato')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('contato')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('contato')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">📧 Contato — Mail</div>
+    </div>
+    <div class="win-body">
+      <div class="mail-compose">
+        <div class="mail-field">
+          <span class="mf-label">Para:</span>
+          <span class="mf-value"><a href="mailto:suzanafernandes@suzanafernandes.com">suzanafernandes@suzanafernandes.com</a></span>
+        </div>
+        <div class="mail-field">
+          <span class="mf-label">LinkedIn:</span>
+          <span class="mf-value"><a href="https://www.linkedin.com/in/suzanapfernandes" target="_blank">linkedin.com/in/suzanapfernandes</a></span>
+        </div>
+        <div class="mail-field">
+          <span class="mf-label">Tel:</span>
+          <span class="mf-value"><a href="tel:+5521999185691">(21) 99918-5691</a></span>
+        </div>
+        <div class="mail-body">
+          Olá Suzana! 👋<br><br>
+          Vi seu portfólio e gostaria de conversar sobre uma oportunidade...<br><br>
+          <span style="color:#bbb;font-style:italic">— Escreva sua mensagem aqui</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lixeira -->
+  <div class="app-window" id="win-lixeira" style="width:400px;top:100px;left:260px">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-lixeira')">
+      <div class="traffic-lights">
+        <div class="tl tl-close" onclick="closeWindow('lixeira')"></div>
+        <div class="tl tl-minimize" onclick="closeWindow('lixeira')"></div>
+        <div class="tl tl-maximize"></div>
+      </div>
+      <div class="win-title">🗑 Lixeira</div>
+    </div>
+    <div class="win-body">
+      <div class="trash-content">
+        <div class="big-ico">🗑</div>
+        <h3 style="font-size:16px">A Lixeira está vazia!</h3>
+        <p>Nenhum arquivo descartado.</p>
+        <p style="margin-top:16px;font-size:12px;color:#a5a5a5">...mas se você está procurando razões para <strong>não</strong> me contratar,<br>talvez encontre aqui. 🤷‍♀️</p>
+        <p style="margin-top:20px;font-size:24px" id="trash-emoji">😄</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dock -->
+  <div id="dock-wrapper">
+    <div id="dock">
+      <div class="dock-icon" onclick="openWindow('sobre')"><span class="tooltip">Sobre Mim</span>📁<div class="dock-dot" id="dot-sobre"></div></div>
+      <div class="dock-icon" onclick="openWindow('carreira')"><span class="tooltip">Carreira</span>💼<div class="dock-dot" id="dot-carreira"></div></div>
+      <div class="dock-icon" onclick="openWindow('formacao')"><span class="tooltip">Formação</span>🎓<div class="dock-dot" id="dot-formacao"></div></div>
+      <div class="dock-icon" onclick="openWindow('conquistas')"><span class="tooltip">Conquistas</span>🏆<div class="dock-dot" id="dot-conquistas"></div></div>
+      <div class="dock-icon" onclick="openWindow('resultados')"><span class="tooltip">Resultados</span>📊<div class="dock-dot" id="dot-resultados"></div></div>
+      <div class="dock-icon" onclick="openWindow('habilidades')"><span class="tooltip">Habilidades</span>🛠<div class="dock-dot" id="dot-habilidades"></div></div>
+      <div class="dock-icon" onclick="openWindow('contato')"><span class="tooltip">Contato</span>📧<div class="dock-dot" id="dot-contato"></div></div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notif">
+    <div class="notif-title">Bem-vindo ao SuzanaOS</div>
+    <div class="notif-body">Clique nos ícones da área de trabalho ou no dock para explorar o portfólio.</div>
+  </div>
+
+</div><!-- /desktop -->
+
+<script>
+// ── Boot Sequence ──
+(function boot(){
+  const bar = document.getElementById('boot-progress');
+  const screen = document.getElementById('boot-screen');
+  const desktop = document.getElementById('desktop');
+  let pct = 0;
+  const iv = setInterval(()=>{
+    pct += Math.random()*8+2;
+    if(pct>100) pct=100;
+    bar.style.width = pct+'%';
+    if(pct>=100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        screen.classList.add('hidden');
+        desktop.classList.add('visible');
+        setTimeout(()=>screen.remove(),700);
+        // welcome notification
+        setTimeout(()=>{
+          const n=document.getElementById('notif');
+          n.classList.add('show');
+          setTimeout(()=>n.classList.remove('show'),4000);
+        },600);
+        // animate result bars
+        setTimeout(animateBars,800);
+      },400);
+    }
+  },60);
+})();
+
+// ── Clock ──
+function updateClock(){
+  const now=new Date();
+  const d=now.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
+  const t=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('menu-clock').textContent=d+' '+t;
+}
+updateClock();
+setInterval(updateClock,15000);
+
+// ── Window Management ──
+let topZ=2000;
+const openWindows=new Set();
+
+function openWindow(id){
+  const win=document.getElementById('win-'+id);
+  if(!win) return;
+  win.classList.add('open');
+  focusWindow(id);
+  openWindows.add(id);
+  updateDots();
+  // animate bars if resultados
+  if(id==='resultados') setTimeout(animateBars,100);
+}
+
+function closeWindow(id){
+  const win=document.getElementById('win-'+id);
+  if(!win) return;
+  win.style.transition='opacity .18s,transform .18s';
+  win.style.opacity='0';
+  win.style.transform='scale(.95)';
+  setTimeout(()=>{
+    win.classList.remove('open','focused');
+    win.style.opacity='';
+    win.style.transform='';
+    win.style.transition='';
+    openWindows.delete(id);
+    updateDots();
+  },180);
+}
+
+function focusWindow(id){
+  document.querySelectorAll('.app-window').forEach(w=>w.classList.remove('focused'));
+  const win=document.getElementById('win-'+id);
+  topZ++;
+  win.style.zIndex=topZ;
+  win.classList.add('focused');
+}
+
+function updateDots(){
+  ['sobre','carreira','formacao','conquistas','resultados','habilidades','contato'].forEach(id=>{
+    const dot=document.getElementById('dot-'+id);
+    if(dot) dot.classList.toggle('active',openWindows.has(id));
+  });
+}
+
+// click window to focus
+document.addEventListener('mousedown',e=>{
+  const win=e.target.closest('.app-window');
+  if(win){
+    const id=win.id.replace('win-','');
+    focusWindow(id);
+  }
+});
+
+// ── Dragging ──
+let dragState=null;
+function startDrag(e,winId){
+  if(e.target.classList.contains('tl')) return;
+  const win=document.getElementById(winId);
+  const rect=win.getBoundingClientRect();
+  dragState={win,offsetX:e.clientX-rect.left,offsetY:e.clientY-rect.top};
+  focusWindow(winId.replace('win-',''));
+  e.preventDefault();
+}
+document.addEventListener('mousemove',e=>{
+  if(!dragState) return;
+  const x=e.clientX-dragState.offsetX;
+  const y=e.clientY-dragState.offsetY;
+  dragState.win.style.left=Math.max(0,x)+'px';
+  dragState.win.style.top=Math.max(0,y)+'px';
+});
+document.addEventListener('mouseup',()=>{dragState=null});
+
+// ── Carreira Finder Navigation ──
+function showCareer(el,idx){
+  el.closest('.finder-sidebar').querySelectorAll('.finder-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  el.closest('.finder-layout').querySelectorAll('.career-card').forEach(c=>{
+    c.classList.toggle('active',parseInt(c.dataset.idx)===idx);
+  });
+}
+
+// ── Animate Stat Bars ──
+function animateBars(){
+  document.querySelectorAll('.stat-bar-fill').forEach(bar=>{
+    const target=bar.dataset.target;
+    setTimeout(()=>{bar.style.width=target+'%'},50);
+  });
+}
+
+// ── Trash Easter Egg ──
+const trashEmojis=['😄','😂','🤭','😜','🫡','💅','🤷‍♀️','😎','🫠'];
+let trashIdx=0;
+document.getElementById('trash-emoji').addEventListener('click',function(){
+  trashIdx=(trashIdx+1)%trashEmojis.length;
+  this.textContent=trashEmojis[trashIdx];
+  this.style.transform='scale(1.3)';
+  setTimeout(()=>this.style.transform='',200);
+});
+
+// ── Touch Support for Dragging ──
+document.addEventListener('touchstart',e=>{
+  const tb=e.target.closest('.win-titlebar');
+  if(!tb||e.target.classList.contains('tl')) return;
+  const win=tb.closest('.app-window');
+  const rect=win.getBoundingClientRect();
+  const touch=e.touches[0];
+  dragState={win,offsetX:touch.clientX-rect.left,offsetY:touch.clientY-rect.top};
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(!dragState) return;
+  const touch=e.touches[0];
+  const x=touch.clientX-dragState.offsetX;
+  const y=touch.clientY-dragState.offsetY;
+  dragState.win.style.left=Math.max(0,x)+'px';
+  dragState.win.style.top=Math.max(0,y)+'px';
+},{passive:true});
+document.addEventListener('touchend',()=>{dragState=null});
+</script>
+</body>
+</html>

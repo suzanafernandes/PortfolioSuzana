@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzana Ferreira — Lv. 99 Group Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#1a1a2e;--bg2:#16213e;--bg3:#0f3460;
+  --parchment:#f5e6c8;--parchment-dark:#d4b896;--parchment-light:#faf0dc;
+  --gold:#ffd700;--gold-dim:#b8960f;--teal:#00d4aa;--crimson:#dc3545;
+  --purple:#a855f7;--blue:#3b82f6;--legendary:#ffd700;--epic:#a855f7;--rare:#3b82f6;--common:#9ca3af;
+  --font-heading:'Cinzel',serif;--font-body:'Rajdhani',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--parchment);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(0,212,170,.06) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 100%,rgba(255,215,0,.04) 0%,transparent 50%),
+    var(--bg);
+}
+
+/* Scanline overlay */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);
+}
+
+/* ===== PIXEL BORDER UTILITY ===== */
+.pixel-border{
+  border:2px solid var(--gold-dim);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,215,0,.1),
+    0 0 0 1px rgba(255,215,0,.15),
+    0 0 20px rgba(255,215,0,.05);
+}
+.pixel-border:hover{
+  border-color:var(--gold);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,215,0,.2),
+    0 0 0 1px rgba(255,215,0,.3),
+    0 0 30px rgba(255,215,0,.1);
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,h2,h3,h4{font-family:var(--font-heading);color:var(--gold);letter-spacing:.05em}
+.section-title{
+  font-size:clamp(1.4rem,3vw,2rem);text-align:center;
+  margin-bottom:2.5rem;text-transform:uppercase;
+  position:relative;padding-bottom:.8rem;
+}
+.section-title::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:120px;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.section-title .subtitle{
+  display:block;font-family:var(--font-body);font-size:.85rem;
+  color:var(--teal);letter-spacing:.15em;margin-top:.3rem;
+  text-transform:uppercase;font-weight:400;
+}
+
+/* ===== CONTAINER ===== */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+section{padding:4rem 0}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* =========================================================
+   1. CHARACTER BANNER
+   ========================================================= */
+.character-banner{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:2rem 1rem;position:relative;
+  background:
+    radial-gradient(ellipse at center,rgba(255,215,0,.03) 0%,transparent 70%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+}
+/* Floating particles */
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{
+  position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;
+  opacity:0;animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(100vh) scale(0)}
+  10%{opacity:.8}
+  90%{opacity:.8}
+  100%{opacity:0;transform:translateY(-10vh) scale(1)}
+}
+
+.banner-content{
+  display:flex;flex-direction:column;align-items:center;gap:2rem;
+  max-width:900px;width:100%;
+}
+
+/* Hexagonal photo frame */
+.photo-frame{
+  width:200px;height:200px;position:relative;
+  animation:gentleBob 4s ease-in-out infinite;
+}
+@keyframes gentleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.photo-hex{
+  width:100%;height:100%;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  overflow:hidden;position:relative;
+}
+.photo-hex img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(1.05) contrast(1.05);
+}
+.photo-hex::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,215,0,.15) 0%,transparent 50%);
+  z-index:1;
+}
+.photo-frame::before{
+  content:'';position:absolute;inset:-6px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:conic-gradient(from 0deg,var(--gold),var(--teal),var(--gold),var(--teal),var(--gold));
+  animation:rotateBorder 4s linear infinite;
+  z-index:-1;
+}
+@keyframes rotateBorder{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+
+.char-name{
+  font-family:var(--font-heading);font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:900;text-align:center;
+  background:linear-gradient(135deg,var(--gold),#fff8dc,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,215,0,.3));
+}
+.char-title{
+  font-family:var(--font-body);font-size:1.1rem;color:var(--teal);
+  letter-spacing:.2em;text-transform:uppercase;text-align:center;
+  margin-top:-.5rem;
+}
+.char-class{
+  font-family:var(--font-heading);font-size:.95rem;
+  color:var(--parchment-dark);letter-spacing:.1em;
+  text-align:center;font-style:italic;
+}
+
+/* HP / MP / EXP bars */
+.bars-container{
+  width:100%;max-width:500px;display:flex;flex-direction:column;gap:.8rem;
+}
+.bar-row{display:flex;align-items:center;gap:.8rem}
+.bar-label{
+  font-family:var(--font-heading);font-size:.85rem;font-weight:700;
+  min-width:40px;text-align:right;
+}
+.bar-label.hp{color:var(--crimson)}
+.bar-label.mp{color:var(--blue)}
+.bar-label.exp{color:var(--teal)}
+
+.bar-track{
+  flex:1;height:20px;background:rgba(0,0,0,.5);
+  border:1px solid rgba(255,255,255,.1);border-radius:2px;
+  overflow:hidden;position:relative;
+}
+.bar-fill{
+  height:100%;border-radius:1px;position:relative;
+  transition:width 2s ease;
+}
+.bar-fill.hp{background:linear-gradient(90deg,#8b0000,var(--crimson),#ff6b6b);width:100%}
+.bar-fill.mp{background:linear-gradient(90deg,#1a3a8a,var(--blue),#60a5fa);width:95%}
+.bar-fill.exp{background:linear-gradient(90deg,#006644,var(--teal),#4ade80);width:87%}
+.bar-fill::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,transparent 50%);
+}
+.bar-value{
+  font-family:var(--font-body);font-size:.75rem;font-weight:700;
+  min-width:65px;text-align:left;color:var(--parchment-dark);
+}
+
+/* Stats row */
+.stats-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;
+  margin-top:1rem;
+}
+.stat-item{
+  display:flex;flex-direction:column;align-items:center;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,215,0,.15);
+  border-radius:4px;padding:.6rem .8rem;min-width:90px;
+  transition:all .3s ease;
+}
+.stat-item:hover{
+  border-color:var(--gold);
+  box-shadow:0 0 15px rgba(255,215,0,.15);
+  transform:translateY(-2px);
+}
+.stat-abbr{
+  font-family:var(--font-heading);font-size:.7rem;font-weight:700;
+  color:var(--gold);letter-spacing:.1em;
+}
+.stat-val{
+  font-family:var(--font-heading);font-size:1.6rem;font-weight:900;
+  color:var(--parchment-light);line-height:1;
+}
+.stat-name{
+  font-size:.65rem;color:var(--parchment-dark);letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+/* =========================================================
+   2. ATRIBUTOS PRINCIPAIS
+   ========================================================= */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:1.2rem;
+}
+.stat-card{
+  background:linear-gradient(135deg,rgba(22,33,62,.9),rgba(15,52,96,.6));
+  border:1px solid rgba(255,215,0,.12);border-radius:6px;
+  padding:1.5rem 1rem;text-align:center;
+  position:relative;overflow:hidden;
+  transition:all .4s ease;cursor:default;
+}
+.stat-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(255,215,0,.08),transparent 60%);
+  opacity:0;transition:opacity .4s ease;
+}
+.stat-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:0 8px 30px rgba(255,215,0,.1);
+}
+.stat-card:hover::before{opacity:1}
+
+.stat-card .icon{font-size:2rem;margin-bottom:.5rem;display:block}
+.stat-card .value{
+  font-family:var(--font-heading);font-size:1.5rem;font-weight:900;
+  color:var(--gold);display:block;margin-bottom:.3rem;
+}
+.stat-card .label{
+  font-size:.85rem;color:var(--parchment-dark);text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+/* =========================================================
+   3. SKILL TREE
+   ========================================================= */
+.skill-tree-container{position:relative;padding:2rem 0}
+
+.skill-tree{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;
+  position:relative;
+}
+.skill-node{
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  position:relative;transition:transform .3s ease;
+}
+.skill-node:hover{transform:scale(1.08)}
+
+.skill-circle{
+  width:80px;height:80px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;position:relative;
+  transition:all .3s ease;
+}
+.skill-circle.master{
+  background:radial-gradient(circle,rgba(255,215,0,.2),rgba(255,215,0,.05));
+  border:3px solid var(--gold);
+  box-shadow:0 0 20px rgba(255,215,0,.3),inset 0 0 15px rgba(255,215,0,.1);
+}
+.skill-circle.maxed{
+  background:radial-gradient(circle,rgba(0,212,170,.15),rgba(0,212,170,.03));
+  border:3px solid var(--teal);
+  box-shadow:0 0 15px rgba(0,212,170,.2),inset 0 0 10px rgba(0,212,170,.1);
+}
+.skill-circle.high{
+  background:radial-gradient(circle,rgba(168,85,247,.15),rgba(168,85,247,.03));
+  border:3px solid var(--purple);
+  box-shadow:0 0 15px rgba(168,85,247,.2),inset 0 0 10px rgba(168,85,247,.1);
+}
+.skill-node:hover .skill-circle{
+  box-shadow:0 0 30px rgba(255,215,0,.4);
+}
+
+.skill-name{
+  font-family:var(--font-heading);font-size:.7rem;font-weight:600;
+  color:var(--parchment);text-align:center;max-width:100px;
+  letter-spacing:.03em;
+}
+.skill-level{
+  font-family:var(--font-body);font-size:.7rem;font-weight:700;
+  padding:.15rem .5rem;border-radius:2px;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.skill-level.master{background:rgba(255,215,0,.2);color:var(--gold)}
+.skill-level.maxed{background:rgba(0,212,170,.2);color:var(--teal)}
+.skill-level.high{background:rgba(168,85,247,.2);color:var(--purple)}
+
+/* Connecting lines via SVG overlay */
+.skill-lines{
+  position:absolute;inset:0;pointer-events:none;
+  z-index:-1;
+}
+
+/* =========================================================
+   4. QUEST LOG (CAREER)
+   ========================================================= */
+.quest-log{display:flex;flex-direction:column;gap:1.2rem}
+
+.quest-card{
+  background:linear-gradient(135deg,rgba(22,33,62,.95),rgba(15,52,96,.5));
+  border:1px solid rgba(255,215,0,.1);border-radius:6px;
+  padding:1.5rem;position:relative;overflow:hidden;
+  transition:all .4s ease;
+}
+.quest-card:hover{
+  border-color:rgba(255,215,0,.3);
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+.quest-card.active{
+  border-color:var(--teal);
+  box-shadow:0 0 20px rgba(0,212,170,.1);
+}
+.quest-card.active::before{
+  content:'MISSAO ATIVA';position:absolute;top:0;right:0;
+  background:var(--teal);color:var(--bg);
+  font-family:var(--font-heading);font-size:.6rem;font-weight:700;
+  padding:.3rem .8rem;letter-spacing:.1em;
+}
+
+.quest-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.quest-org{
+  font-family:var(--font-heading);font-size:1.05rem;font-weight:700;
+  color:var(--gold);
+}
+.quest-role{
+  font-size:.95rem;color:var(--parchment);font-weight:500;
+  margin-top:.15rem;
+}
+.quest-period{
+  font-size:.8rem;color:var(--parchment-dark);
+  white-space:nowrap;font-weight:500;
+}
+
+.quest-stars{display:flex;gap:.15rem;margin:.5rem 0}
+.quest-stars .star{color:var(--gold);font-size:.8rem}
+.quest-stars .star.empty{color:rgba(255,215,0,.2)}
+
+.quest-reward{
+  font-size:.85rem;color:var(--teal);font-style:italic;
+  margin-top:.4rem;
+}
+.quest-reward::before{content:'Recompensa: ';font-weight:700;font-style:normal}
+
+/* =========================================================
+   5. INVENTARIO
+   ========================================================= */
+.inventory-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:.8rem;
+}
+.item-slot{
+  background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.08);
+  border-radius:4px;padding:1rem .5rem;
+  text-align:center;position:relative;
+  transition:all .3s ease;cursor:default;
+}
+.item-slot:hover{transform:translateY(-3px)}
+.item-slot.legendary{border-color:rgba(255,215,0,.4)}
+.item-slot.legendary:hover{box-shadow:0 0 20px rgba(255,215,0,.15);border-color:var(--gold)}
+.item-slot.epic{border-color:rgba(168,85,247,.4)}
+.item-slot.epic:hover{box-shadow:0 0 20px rgba(168,85,247,.15);border-color:var(--purple)}
+.item-slot.rare{border-color:rgba(59,130,246,.4)}
+.item-slot.rare:hover{box-shadow:0 0 20px rgba(59,130,246,.15);border-color:var(--blue)}
+.item-slot.common{border-color:rgba(156,163,175,.3)}
+.item-slot.common:hover{box-shadow:0 0 15px rgba(156,163,175,.1);border-color:var(--common)}
+
+.item-icon{font-size:1.5rem;margin-bottom:.3rem;display:block}
+.item-name{
+  font-family:var(--font-body);font-size:.78rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.03em;
+}
+.item-slot.legendary .item-name{color:var(--gold)}
+.item-slot.epic .item-name{color:var(--purple)}
+.item-slot.rare .item-name{color:var(--blue)}
+.item-slot.common .item-name{color:var(--common)}
+
+.item-rarity{
+  font-size:.55rem;text-transform:uppercase;letter-spacing:.1em;
+  margin-top:.2rem;opacity:.7;
+}
+
+/* =========================================================
+   6. CONQUISTAS
+   ========================================================= */
+.achievements-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1rem;
+}
+.achievement{
+  display:flex;align-items:center;gap:1rem;
+  background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);
+  border-radius:6px;padding:1rem 1.2rem;
+  transition:all .3s ease;
+}
+.achievement:hover{transform:translateX(4px);border-color:rgba(255,215,0,.2)}
+
+.achievement-badge{
+  width:50px;height:50px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+}
+.achievement.legendary .achievement-badge{
+  background:radial-gradient(circle,rgba(255,215,0,.25),rgba(255,215,0,.05));
+  border:2px solid var(--gold);
+  box-shadow:0 0 12px rgba(255,215,0,.2);
+}
+.achievement.epic .achievement-badge{
+  background:radial-gradient(circle,rgba(168,85,247,.2),rgba(168,85,247,.05));
+  border:2px solid var(--purple);
+  box-shadow:0 0 12px rgba(168,85,247,.15);
+}
+.achievement.rare .achievement-badge{
+  background:radial-gradient(circle,rgba(59,130,246,.2),rgba(59,130,246,.05));
+  border:2px solid var(--blue);
+  box-shadow:0 0 12px rgba(59,130,246,.15);
+}
+
+.achievement-info .ach-name{
+  font-family:var(--font-heading);font-size:.85rem;font-weight:600;
+  color:var(--parchment);
+}
+.achievement-info .ach-type{
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;
+  margin-top:.15rem;
+}
+.achievement.legendary .ach-type{color:var(--gold)}
+.achievement.epic .ach-type{color:var(--purple)}
+.achievement.rare .ach-type{color:var(--blue)}
+
+/* =========================================================
+   7. IDIOMAS
+   ========================================================= */
+.languages-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.2rem;max-width:750px;margin:0 auto;
+}
+.lang-card{
+  background:rgba(0,0,0,.25);border:1px solid rgba(255,215,0,.1);
+  border-radius:6px;padding:1.2rem;text-align:center;
+  transition:all .3s ease;
+}
+.lang-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.lang-flag{font-size:2rem;margin-bottom:.4rem}
+.lang-name{
+  font-family:var(--font-heading);font-size:1rem;font-weight:700;
+  color:var(--parchment);
+}
+.lang-proficiency{
+  font-size:.8rem;color:var(--parchment-dark);margin:.2rem 0 .5rem;
+}
+.lang-pips{display:flex;justify-content:center;gap:.3rem}
+.pip{
+  width:18px;height:18px;border-radius:50%;
+  border:2px solid var(--gold-dim);
+  transition:all .3s ease;
+}
+.pip.filled{
+  background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 6px rgba(255,215,0,.4);
+}
+.lang-level-tag{
+  font-family:var(--font-body);font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-top:.5rem;display:inline-block;
+  padding:.2rem .6rem;border-radius:2px;
+}
+.lang-level-tag.max{background:rgba(255,215,0,.2);color:var(--gold)}
+.lang-level-tag.high{background:rgba(0,212,170,.2);color:var(--teal)}
+
+/* =========================================================
+   8. CONTATO
+   ========================================================= */
+.contact-section{
+  text-align:center;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,215,0,.02) 50%,transparent 100%);
+}
+.contact-flavor{
+  font-family:var(--font-body);font-size:1.1rem;
+  color:var(--teal);margin-bottom:2rem;
+}
+.contact-links{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;
+}
+.contact-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,215,0,.2);
+  border-radius:4px;padding:.8rem 1.5rem;
+  color:var(--parchment);text-decoration:none;
+  font-family:var(--font-body);font-size:.95rem;font-weight:600;
+  transition:all .3s ease;letter-spacing:.03em;
+}
+.contact-btn:hover{
+  background:rgba(255,215,0,.1);border-color:var(--gold);
+  color:var(--gold);transform:translateY(-2px);
+  box-shadow:0 4px 15px rgba(255,215,0,.1);
+}
+.contact-btn .btn-icon{font-size:1.2rem}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;padding:2rem;
+  font-size:.75rem;color:rgba(245,230,200,.3);
+  font-family:var(--font-body);letter-spacing:.05em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .stats-row{gap:.6rem}
+  .stat-item{min-width:75px;padding:.4rem .6rem}
+  .stat-val{font-size:1.3rem}
+  .skill-tree{gap:1.5rem}
+  .skill-circle{width:65px;height:65px;font-size:1.4rem}
+  .quest-header{flex-direction:column}
+  .inventory-grid{grid-template-columns:repeat(auto-fill,minmax(95px,1fr))}
+  .achievements-grid{grid-template-columns:1fr}
+  .photo-frame{width:160px;height:160px}
+}
+
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-card .value{font-size:1.2rem}
+  .languages-grid{grid-template-columns:1fr}
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse-gold{
+  0%,100%{box-shadow:0 0 5px rgba(255,215,0,.2)}
+  50%{box-shadow:0 0 20px rgba(255,215,0,.4)}
+}
+@keyframes shimmer{
+  0%{background-position:-200% center}
+  100%{background-position:200% center}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PARTICLES ============ -->
+<div class="particles" id="particles"></div>
+
+<!-- ============ 1. CHARACTER BANNER ============ -->
+<section class="character-banner">
+  <div class="banner-content">
+    <div class="photo-frame">
+      <div class="photo-hex">
+        <img src="imagem-suzana.jpg" alt="Suzana Ferreira" loading="eager">
+      </div>
+    </div>
+
+    <div>
+      <h1 class="char-name">Suzana Ferreira</h1>
+      <p class="char-title">Lv. 99 &mdash; Group Product Manager</p>
+      <p class="char-class">&laquo; Mestre da Transforma&ccedil;&atilde;o Digital &raquo;</p>
+    </div>
+
+    <div class="bars-container">
+      <div class="bar-row">
+        <span class="bar-label hp">HP</span>
+        <div class="bar-track"><div class="bar-fill hp" style="width:0%"></div></div>
+        <span class="bar-value">9999 / 9999</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label mp">MP</span>
+        <div class="bar-track"><div class="bar-fill mp" style="width:0%"></div></div>
+        <span class="bar-value">950 / 1000</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label exp">EXP</span>
+        <div class="bar-track"><div class="bar-fill exp" style="width:0%"></div></div>
+        <span class="bar-value">87% prox. nv.</span>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-abbr">STR</span>
+        <span class="stat-val">18</span>
+        <span class="stat-name">Lideran&ccedil;a</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-abbr">DEX</span>
+        <span class="stat-val">20</span>
+        <span class="stat-name">Agilidade</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-abbr">INT</span>
+        <span class="stat-val">19</span>
+        <span class="stat-name">Estrat&eacute;gia</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-abbr">WIS</span>
+        <span class="stat-val">17</span>
+        <span class="stat-name">Sabedoria</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-abbr">CHA</span>
+        <span class="stat-val">20</span>
+        <span class="stat-name">Comunica&ccedil;&atilde;o</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-abbr">CON</span>
+        <span class="stat-val">18</span>
+        <span class="stat-name">Resili&ecirc;ncia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ATRIBUTOS PRINCIPAIS ============ -->
+<section id="atributos">
+  <div class="container">
+    <h2 class="section-title reveal">Atributos Principais<span class="subtitle">B&ocirc;nus de status ativados</span></h2>
+    <div class="stats-grid">
+      <div class="stat-card reveal pixel-border">
+        <span class="icon">&#9889;</span>
+        <span class="value">+35%</span>
+        <span class="label">Efici&ecirc;ncia Operacional</span>
+      </div>
+      <div class="stat-card reveal pixel-border">
+        <span class="icon">&#128176;</span>
+        <span class="value">R$2,5M</span>
+        <span class="label">Redu&ccedil;&atilde;o de custos/ano</span>
+      </div>
+      <div class="stat-card reveal pixel-border">
+        <span class="icon">&#128200;</span>
+        <span class="value">200%</span>
+        <span class="label">Crescimento em engajamento</span>
+      </div>
+      <div class="stat-card reveal pixel-border">
+        <span class="icon">&#9201;</span>
+        <span class="value">&minus;30%</span>
+        <span class="label">Time-to-market</span>
+      </div>
+      <div class="stat-card reveal pixel-border">
+        <span class="icon">&#128202;</span>
+        <span class="value">+40</span>
+        <span class="label">Dashboards entregues</span>
+      </div>
+      <div class="stat-card reveal pixel-border">
+        <span class="icon">&#127942;</span>
+        <span class="value">10+</span>
+        <span class="label">Anos de experi&ecirc;ncia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ARVORE DE HABILIDADES ============ -->
+<section id="habilidades">
+  <div class="container">
+    <h2 class="section-title reveal">&Aacute;rvore de Habilidades<span class="subtitle">Especializações desbloqueadas</span></h2>
+    <div class="skill-tree-container reveal">
+      <div class="skill-tree">
+        <div class="skill-node">
+          <div class="skill-circle master">&#127775;</div>
+          <span class="skill-name">Gest&atilde;o de Produtos</span>
+          <span class="skill-level master">Master</span>
+        </div>
+        <div class="skill-node">
+          <div class="skill-circle master">&#9878;&#65039;</div>
+          <span class="skill-name">Transforma&ccedil;&atilde;o Digital</span>
+          <span class="skill-level master">Master</span>
+        </div>
+        <div class="skill-node">
+          <div class="skill-circle maxed">&#128640;</div>
+          <span class="skill-name">Scrum / Kanban / SAFe</span>
+          <span class="skill-level maxed">Max</span>
+        </div>
+        <div class="skill-node">
+          <div class="skill-circle maxed">&#127919;</div>
+          <span class="skill-name">OKRs &amp; Estrat&eacute;gia</span>
+          <span class="skill-level maxed">Max</span>
+        </div>
+        <div class="skill-node">
+          <div class="skill-circle maxed">&#128161;</div>
+          <span class="skill-name">Design Thinking</span>
+          <span class="skill-level maxed">Max</span>
+        </div>
+        <div class="skill-node">
+          <div class="skill-circle high">&#129302;</div>
+          <span class="skill-name">Data &amp; AI</span>
+          <span class="skill-level high">Lv. 4/5</span>
+        </div>
+        <div class="skill-node">
+          <div class="skill-circle maxed">&#128101;</div>
+          <span class="skill-name">Lideran&ccedil;a &amp; Coaching</span>
+          <span class="skill-level maxed">Max</span>
+        </div>
+        <div class="skill-node">
+          <div class="skill-circle maxed">&#128269;</div>
+          <span class="skill-name">Discovery &amp; Lean</span>
+          <span class="skill-level maxed">Max</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. REGISTRO DE MISSOES ============ -->
+<section id="missoes">
+  <div class="container">
+    <h2 class="section-title reveal">Registro de Miss&otilde;es<span class="subtitle">Hist&oacute;rico de campanhas</span></h2>
+    <div class="quest-log">
+
+      <!-- HVAR / Renault -->
+      <div class="quest-card active reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">HVAR / Renault</div>
+            <div class="quest-role">Gerente de Produtos S&ecirc;nior &bull; Enterprise Agile Coach</div>
+          </div>
+          <div class="quest-period">jul 2023 &mdash; presente</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+        </div>
+        <div class="quest-reward">Transforma&ccedil;&atilde;o &aacute;gil em escala, gest&atilde;o de produtos de engenharia</div>
+      </div>
+
+      <!-- Consultoria -->
+      <div class="quest-card reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">Consultoria Independente</div>
+            <div class="quest-role">Digital Product &amp; Strategy Consultant</div>
+          </div>
+          <div class="quest-period">jan 2023 &mdash; nov 2023</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star empty">&#9733;</span>
+        </div>
+        <div class="quest-reward">Consultoria estrat&eacute;gica, PMO, go-to-market</div>
+      </div>
+
+      <!-- Grupo Boticario -->
+      <div class="quest-card reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">Grupo Botic&aacute;rio</div>
+            <div class="quest-role">Digital Transformation Manager</div>
+          </div>
+          <div class="quest-period">jan 2021 &mdash; jan 2023</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+        </div>
+        <div class="quest-reward">Portf&oacute;lio de produtos digitais, Venda Direta</div>
+      </div>
+
+      <!-- BIP -->
+      <div class="quest-card reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">BIP</div>
+            <div class="quest-role">Product Manager</div>
+          </div>
+          <div class="quest-period">fev 2020 &mdash; jan 2021</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star empty">&#9733;</span>
+        </div>
+        <div class="quest-reward">Oil &amp; Gas, MVPs, mentoria de equipes</div>
+      </div>
+
+      <!-- Meta / TV Globo -->
+      <div class="quest-card reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">Meta / TV Globo</div>
+            <div class="quest-role">Agile Coach</div>
+          </div>
+          <div class="quest-period">ago 2018 &mdash; dez 2019</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star empty">&#9733;</span>
+        </div>
+        <div class="quest-reward">Centro de Excel&ecirc;ncia, coaching, Design Thinking</div>
+      </div>
+
+      <!-- BossaBox -->
+      <div class="quest-card reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">BossaBox</div>
+            <div class="quest-role">Product Manager</div>
+          </div>
+          <div class="quest-period">mar &mdash; jul 2019</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star empty">&#9733;</span><span class="star empty">&#9733;</span>
+        </div>
+        <div class="quest-reward">Gest&atilde;o de produto em startup</div>
+      </div>
+
+      <!-- MJV -->
+      <div class="quest-card reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">MJV</div>
+            <div class="quest-role">Head of Agile</div>
+          </div>
+          <div class="quest-period">jul &mdash; dez 2018</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star empty">&#9733;</span>
+        </div>
+        <div class="quest-reward">Estrat&eacute;gia comercial, treinamentos &aacute;geis</div>
+      </div>
+
+      <!-- OLX -->
+      <div class="quest-card reveal">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">OLX Brasil</div>
+            <div class="quest-role">QA Engineer &amp; Agile Coach</div>
+          </div>
+          <div class="quest-period">nov 2013 &mdash; out 2017</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+        </div>
+        <div class="quest-reward">Automa&ccedil;&atilde;o, CI/CD, BDD, evolu&ccedil;&atilde;o de carreira</div>
+      </div>
+
+      <!-- Earlier quests -->
+      <div class="quest-card reveal" style="opacity:.75">
+        <div class="quest-header">
+          <div>
+            <div class="quest-org">RSI &bull; Stefanini &bull; Centralcard</div>
+            <div class="quest-role">Primeiras miss&otilde;es &mdash; QA &amp; Desenvolvimento</div>
+          </div>
+          <div class="quest-period">2007 &mdash; 2013</div>
+        </div>
+        <div class="quest-stars">
+          <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star empty">&#9733;</span><span class="star empty">&#9733;</span>
+        </div>
+        <div class="quest-reward">Onde tudo come&ccedil;ou &mdash; forjando as bases da aventura</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. INVENTARIO ============ -->
+<section id="inventario">
+  <div class="container">
+    <h2 class="section-title reveal">Invent&aacute;rio<span class="subtitle">Ferramentas &amp; m&eacute;todos equipados</span></h2>
+    <div class="inventory-grid reveal">
+      <div class="item-slot legendary"><span class="item-icon">&#128737;&#65039;</span><span class="item-name">Scrum</span><span class="item-rarity">Lend&aacute;rio</span></div>
+      <div class="item-slot legendary"><span class="item-icon">&#9878;&#65039;</span><span class="item-name">SAFe</span><span class="item-rarity">Lend&aacute;rio</span></div>
+      <div class="item-slot legendary"><span class="item-icon">&#127919;</span><span class="item-name">OKRs</span><span class="item-rarity">Lend&aacute;rio</span></div>
+      <div class="item-slot epic"><span class="item-icon">&#128203;</span><span class="item-name">Kanban</span><span class="item-rarity">&Eacute;pico</span></div>
+      <div class="item-slot epic"><span class="item-icon">&#128161;</span><span class="item-name">Design Thinking</span><span class="item-rarity">&Eacute;pico</span></div>
+      <div class="item-slot epic"><span class="item-icon">&#128640;</span><span class="item-name">Lean Inception</span><span class="item-rarity">&Eacute;pico</span></div>
+      <div class="item-slot epic"><span class="item-icon">&#128506;</span><span class="item-name">Roadmaps</span><span class="item-rarity">&Eacute;pico</span></div>
+      <div class="item-slot rare"><span class="item-icon">&#128295;</span><span class="item-name">JIRA</span><span class="item-rarity">Raro</span></div>
+      <div class="item-slot rare"><span class="item-icon">&#128202;</span><span class="item-name">Power BI</span><span class="item-rarity">Raro</span></div>
+      <div class="item-slot rare"><span class="item-icon">&#128172;</span><span class="item-name">Miro</span><span class="item-rarity">Raro</span></div>
+      <div class="item-slot rare"><span class="item-icon">&#127912;</span><span class="item-name">Figma</span><span class="item-rarity">Raro</span></div>
+      <div class="item-slot common"><span class="item-icon">&#128209;</span><span class="item-name">Confluence</span><span class="item-rarity">Comum</span></div>
+      <div class="item-slot common"><span class="item-icon">&#128232;</span><span class="item-name">Slack</span><span class="item-rarity">Comum</span></div>
+      <div class="item-slot common"><span class="item-icon">&#128187;</span><span class="item-name">Notion</span><span class="item-rarity">Comum</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CONQUISTAS ============ -->
+<section id="conquistas">
+  <div class="container">
+    <h2 class="section-title reveal">Conquistas Desbloqueadas<span class="subtitle">Feitos not&aacute;veis</span></h2>
+    <div class="achievements-grid">
+      <div class="achievement legendary reveal">
+        <div class="achievement-badge">&#127941;</div>
+        <div class="achievement-info">
+          <div class="ach-name">Doutor Honoris Causa em TI</div>
+          <div class="ach-type">Lend&aacute;rio</div>
+        </div>
+      </div>
+      <div class="achievement epic reveal">
+        <div class="achievement-badge">&#127891;</div>
+        <div class="achievement-info">
+          <div class="ach-name">Harvard Business School</div>
+          <div class="ach-type">&Eacute;pico</div>
+        </div>
+      </div>
+      <div class="achievement epic reveal">
+        <div class="achievement-badge">&#127891;</div>
+        <div class="achievement-info">
+          <div class="ach-name">PUCRS &mdash; MBA</div>
+          <div class="ach-type">&Eacute;pico</div>
+        </div>
+      </div>
+      <div class="achievement epic reveal">
+        <div class="achievement-badge">&#127891;</div>
+        <div class="achievement-info">
+          <div class="ach-name">Ohio University &mdash; MBA</div>
+          <div class="ach-type">&Eacute;pico</div>
+        </div>
+      </div>
+      <div class="achievement rare reveal">
+        <div class="achievement-badge">&#128220;</div>
+        <div class="achievement-info">
+          <div class="ach-name">AI Product Management 10x</div>
+          <div class="ach-type">Raro</div>
+        </div>
+      </div>
+      <div class="achievement rare reveal">
+        <div class="achievement-badge">&#128220;</div>
+        <div class="achievement-info">
+          <div class="ach-name">ITIL Foundation</div>
+          <div class="ach-type">Raro</div>
+        </div>
+      </div>
+      <div class="achievement rare reveal">
+        <div class="achievement-badge">&#128220;</div>
+        <div class="achievement-info">
+          <div class="ach-name">Change Management</div>
+          <div class="ach-type">Raro</div>
+        </div>
+      </div>
+      <div class="achievement rare reveal">
+        <div class="achievement-badge">&#128220;</div>
+        <div class="achievement-info">
+          <div class="ach-name">LGPD + IA para L&iacute;deres</div>
+          <div class="ach-type">Raro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. IDIOMAS ============ -->
+<section id="idiomas">
+  <div class="container">
+    <h2 class="section-title reveal">Idiomas Desbloqueados<span class="subtitle">Pacote de localiza&ccedil;&atilde;o</span></h2>
+    <div class="languages-grid">
+      <div class="lang-card reveal">
+        <div class="lang-flag">&#127463;&#127479;</div>
+        <div class="lang-name">Portugu&ecirc;s</div>
+        <div class="lang-proficiency">Nativo</div>
+        <div class="lang-pips">
+          <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div>
+        </div>
+        <div class="lang-level-tag max">Level MAX</div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-flag">&#127482;&#127480;</div>
+        <div class="lang-name">Ingl&ecirc;s</div>
+        <div class="lang-proficiency">Fluente</div>
+        <div class="lang-pips">
+          <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div>
+        </div>
+        <div class="lang-level-tag high">Level 4/5</div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-flag">&#127466;&#127480;</div>
+        <div class="lang-name">Espanhol</div>
+        <div class="lang-proficiency">Bil&iacute;ngue</div>
+        <div class="lang-pips">
+          <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div>
+        </div>
+        <div class="lang-level-tag max">Level MAX</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CONTATO ============ -->
+<section id="contato" class="contact-section">
+  <div class="container">
+    <h2 class="section-title reveal">Convite para o Grupo<span class="subtitle">Recrutar para a raid?</span></h2>
+    <p class="contact-flavor reveal">Quer adicionar ao seu grupo? Envie um convite!</p>
+    <div class="contact-links reveal">
+      <a href="mailto:suzanafernandes@suzanafernandes.com" class="contact-btn">
+        <span class="btn-icon">&#9993;</span> suzanafernandes@suzanafernandes.com
+      </a>
+      <a href="https://linkedin.com/in/suzanapfernandes" target="_blank" rel="noopener" class="contact-btn">
+        <span class="btn-icon">&#128279;</span> LinkedIn
+      </a>
+      <a href="tel:+5521999185691" class="contact-btn">
+        <span class="btn-icon">&#128222;</span> (21) 99918-5691
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Suzana Ferreira &bull; Todos os direitos reservados &bull; Crafted with &#9876;&#65039; &amp; &#10024;</p>
+</footer>
+
+<script>
+// ===== PARTICLES =====
+(function(){
+  const container=document.getElementById('particles');
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(8+Math.random()*12)+'s';
+    p.style.animationDelay=(Math.random()*15)+'s';
+    p.style.width=p.style.height=(1+Math.random()*3)+'px';
+    container.appendChild(p);
+  }
+})();
+
+// ===== ANIMATED BARS =====
+(function(){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const bars=e.target.querySelectorAll('.bar-fill');
+        bars.forEach(b=>{
+          const cls=b.classList;
+          if(cls.contains('hp'))b.style.width='100%';
+          else if(cls.contains('mp'))b.style.width='95%';
+          else if(cls.contains('exp'))b.style.width='87%';
+        });
+        observer.unobserve(e.target);
+      }
+    });
+  },{threshold:.3});
+  document.querySelectorAll('.bars-container').forEach(el=>observer.observe(el));
+})();
+
+// ===== SCROLL REVEAL =====
+(function(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+})();
+
+// ===== STAT ITEM HOVER GLOW (subtle) =====
+document.querySelectorAll('.stat-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    el.style.background='rgba(255,215,0,.08)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    el.style.background='rgba(0,0,0,.3)';
+  });
+});
+</script>
+
+</body>
+</html>

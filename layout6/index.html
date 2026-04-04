@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuzanaFlix — Suzana Ferreira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   SUZANAFLIX — Netflix-inspired Portfolio
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #141414;
+  --bg-card: #1a1a1a;
+  --bg-hover: #222;
+  --red: #e50914;
+  --red-dark: #b20710;
+  --red-glow: rgba(229, 9, 20, 0.4);
+  --white: #ffffff;
+  --gray-100: #e5e5e5;
+  --gray-300: #b3b3b3;
+  --gray-500: #808080;
+  --gray-700: #404040;
+  --gray-800: #2a2a2a;
+  --gray-900: #1a1a1a;
+  --gold: #f5c518;
+  --gold-glow: rgba(245, 197, 24, 0.3);
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --nav-h: 68px;
+  --carousel-gap: 6px;
+  --card-h: 170px;
+  --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--gray-100);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-700); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-500); }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  transition: background 0.4s;
+  background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 100%);
+}
+.navbar.scrolled {
+  background: rgba(20, 20, 20, 0.97);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--red);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  text-shadow: 0 0 20px var(--red-glow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  margin-left: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-300);
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.nav-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--gray-700);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+.nav-avatar:hover { border-color: var(--white); }
+
+/* Mobile menu */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ─── HERO BILLBOARD ─── */
+.hero {
+  position: relative;
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(20,20,20,1) 0%, rgba(20,20,20,0.85) 30%, rgba(20,20,20,0.4) 60%, rgba(20,20,20,0.1) 100%),
+    linear-gradient(to top, rgba(20,20,20,1) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 30%, rgba(229, 9, 20, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 60%, rgba(100, 20, 30, 0.2) 0%, transparent 50%);
+  background-color: #1c0506;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  animation: fadeSlideUp 1s ease-out;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.hero-s {
+  width: 52px;
+  height: 52px;
+  background: var(--red);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--white);
+  box-shadow: 0 4px 20px var(--red-glow);
+}
+.hero-original {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--gray-300);
+  font-weight: 600;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  letter-spacing: 2px;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 14px;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+}
+
+.hero-meta {
+  font-size: 0.9rem;
+  color: var(--gray-300);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hero-meta .match {
+  color: #46d369;
+  font-weight: 700;
+}
+.hero-meta .dot { color: var(--gray-500); }
+.hero-meta .star { color: var(--gold); }
+.hero-meta .badge-premium {
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid rgba(229, 9, 20, 0.3);
+  color: var(--red);
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--gray-100);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 580px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+.btn-red {
+  background: var(--red);
+  color: var(--white);
+}
+.btn-red:hover {
+  background: var(--red-dark);
+  box-shadow: 0 4px 25px var(--red-glow);
+  transform: scale(1.03);
+}
+.btn-gray {
+  background: rgba(109, 109, 110, 0.7);
+  color: var(--white);
+}
+.btn-gray:hover {
+  background: rgba(109, 109, 110, 0.5);
+}
+
+.hero-tags {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+.hero-tags span { color: var(--gray-300); }
+
+/* ─── SECTION COMMON ─── */
+.section {
+  padding: 30px 4% 10px;
+  position: relative;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 1.5px;
+  color: var(--white);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title .emoji { font-size: 1.2rem; }
+
+/* ─── CAROUSEL ─── */
+.carousel-wrapper {
+  position: relative;
+}
+.carousel {
+  display: flex;
+  gap: var(--carousel-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-700) transparent;
+}
+.carousel::-webkit-scrollbar { height: 4px; }
+.carousel::-webkit-scrollbar-thumb { background: var(--gray-700); border-radius: 2px; }
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-70%);
+  width: 44px;
+  height: 90%;
+  background: rgba(20,20,20,0.7);
+  border: none;
+  color: var(--white);
+  font-size: 1.6rem;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carousel-wrapper:hover .carousel-btn { opacity: 1; }
+.carousel-btn:hover { background: rgba(20,20,20,0.9); }
+.carousel-btn.left { left: 0; border-radius: 0 4px 4px 0; }
+.carousel-btn.right { right: 0; border-radius: 4px 0 0 4px; }
+
+/* ─── TOP 10 / EM ALTA CARDS ─── */
+.top10-card {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+  background: linear-gradient(135deg, var(--bg-card) 0%, #222 100%);
+  border-radius: 6px;
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: default;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.top10-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  border-color: rgba(229, 9, 20, 0.2);
+}
+
+.top10-rank {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
+  position: absolute;
+  top: -5px;
+  left: 10px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.top10-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-top: 30px;
+  margin-bottom: 6px;
+}
+.top10-value.green { color: #46d369; }
+.top10-value.gold { color: var(--gold); }
+
+.top10-label {
+  font-size: 0.82rem;
+  color: var(--gray-300);
+  line-height: 1.4;
+}
+
+/* ─── SEASON / CAREER CARDS ─── */
+.seasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.season-card {
+  background: var(--bg-card);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: default;
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+}
+.season-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  border-color: rgba(255,255,255,0.1);
+}
+.season-card:hover .season-thumb-overlay { opacity: 1; }
+
+.season-thumb {
+  height: 120px;
+  position: relative;
+  overflow: hidden;
+}
+.season-thumb-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.season-thumb-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-card) 0%, transparent 60%);
+}
+.season-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(229, 9, 20, 0.08);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.season-number {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--red);
+  color: var(--white);
+  padding: 2px 10px;
+  border-radius: 3px;
+}
+.season-number.origin {
+  background: var(--gray-700);
+}
+
+.season-body {
+  padding: 14px 16px 18px;
+}
+.season-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.season-role {
+  font-size: 0.8rem;
+  color: var(--red);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.season-desc {
+  font-size: 0.82rem;
+  color: var(--gray-300);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.season-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+.season-footer .ep-count {
+  background: var(--gray-800);
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: var(--gray-300);
+}
+
+/* Season color bars */
+.season-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--red);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.season-card:hover::after { opacity: 1; }
+
+/* ─── EDUCATION / DOCUMENTARY CARDS ─── */
+.doc-card {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  background: var(--bg-card);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: default;
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+}
+.doc-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.doc-cover {
+  height: 140px;
+  position: relative;
+  overflow: hidden;
+}
+.doc-cover-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: rgba(255,255,255,0.08);
+  letter-spacing: 6px;
+}
+.doc-cover-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-card) 0%, transparent 70%);
+}
+
+.doc-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  padding: 3px 10px;
+  border-radius: 3px;
+  color: var(--gray-100);
+  font-weight: 600;
+}
+
+.doc-body {
+  padding: 12px 16px 18px;
+}
+.doc-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.doc-school {
+  font-size: 0.82rem;
+  color: var(--gray-300);
+  margin-bottom: 4px;
+}
+.doc-year {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* Cover colors per school */
+.doc-cover.harvard { background: linear-gradient(135deg, #8b0000 0%, #3d0000 100%); }
+.doc-cover.pucrs { background: linear-gradient(135deg, #1a237e 0%, #0d1137 100%); }
+.doc-cover.ohio { background: linear-gradient(135deg, #004d00 0%, #002200 100%); }
+.doc-cover.pucrj { background: linear-gradient(135deg, #1b3a5c 0%, #0a1929 100%); }
+
+/* ─── CERTIFICATION CARDS ─── */
+.cert-card {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+  background: var(--bg-card);
+  border-radius: 6px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: all var(--transition);
+  cursor: default;
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+  overflow: hidden;
+}
+.cert-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.cert-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 14px;
+  background: rgba(229, 9, 20, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.cert-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.cert-sub {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.cert-card.gold-cert {
+  border-color: rgba(245, 197, 24, 0.2);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(245, 197, 24, 0.05) 100%);
+}
+.cert-card.gold-cert .cert-icon {
+  background: rgba(245, 197, 24, 0.15);
+}
+.cert-card.gold-cert:hover {
+  box-shadow: 0 10px 40px var(--gold-glow);
+  border-color: rgba(245, 197, 24, 0.4);
+}
+
+/* ─── GENRE TAGS ─── */
+.genres-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.genre-pill {
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--gray-700);
+  color: var(--gray-100);
+  background: transparent;
+  transition: all var(--transition);
+  cursor: default;
+  white-space: nowrap;
+}
+.genre-pill:hover {
+  border-color: var(--red);
+  color: var(--white);
+  background: rgba(229, 9, 20, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ─── LANGUAGES ─── */
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.lang-card {
+  background: var(--bg-card);
+  border-radius: 6px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: all var(--transition);
+}
+.lang-card:hover {
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-3px);
+}
+.lang-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.lang-detail {
+  font-size: 0.82rem;
+  color: var(--gray-300);
+  line-height: 1.6;
+}
+.lang-flag {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  padding: 60px 4% 40px;
+  border-top: 1px solid var(--gray-800);
+  margin-top: 40px;
+}
+.footer-content {
+  max-width: 800px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--gray-500);
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--gray-300); }
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--gray-700);
+  margin-top: 20px;
+  line-height: 1.6;
+}
+.footer-copy .heart { color: var(--red); }
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* Maturity rating badge */
+.maturity-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gray-500);
+  padding: 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--gray-100);
+}
+
+/* ─── SEASON THUMB COLORS ─── */
+.thumb-hvar { background: linear-gradient(135deg, #0f4c75 0%, #1b1b2f 100%); }
+.thumb-consult { background: linear-gradient(135deg, #2d3436 0%, #0d0d0d 100%); }
+.thumb-boticario { background: linear-gradient(135deg, #0d7a3f 0%, #0a1f12 100%); }
+.thumb-bip { background: linear-gradient(135deg, #e65100 0%, #3e1500 100%); }
+.thumb-meta { background: linear-gradient(135deg, #6a1b9a 0%, #1a0529 100%); }
+.thumb-bossabox { background: linear-gradient(135deg, #1565c0 0%, #0a1929 100%); }
+.thumb-mjv { background: linear-gradient(135deg, #c62828 0%, #2a0808 100%); }
+.thumb-olx { background: linear-gradient(135deg, #ff8f00 0%, #3e2200 100%); }
+.thumb-inicio { background: linear-gradient(135deg, #455a64 0%, #1a2327 100%); }
+
+.thumb-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.2rem;
+  opacity: 0.15;
+  font-family: var(--font-display);
+  letter-spacing: 4px;
+  color: var(--white);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    background: rgba(20,20,20,0.98);
+    padding: 20px 4%;
+    gap: 16px;
+    border-bottom: 1px solid var(--gray-800);
+  }
+
+  .hero { min-height: 80vh; padding-top: calc(var(--nav-h) + 20px); }
+  .hero-title { font-size: 2.2rem; }
+  .hero-desc { font-size: 0.95rem; }
+
+  .seasons-grid { grid-template-columns: 1fr; }
+  .top10-card { flex: 0 0 170px; }
+  .doc-card { flex: 0 0 240px; }
+  .cert-card { flex: 0 0 170px; }
+
+  .section-title { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-buttons { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+  .hero-meta { font-size: 0.8rem; }
+  .lang-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">SuzanaFlix</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#carreira">Carreira</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#formacao">Formacao</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="nav-right">
+    <img src="imagem-suzana.jpg" alt="Suzana Ferreira" class="nav-avatar">
+  </div>
+</nav>
+
+<!-- ═══════ HERO BILLBOARD ═══════ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-s">S</div>
+      <span class="hero-original">UMA PRODUCAO SUZANAFLIX ORIGINAL</span>
+    </div>
+    <h1 class="hero-title">Suzana Ferreira:<br>A Jornada Completa</h1>
+    <div class="hero-meta">
+      <span class="match">98% relevante</span>
+      <span class="dot">&middot;</span>
+      <span>Temporada 10</span>
+      <span class="dot">&middot;</span>
+      <span>2026</span>
+      <span class="dot">&middot;</span>
+      <span class="star">&#9733; 4.9</span>
+      <span class="dot">&middot;</span>
+      <span class="maturity-badge">L</span>
+      <span class="dot">&middot;</span>
+      <span class="badge-premium">Profissional Premium</span>
+    </div>
+    <p class="hero-desc">Acompanhe a trajetoria de uma profissional que transformou caos em produto, dados em decisoes e times em maquinas de entrega. De QA Engineer a Group Product Manager &mdash; mais de uma decada de resultados epicos.</p>
+    <div class="hero-buttons">
+      <a href="#contato" class="btn btn-red">&#9654; Contratar Agora</a>
+      <a href="#carreira" class="btn btn-gray">&#8505; Mais Informacoes</a>
+    </div>
+    <div class="hero-tags">
+      <span>Emocionante</span> &middot; <span>Inspirador</span> &middot; <span>Baseado em Fatos Reais</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EM ALTA AGORA ═══════ -->
+<section class="section reveal" id="emalta">
+  <h2 class="section-title"><span class="emoji">&#128293;</span> Em Alta Agora &mdash; Top Resultados</h2>
+  <div class="carousel-wrapper">
+    <button class="carousel-btn left" aria-label="Anterior">&lsaquo;</button>
+    <div class="carousel" id="topCarousel">
+      <div class="top10-card">
+        <span class="top10-rank">1</span>
+        <div class="top10-value green">+35%</div>
+        <div class="top10-label">Eficiencia Operacional</div>
+      </div>
+      <div class="top10-card">
+        <span class="top10-rank">2</span>
+        <div class="top10-value gold">R$2,5M</div>
+        <div class="top10-label">Economia por ano</div>
+      </div>
+      <div class="top10-card">
+        <span class="top10-rank">3</span>
+        <div class="top10-value green">200%</div>
+        <div class="top10-label">Engajamento</div>
+      </div>
+      <div class="top10-card">
+        <span class="top10-rank">4</span>
+        <div class="top10-value green">-30%</div>
+        <div class="top10-label">Time-to-market</div>
+      </div>
+      <div class="top10-card">
+        <span class="top10-rank">5</span>
+        <div class="top10-value">+40</div>
+        <div class="top10-label">Dashboards criados</div>
+      </div>
+      <div class="top10-card">
+        <span class="top10-rank">6</span>
+        <div class="top10-value green">60%</div>
+        <div class="top10-label">Produtividade</div>
+      </div>
+    </div>
+    <button class="carousel-btn right" aria-label="Proximo">&rsaquo;</button>
+  </div>
+</section>
+
+<!-- ═══════ TEMPORADAS (CARREIRA) ═══════ -->
+<section class="section reveal" id="carreira">
+  <h2 class="section-title"><span class="emoji">&#127916;</span> Temporadas &mdash; A Serie Completa</h2>
+  <div class="seasons-grid">
+
+    <div class="season-card">
+      <div class="season-thumb thumb-hvar">
+        <span class="thumb-icon">HVAR</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T10</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">HVAR / Renault</div>
+        <div class="season-role">Gerente de Produtos Senior + Enterprise Agile Coach</div>
+        <div class="season-desc">Lideranca estrategica de produtos digitais e transformacao agil em escala na industria automotiva. OKRs, squads e delivery de alto impacto.</div>
+        <div class="season-footer">
+          <span>2023 &mdash; presente</span>
+          <span class="ep-count">Em exibicao</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-consult">
+        <span class="thumb-icon">&#9733;</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T9</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">Consultoria Independente</div>
+        <div class="season-role">Digital Product &amp; Strategy</div>
+        <div class="season-desc">Consultoria para startups e empresas em estrategia de produto digital, roadmaps e go-to-market.</div>
+        <div class="season-footer">
+          <span>2023</span>
+          <span class="ep-count">Especial</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-boticario">
+        <span class="thumb-icon">GB</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T8</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">Grupo Boticario</div>
+        <div class="season-role">Digital Transformation Manager</div>
+        <div class="season-desc">Gestao de transformacao digital em um dos maiores grupos de beleza do Brasil. Processos, cultura agil e inovacao em escala.</div>
+        <div class="season-footer">
+          <span>2021 &mdash; 2023</span>
+          <span class="ep-count">24 episodios</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-bip">
+        <span class="thumb-icon">BIP</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T7</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">BIP</div>
+        <div class="season-role">Product Manager &mdash; Oil &amp; Gas</div>
+        <div class="season-desc">Gestao de produto no setor de Oil &amp; Gas. Discovery, backlog e entrega de solucoes digitais para operacoes criticas.</div>
+        <div class="season-footer">
+          <span>2020 &mdash; 2021</span>
+          <span class="ep-count">12 episodios</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-meta">
+        <span class="thumb-icon">META</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T6</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">Meta / TV Globo</div>
+        <div class="season-role">Agile Coach</div>
+        <div class="season-desc">Coaching agil em uma das maiores empresas de midia do mundo. Kanban, Scrum e melhoria continua em times de tecnologia.</div>
+        <div class="season-footer">
+          <span>2018 &mdash; 2019</span>
+          <span class="ep-count">18 episodios</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-bossabox">
+        <span class="thumb-icon">BB</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T5</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">BossaBox</div>
+        <div class="season-role">Product Manager</div>
+        <div class="season-desc">Gestao de produto em plataforma de squads on-demand. Discovery, metricas e iteracao rapida em startup.</div>
+        <div class="season-footer">
+          <span>2019</span>
+          <span class="ep-count">6 episodios</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-mjv">
+        <span class="thumb-icon">MJV</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T4</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">MJV Technology</div>
+        <div class="season-role">Head of Agile</div>
+        <div class="season-desc">Lideranca da area agil da consultoria. Definicao de frameworks, treinamento de times e implementacao de cultura agil em clientes.</div>
+        <div class="season-footer">
+          <span>2018</span>
+          <span class="ep-count">8 episodios</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-olx">
+        <span class="thumb-icon">OLX</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number">T3</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">OLX Brasil</div>
+        <div class="season-role">QA Engineer &amp; Agile Coach</div>
+        <div class="season-desc">Da qualidade ao agile coaching — evolucao completa dentro de uma das maiores plataformas de classificados do pais.</div>
+        <div class="season-footer">
+          <span>2013 &mdash; 2017</span>
+          <span class="ep-count">48 episodios</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-thumb thumb-inicio">
+        <span class="thumb-icon">01</span>
+        <div class="season-thumb-gradient"></div>
+        <div class="season-thumb-overlay"></div>
+        <span class="season-number origin">T1-2</span>
+      </div>
+      <div class="season-body">
+        <div class="season-title">Inicio da Carreira</div>
+        <div class="season-role">RSI, Stefanini, Centralcard</div>
+        <div class="season-desc">Os primeiros passos: QA, testes, suporte e as fundacoes tecnicas que sustentam toda a trajetoria.</div>
+        <div class="season-footer">
+          <span>2007 &mdash; 2013</span>
+          <span class="ep-count">72 episodios</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ DOCUMENTARIOS (FORMACAO) ═══════ -->
+<section class="section reveal" id="formacao">
+  <h2 class="section-title"><span class="emoji">&#127891;</span> Documentarios &mdash; Formacao Academica</h2>
+  <div class="carousel-wrapper">
+    <button class="carousel-btn left" aria-label="Anterior">&lsaquo;</button>
+    <div class="carousel" id="docCarousel">
+
+      <div class="doc-card">
+        <div class="doc-cover harvard">
+          <div class="doc-cover-inner">HARVARD</div>
+          <div class="doc-cover-gradient"></div>
+          <span class="doc-badge">Documentario</span>
+        </div>
+        <div class="doc-body">
+          <div class="doc-title">Executive Education</div>
+          <div class="doc-school">Harvard Business School</div>
+          <div class="doc-year">2013</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-cover pucrs">
+          <div class="doc-cover-inner">PUCRS</div>
+          <div class="doc-cover-gradient"></div>
+          <span class="doc-badge">Documentario</span>
+        </div>
+        <div class="doc-body">
+          <div class="doc-title">MBA Lideranca, Inovacao e Gestao 4.0</div>
+          <div class="doc-school">PUCRS</div>
+          <div class="doc-year">2020 &mdash; 2021</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-cover ohio">
+          <div class="doc-cover-inner">OHIO</div>
+          <div class="doc-cover-gradient"></div>
+          <span class="doc-badge">Documentario</span>
+        </div>
+        <div class="doc-body">
+          <div class="doc-title">MBA</div>
+          <div class="doc-school">Ohio University</div>
+          <div class="doc-year">2017 &mdash; 2018</div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-cover pucrj">
+          <div class="doc-cover-inner">PUC-RJ</div>
+          <div class="doc-cover-gradient"></div>
+          <span class="doc-badge">Documentario</span>
+        </div>
+        <div class="doc-body">
+          <div class="doc-title">Project Management</div>
+          <div class="doc-school">PUC-RJ</div>
+          <div class="doc-year">2015 &mdash; 2016</div>
+        </div>
+      </div>
+
+    </div>
+    <button class="carousel-btn right" aria-label="Proximo">&rsaquo;</button>
+  </div>
+</section>
+
+<!-- ═══════ COLECAO ESPECIAL (CERTIFICACOES) ═══════ -->
+<section class="section reveal">
+  <h2 class="section-title"><span class="emoji">&#127942;</span> Colecao Especial &mdash; Certificacoes</h2>
+  <div class="carousel-wrapper">
+    <button class="carousel-btn left" aria-label="Anterior">&lsaquo;</button>
+    <div class="carousel" id="certCarousel">
+
+      <div class="cert-card">
+        <div class="cert-icon">&#129302;</div>
+        <div class="cert-name">AI Product Management 10x</div>
+        <div class="cert-sub">Inteligencia Artificial</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">&#128260;</div>
+        <div class="cert-name">Change Management</div>
+        <div class="cert-sub">Gestao de Mudancas</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">&#9881;</div>
+        <div class="cert-name">ITIL Foundation</div>
+        <div class="cert-sub">Gestao de Servicos</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">&#128101;</div>
+        <div class="cert-name">Team Design</div>
+        <div class="cert-sub">Design de Times</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">&#128274;</div>
+        <div class="cert-name">LGPD + IA para Lideres</div>
+        <div class="cert-sub">Privacidade &amp; IA</div>
+      </div>
+
+      <div class="cert-card gold-cert">
+        <div class="cert-icon">&#127775;</div>
+        <div class="cert-name">Doutor Honoris Causa em TI</div>
+        <div class="cert-sub">Reconhecimento Maximo</div>
+      </div>
+
+    </div>
+    <button class="carousel-btn right" aria-label="Proximo">&rsaquo;</button>
+  </div>
+</section>
+
+<!-- ═══════ GENEROS (COMPETENCIAS) ═══════ -->
+<section class="section reveal" id="habilidades">
+  <h2 class="section-title"><span class="emoji">&#127991;</span> Generos</h2>
+  <div class="genres-wrap">
+    <span class="genre-pill">Gestao de Produtos</span>
+    <span class="genre-pill">Scrum</span>
+    <span class="genre-pill">Kanban</span>
+    <span class="genre-pill">SAFe</span>
+    <span class="genre-pill">OKRs</span>
+    <span class="genre-pill">Design Thinking</span>
+    <span class="genre-pill">Data &amp; AI</span>
+    <span class="genre-pill">Transformacao Digital</span>
+    <span class="genre-pill">Lean</span>
+    <span class="genre-pill">Discovery</span>
+    <span class="genre-pill">Lideranca de Squads</span>
+    <span class="genre-pill">Coaching Agil</span>
+  </div>
+</section>
+
+<!-- ═══════ DISPONIVEL EM (IDIOMAS) ═══════ -->
+<section class="section reveal">
+  <h2 class="section-title"><span class="emoji">&#127760;</span> Disponivel em</h2>
+  <div class="lang-grid">
+    <div class="lang-card">
+      <div class="lang-flag">&#127463;&#127479;</div>
+      <div class="lang-name">Portugues</div>
+      <div class="lang-detail">&#127911; Audio Original + Legendas</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-flag">&#127468;&#127463;</div>
+      <div class="lang-name">English</div>
+      <div class="lang-detail">&#127908; Dubbed + Subtitles</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-flag">&#127466;&#127480;</div>
+      <div class="lang-name">Espanol</div>
+      <div class="lang-detail">&#127911; Audio Nativo + Subtitulos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer" id="contato">
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="mailto:suzanafernandes@suzanafernandes.com">&#9993; suzanafernandes@suzanafernandes.com</a>
+      <a href="https://linkedin.com/in/suzanapfernandes" target="_blank" rel="noopener">&#128279; linkedin.com/in/suzanapfernandes</a>
+    </div>
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#carreira">Carreira</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#formacao">Formacao</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 SuzanaFlix. Nenhum sprint foi cancelado durante a producao desta temporada.
+      <br>
+      Feito com <span class="heart">&hearts;</span> e muitos story points.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─── Navbar scroll effect ─── */
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+/* ─── Mobile nav toggle ─── */
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+/* ─── Carousel scroll buttons ─── */
+document.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
+  const carousel = wrapper.querySelector('.carousel');
+  const leftBtn = wrapper.querySelector('.carousel-btn.left');
+  const rightBtn = wrapper.querySelector('.carousel-btn.right');
+  if (!carousel || !leftBtn || !rightBtn) return;
+
+  const scrollAmount = () => carousel.clientWidth * 0.75;
+
+  leftBtn.addEventListener('click', () => {
+    carousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+  });
+  rightBtn.addEventListener('click', () => {
+    carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+  });
+});
+
+/* ─── Scroll reveal ─── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ─── Smooth anchor scroll ─── */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>

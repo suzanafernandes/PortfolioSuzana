@@ -15,11 +15,13 @@
             background: #0f172a;
             color: #e2e8f0;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
+            padding: 3rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         h1 {
@@ -35,112 +37,190 @@
         .subtitle {
             color: #94a3b8;
             font-size: 1.1rem;
-            margin-bottom: 3rem;
-            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-label {
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            margin: 0 auto 2.5rem;
+            border-radius: 1px;
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1100px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
             width: 100%;
+            margin-bottom: 1rem;
         }
 
         .card {
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 2.5rem 2rem;
+            padding: 2rem 1.5rem;
             text-align: center;
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             cursor: pointer;
             text-decoration: none;
             color: inherit;
             display: block;
+            position: relative;
+            overflow: hidden;
         }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2, var(--accent)));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before { opacity: 1; }
 
         .card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
             border-color: var(--accent);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 30px var(--glow);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 0 20px var(--glow);
         }
 
-        .card:nth-child(1) { --accent: #3b82f6; --glow: rgba(59,130,246,0.15); }
-        .card:nth-child(2) { --accent: #f97316; --glow: rgba(249,115,22,0.15); }
-        .card:nth-child(3) { --accent: #8b5cf6; --glow: rgba(139,92,246,0.15); }
-
         .card-number {
-            font-size: 3rem;
+            font-size: 2.5rem;
             font-weight: 800;
-            margin-bottom: 1rem;
-            opacity: 0.15;
+            margin-bottom: 0.8rem;
+            opacity: 0.12;
+            line-height: 1;
         }
 
         .card h2 {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 600;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.6rem;
             color: #f1f5f9;
         }
 
         .card p {
             color: #94a3b8;
-            font-size: 0.95rem;
-            line-height: 1.6;
+            font-size: 0.88rem;
+            line-height: 1.55;
         }
 
         .card .tag {
             display: inline-block;
-            margin-top: 1.2rem;
-            padding: 0.4rem 1rem;
+            margin-top: 1rem;
+            padding: 0.35rem 0.9rem;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 500;
             border: 1px solid var(--accent);
             color: var(--accent);
         }
 
+        /* Color schemes */
+        .card[data-color="blue"]    { --accent: #3b82f6; --accent2: #60a5fa; --glow: rgba(59,130,246,0.12); }
+        .card[data-color="orange"]  { --accent: #f97316; --accent2: #fb923c; --glow: rgba(249,115,22,0.12); }
+        .card[data-color="violet"]  { --accent: #8b5cf6; --accent2: #a78bfa; --glow: rgba(139,92,246,0.12); }
+        .card[data-color="rose"]    { --accent: #e8395a; --accent2: #f5c842; --glow: rgba(232,57,90,0.12); }
+        .card[data-color="gold"]    { --accent: #ffd700; --accent2: #00d4aa; --glow: rgba(255,215,0,0.12); }
+        .card[data-color="red"]     { --accent: #e50914; --accent2: #ff4444; --glow: rgba(229,9,20,0.12); }
+        .card[data-color="purple"]  { --accent: #c084fc; --accent2: #6366f1; --glow: rgba(192,132,252,0.12); }
+
         .footer-note {
-            margin-top: 3rem;
+            margin-top: 2.5rem;
             color: #475569;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-align: center;
         }
 
         @media (max-width: 768px) {
             h1 { font-size: 1.8rem; }
             .cards { grid-template-columns: 1fr; }
+            body { padding: 2rem 1rem; }
         }
     </style>
 </head>
 <body>
-    <h1>Portfolio Suzana Ferreira</h1>
-    <p class="subtitle">Escolha um dos 3 layouts para visualizar</p>
+    <div class="container">
+        <h1>Portfolio Suzana Ferreira</h1>
+        <p class="subtitle">Escolha um layout para visualizar</p>
 
-    <div class="cards">
-        <a href="layout1/" class="card">
-            <div class="card-number">01</div>
-            <h2>Executive Dark</h2>
-            <p>Design elegante e minimalista com tema escuro. Sidebar fixa com navegacao lateral e conteudo rolavel. Inspirado nos melhores portfolios tech.</p>
-            <span class="tag">Dark Theme</span>
-        </a>
+        <p class="section-label">Layouts Classicos</p>
+        <div class="divider"></div>
 
-        <a href="layout2/" class="card">
-            <div class="card-number">02</div>
-            <h2>Clean & Bold</h2>
-            <p>Tema claro com tipografia impactante e cores quentes. Layout editorial com bastante espaco em branco e cards modernos.</p>
-            <span class="tag">Light Theme</span>
-        </a>
+        <div class="cards">
+            <a href="layout1/" class="card" data-color="blue">
+                <div class="card-number">01</div>
+                <h2>Executive Dark</h2>
+                <p>Elegante e minimalista com tema escuro. Sidebar fixa, navegacao lateral, conteudo rolavel.</p>
+                <span class="tag">Dark Sidebar</span>
+            </a>
 
-        <a href="layout3/" class="card">
-            <div class="card-number">03</div>
-            <h2>Creative Gradient</h2>
-            <p>Visual premium com gradientes animados, efeitos glassmorphism e timeline interativa. O mais visualmente impressionante dos tres.</p>
-            <span class="tag">Animated</span>
-        </a>
+            <a href="layout2/" class="card" data-color="orange">
+                <div class="card-number">02</div>
+                <h2>Clean & Bold</h2>
+                <p>Tema claro com tipografia impactante, cores quentes e layout editorial moderno.</p>
+                <span class="tag">Light Editorial</span>
+            </a>
+
+            <a href="layout3/" class="card" data-color="violet">
+                <div class="card-number">03</div>
+                <h2>Creative Gradient</h2>
+                <p>Gradientes animados, glassmorphism, timeline interativa e visual premium.</p>
+                <span class="tag">Animated Glassmorphism</span>
+            </a>
+        </div>
+
+        <p class="section-label">Layouts Criativos</p>
+        <div class="divider"></div>
+
+        <div class="cards">
+            <a href="layout4/" class="card" data-color="rose">
+                <div class="card-number">04</div>
+                <h2>SuzanaStore&trade;</h2>
+                <p>Portfolio em formato de loja online! A Suzana e o "produto" com avaliacoes, ficha tecnica, FAQ e carrinho de compras.</p>
+                <span class="tag">E-commerce</span>
+            </a>
+
+            <a href="layout5/" class="card" data-color="gold">
+                <div class="card-number">05</div>
+                <h2>RPG Character Sheet</h2>
+                <p>Ficha de personagem de RPG com stats, skill tree, quest log, inventario e conquistas desbloqueadas.</p>
+                <span class="tag">Gamification</span>
+            </a>
+
+            <a href="layout6/" class="card" data-color="red">
+                <div class="card-number">06</div>
+                <h2>SuzanaFlix</h2>
+                <p>Plataforma de streaming estilo Netflix. Carreira como temporadas, habilidades como generos, certificacoes como documentarios.</p>
+                <span class="tag">Streaming</span>
+            </a>
+
+            <a href="layout7/" class="card" data-color="purple">
+                <div class="card-number">07</div>
+                <h2>SuzanaOS</h2>
+                <p>Sistema operacional com desktop, dock, janelas arrastáveis e apps. Cada secao do portfolio e um "app" que voce abre.</p>
+                <span class="tag">Desktop OS</span>
+            </a>
+        </div>
+
+        <p class="footer-note">Clique em um layout para visualizar em tela cheia</p>
     </div>
-
-    <p class="footer-note">Clique em um layout para visualizar em tela cheia</p>
 </body>
 </html>
