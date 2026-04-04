@@ -724,7 +724,7 @@
     <div class="store-logo">Suzana<span>Store™</span></div>
     <div class="store-search">
       <input type="text" placeholder="Buscar a melhor PM do mercado…" @focus="searchFocus"/>
-      <button>🔍</button>
+      <button @click.prevent="searchClick">🔍</button>
     </div>
     <nav class="store-nav-links">
       <a href="#">Resultados</a>
@@ -1154,6 +1154,10 @@ createApp({
       showToast('🔍 Resultado da busca: 1 Suzana Ferreira encontrada. Estoque crítico. Última unidade.');
     }
 
+    function searchClick() {
+      showToast('🔍 Não foram encontrados profissionais com esses níveis de requisito');
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1165,7 +1169,7 @@ createApp({
       activeThumb, thumbEmojis, thumbTitles, thumbDescs,
       achievements, ratingBreakdown, specs, bundle, qas,
       starBars, reviews, terms,
-      isDark, toggleTheme, addToCart, wishlist, likeReview, searchFocus
+      isDark, toggleTheme, addToCart, wishlist, likeReview, searchFocus, searchClick
     };
   },
 
