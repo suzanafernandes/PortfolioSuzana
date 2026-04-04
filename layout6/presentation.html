@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuzanaFlix — Layout 06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #141414;
+    color: #e5e5e5;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Netflix red scanline ambient */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(229,9,20,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 100%, rgba(229,9,20,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .back-link {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    color: #808080;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 100;
+    transition: color 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .back-link:hover { color: #fff; }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.15s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #e50914, #b20710);
+    border-radius: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: #fff;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(229,9,20,0.4);
+    letter-spacing: -1px;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e50914;
+    margin-bottom: 16px;
+    box-shadow: 0 0 20px rgba(229,9,20,0.3);
+  }
+
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 80px);
+    color: #e50914;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 4px;
+    text-shadow: 0 0 40px rgba(229,9,20,0.3);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #808080;
+    font-weight: 500;
+  }
+
+  /* Maturity rating */
+  .maturity {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #999;
+  }
+  .maturity-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #999;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ccc;
+  }
+  .match {
+    color: #46d369;
+    font-weight: 600;
+  }
+
+  /* Concept card */
+  .concept-card {
+    background: linear-gradient(180deg, rgba(40,40,40,0.9) 0%, rgba(30,30,30,0.95) 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e50914, transparent);
+  }
+
+  .concept-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #e50914;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .concept-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b3b3b3;
+    font-weight: 300;
+  }
+
+  /* Highlights */
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+  .pill {
+    padding: 8px 18px;
+    background: rgba(229,9,20,0.1);
+    border: 1px solid rgba(229,9,20,0.25);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #e5e5e5;
+    letter-spacing: 0.3px;
+    transition: all 0.25s;
+  }
+  .pill:hover {
+    background: rgba(229,9,20,0.2);
+    border-color: rgba(229,9,20,0.5);
+    transform: translateY(-2px);
+  }
+
+  /* Preview mockup — mini Netflix row */
+  .preview {
+    background: rgba(20,20,20,0.8);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    overflow: hidden;
+  }
+  .preview-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .preview-row {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .preview-card {
+    flex: 0 0 100px;
+    height: 56px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .preview-card:hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    z-index: 2;
+  }
+  .pc-1 { background: linear-gradient(135deg, #e50914, #831010); }
+  .pc-2 { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  .pc-3 { background: linear-gradient(135deg, #0f3460, #533483); }
+  .pc-4 { background: linear-gradient(135deg, #2d132c, #e50914); }
+  .pc-5 { background: linear-gradient(135deg, #1b1b2f, #e50914); }
+  .pc-6 { background: linear-gradient(135deg, #162447, #1f4068); }
+
+  .preview-card span {
+    position: absolute;
+    bottom: 4px;
+    left: 6px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+  }
+
+  /* Play icon in first card */
+  .play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent rgba(255,255,255,0.85);
+  }
+
+  /* Top 10 badge */
+  .top10 {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: #e50914;
+    color: #fff;
+    font-size: 7px;
+    font-weight: 700;
+    padding: 2px 4px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* CTA */
+  .cta-area {
+    text-align: center;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 40px;
+    background: #e50914;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(229,9,20,0.35);
+  }
+  .cta-btn:hover {
+    background: #f40612;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(229,9,20,0.5);
+  }
+
+  .cta-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 70px 16px 40px; }
+    .concept-card { padding: 24px 20px; }
+    .preview-card { flex: 0 0 70px; height: 42px; }
+    .back-link { top: 16px; left: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<a href="../" class="back-link">&#8592; Voltar ao Menu</a>
+
+<div class="page">
+  <div class="header">
+    <div class="logo-badge">S</div>
+    <br>
+    <img src="imagem-suzana.jpg" alt="Suzana" class="avatar">
+    <h1 class="title">SuzanaFlix</h1>
+    <p class="subtitle">Layout 06</p>
+    <div class="maturity">
+      <span class="maturity-badge">PP</span>
+      <span>Profissional Premium</span>
+      <span>&#183;</span>
+      <span class="match">98% match</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-label">Sinopse</div>
+    <p class="concept-text">
+      Bem-vindo à plataforma de streaming da carreira mais assistida do mercado. Este layout transforma o portfolio em uma interface estilo Netflix, onde cada empresa é uma "temporada", as habilidades são "gêneros", e as certificações são "documentários especiais". Com carrosséis horizontais, cards que expandem no hover e uma billboard cinematográfica no topo, a experiência de navegar pelo portfolio se torna tão envolvente quanto maratonar sua série favorita. Classificação: Profissional Premium. 98% match com o que sua empresa precisa.
+    </p>
+  </div>
+
+  <div class="highlights">
+    <span class="pill">Billboard Cinematográfico</span>
+    <span class="pill">Carrosséis Horizontais</span>
+    <span class="pill">Top 10 Métricas</span>
+    <span class="pill">Temporadas de Carreira</span>
+    <span class="pill">98% Match</span>
+  </div>
+
+  <div class="preview">
+    <div class="preview-label">Em Alta Agora</div>
+    <div class="preview-row">
+      <div class="preview-card pc-1">
+        <div class="play-icon"></div>
+      </div>
+      <div class="preview-card pc-2">
+        <div class="top10">Top 10</div>
+        <span>T1</span>
+      </div>
+      <div class="preview-card pc-3"><span>T2</span></div>
+      <div class="preview-card pc-4"><span>T3</span></div>
+      <div class="preview-card pc-5"><span>T4</span></div>
+      <div class="preview-card pc-6"><span>T5</span></div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <a href="index.html" class="cta-btn">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      Assistir Agora
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Gradient — Layout 03</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #0c0015;
+    color: #d4c6e8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.2), transparent 70%);
+    top: -100px; right: -100px;
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(236,72,153,0.15), transparent 70%);
+    bottom: -50px; left: -80px;
+    animation: orbFloat 15s ease-in-out infinite reverse;
+  }
+  .orb-3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(124,58,237,0.1), transparent 70%);
+    top: 50%; left: 60%;
+    animation: orbFloat 10s ease-in-out infinite 3s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(30px, -20px); }
+    66% { transform: translate(-20px, 15px); }
+  }
+
+  .back-link {
+    position: fixed;
+    top: 2rem;
+    left: 2rem;
+    color: rgba(212,198,232,0.4);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.3s;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .back-link:hover { color: #c084fc; }
+  .back-link svg { width: 16px; height: 16px; }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(124,58,237,0.3);
+    box-shadow: 0 0 24px rgba(124,58,237,0.2), 0 0 48px rgba(236,72,153,0.1);
+    margin-bottom: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 0%, #c084fc 40%, #f472b6 70%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .title-underline {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    border-radius: 2px;
+    margin: 1rem auto 0;
+  }
+
+  /* Concept card — glassmorphism */
+  .concept-card {
+    background: rgba(124,58,237,0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(124,58,237,0.15);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(192,132,252,0.4), rgba(244,114,182,0.3), transparent);
+  }
+  .concept-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(236,72,153,0.06), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .concept-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .concept-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(212,198,232,0.7);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Mockup preview — gradient orbs mini */
+  .mockup {
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.35s forwards;
+  }
+
+  .mockup-frame {
+    background: rgba(12,0,21,0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(124,58,237,0.12);
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .mini-orb {
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0.6;
+  }
+  .mini-orb-1 {
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, #7c3aed, transparent);
+    top: 20px; left: 15%;
+    animation: miniFloat 6s ease-in-out infinite;
+  }
+  .mini-orb-2 {
+    width: 60px; height: 60px;
+    background: radial-gradient(circle, #ec4899, transparent);
+    bottom: 25px; right: 20%;
+    animation: miniFloat 8s ease-in-out infinite reverse;
+  }
+  .mini-orb-3 {
+    width: 40px; height: 40px;
+    background: radial-gradient(circle, #c084fc, transparent);
+    top: 50%; left: 50%;
+    animation: miniFloat 5s ease-in-out infinite 1.5s;
+  }
+
+  @keyframes miniFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(10px, -10px) scale(1.1); }
+  }
+
+  /* Timeline mini preview */
+  .mini-timeline {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .mini-timeline .tl-line {
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(180deg, #7c3aed, #ec4899);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 1px;
+  }
+
+  .mini-timeline .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 10px rgba(124,58,237,0.4);
+  }
+
+  .mini-timeline .tl-card {
+    width: 80px;
+    height: 20px;
+    border-radius: 6px;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .mockup-label {
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(212,198,232,0.3);
+    margin-top: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Highlights */
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .tag {
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: rgba(124,58,237,0.08);
+    color: #c084fc;
+    border: 1px solid rgba(124,58,237,0.15);
+    transition: all 0.3s;
+  }
+  .tag:hover {
+    background: rgba(124,58,237,0.15);
+    border-color: rgba(192,132,252,0.3);
+    box-shadow: 0 0 20px rgba(124,58,237,0.15), 0 0 40px rgba(236,72,153,0.05);
+    transform: translateY(-2px);
+  }
+
+  /* CTA */
+  .cta-area {
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.65s forwards;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.3), 0 4px 40px rgba(236,72,153,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124,58,237,0.4), 0 8px 60px rgba(236,72,153,0.2);
+  }
+  .cta-btn:hover::before { opacity: 1; }
+  .cta-btn svg { width: 18px; height: 18px; position: relative; z-index: 1; }
+  .cta-btn span { position: relative; z-index: 1; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 5rem 1rem 3rem; }
+    .concept-card { padding: 1.5rem; }
+    .back-link { top: 1rem; left: 1rem; }
+    .mockup-frame { height: 140px; }
+    .orb-1 { width: 250px; height: 250px; }
+    .orb-2 { width: 200px; height: 200px; }
+    .orb-3 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<a href="../" class="back-link">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+  Voltar ao Menu
+</a>
+
+<div class="container">
+
+  <div class="header">
+    <img src="imagem-suzana.jpg" alt="Suzana" class="avatar" />
+    <p class="subtitle">Layout 03</p>
+    <h1 class="title">Creative Gradient</h1>
+    <div class="title-underline"></div>
+  </div>
+
+  <div class="concept-card">
+    <p class="concept-label">Conceito</p>
+    <p class="concept-text">
+      Para quem quer causar impacto visual imediato. Este layout combina gradientes animados, efeitos de glassmorphism e orbs flutuantes que criam profundidade e movimento. A timeline de carreira é apresentada em um formato alternado esquerda/direita com uma linha gradiente animada conectando cada posição. Contadores animados, badges com efeito de flutuação e cards com brilho no hover — cada detalhe foi pensado para impressionar sem sacrificar a legibilidade.
+    </p>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-frame">
+      <div class="mini-orb mini-orb-1"></div>
+      <div class="mini-orb mini-orb-2"></div>
+      <div class="mini-orb mini-orb-3"></div>
+      <div class="mini-timeline">
+        <div class="tl-line"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-card"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-card"></div>
+      </div>
+    </div>
+    <p class="mockup-label">Orbs animados + timeline gradiente</p>
+  </div>
+
+  <div class="highlights">
+    <span class="tag">Glassmorphism</span>
+    <span class="tag">Orbs Animados</span>
+    <span class="tag">Timeline Interativa</span>
+    <span class="tag">Contadores Animados</span>
+    <span class="tag">Gradiente Roxo→Pink</span>
+  </div>
+
+  <div class="cta-area">
+    <a href="index.html" class="cta-btn">
+      <span>Ver Layout</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>

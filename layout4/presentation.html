@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuzanaStore - Layout 04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5ede8;
+    color: #2c2c2c;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* Subtle pattern overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(232,57,90,0.04) 1px, transparent 0);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .back-link {
+    position: fixed;
+    top: 28px;
+    left: 32px;
+    font-size: 0.85rem;
+    color: #8c7b72;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.3s;
+    z-index: 10;
+    font-weight: 500;
+  }
+  .back-link:hover { color: #e8395a; }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    width: 100%;
+    padding: 80px 24px 60px;
+    animation: fadeUp 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Premium badge */
+  .premium-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f5c842 0%, #f0a830 100%);
+    color: #5a3e00;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(245,200,66,0.35);
+    animation: fadeUp 0.9s 0.15s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .premium-badge svg { width: 12px; height: 12px; }
+
+  /* Header area */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeUp 0.9s 0.1s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .avatar-wrap {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 20px rgba(232,57,90,0.15), 0 0 0 1px rgba(232,57,90,0.1);
+  }
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .subtitle-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e8395a;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  h1 span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.42em;
+    font-weight: 400;
+    vertical-align: super;
+    color: #bfa89e;
+    margin-left: 2px;
+  }
+
+  .layout-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: #a8968c;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* Concept card */
+  .concept-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 30px rgba(0,0,0,0.06);
+    border: 1px solid rgba(232,57,90,0.06);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.9s 0.25s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #e8395a, #f5c842);
+  }
+
+  /* Price tag decoration */
+  .price-tag {
+    position: absolute;
+    top: 20px;
+    right: -8px;
+    background: #e8395a;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 6px 18px 6px 14px;
+    border-radius: 4px 0 0 4px;
+    box-shadow: 0 2px 8px rgba(232,57,90,0.3);
+  }
+  .price-tag::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 0;
+    border: 4px solid transparent;
+    border-top-color: #b02a44;
+    border-right-color: #b02a44;
+  }
+
+  .concept-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c4a99e;
+    margin-bottom: 14px;
+  }
+
+  .concept-text {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: #4a3f3a;
+  }
+
+  /* Highlights */
+  .highlights {
+    margin-bottom: 40px;
+    animation: fadeUp 0.9s 0.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .highlights-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c4a99e;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid rgba(232,57,90,0.12);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #4a3f3a;
+    transition: all 0.3s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .pill:hover {
+    border-color: #e8395a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(232,57,90,0.12);
+  }
+  .pill-icon {
+    font-size: 1rem;
+  }
+
+  /* Cart decoration */
+  .cart-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.9s 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .cart-line {
+    height: 1px;
+    flex: 1;
+    max-width: 120px;
+    background: linear-gradient(90deg, transparent, rgba(232,57,90,0.2), transparent);
+  }
+  .cart-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e8395a, #f5c842);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(232,57,90,0.25);
+  }
+  .cart-icon svg { width: 18px; height: 18px; fill: #fff; }
+
+  /* CTA */
+  .cta-area {
+    text-align: center;
+    animation: fadeUp 0.9s 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #e8395a;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 16px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 4px 16px rgba(232,57,90,0.3);
+    letter-spacing: 0.02em;
+  }
+  .cta-btn:hover {
+    background: #d42e4e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(232,57,90,0.35);
+  }
+  .cta-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    transition: transform 0.3s;
+  }
+  .cta-btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Star rating deco */
+  .stars-deco {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: #c4a99e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .stars-deco .star { color: #f5c842; font-size: 0.9rem; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2.2rem; }
+    .concept-card { padding: 28px 22px; }
+    .back-link { top: 16px; left: 16px; }
+    .container { padding: 60px 16px 40px; }
+    .price-tag { font-size: 0.65rem; padding: 5px 14px 5px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<a href="../" class="back-link">&larr; Voltar ao Menu</a>
+
+<div class="container">
+  <div class="header">
+    <div class="premium-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      PREMIUM SELLER
+    </div>
+    <div class="avatar-wrap">
+      <img src="imagem-suzana.jpg" alt="Suzana">
+    </div>
+    <div class="subtitle-tag">Layout 04</div>
+    <h1>SuzanaStore<span>&trade;</span></h1>
+    <p class="layout-label">Portfolio criativo em formato e-commerce</p>
+  </div>
+
+  <div class="concept-card">
+    <div class="price-tag">BEST SELLER</div>
+    <div class="concept-label">O Conceito</div>
+    <p class="concept-text">
+      E se um portfolio fosse uma loja online? Este layout transforma a experiência profissional
+      da Suzana em um produto à venda — completo com galeria de fotos, avaliações de clientes,
+      ficha técnica, perguntas frequentes e até um botão "Adicionar ao Carrinho". Inspirado nos
+      maiores marketplaces do mundo, cada seção do portfolio ganha uma nova perspectiva:
+      competências viram especificações técnicas, experiências viram avaliações verificadas,
+      e certificações viram selos de garantia. O humor é sutil mas constante — porque quem
+      disse que um portfolio precisa ser chato?
+    </p>
+  </div>
+
+  <div class="highlights">
+    <div class="highlights-label">Destaques do Layout</div>
+    <div class="pills">
+      <div class="pill"><span class="pill-icon">🖼</span> Galeria de Produto</div>
+      <div class="pill"><span class="pill-icon">⭐</span> Avaliações 4.9★</div>
+      <div class="pill"><span class="pill-icon">📋</span> Ficha Técnica</div>
+      <div class="pill"><span class="pill-icon">❓</span> FAQ Interativo</div>
+      <div class="pill"><span class="pill-icon">🛒</span> Carrinho de Compras</div>
+    </div>
+  </div>
+
+  <div class="cart-decoration">
+    <div class="cart-line"></div>
+    <div class="cart-icon">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    </div>
+    <div class="cart-line"></div>
+  </div>
+
+  <div class="cta-area">
+    <a href="index.html" class="cta-btn">
+      Ver Layout
+      <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+    </a>
+    <div class="stars-deco">
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      &nbsp;4.9 (2.847 avaliações)
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

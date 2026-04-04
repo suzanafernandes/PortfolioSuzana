@@ -697,6 +697,27 @@ img { display: block; max-width: 100%; }
   margin-bottom: 8px;
 }
 
+/* ─── BACK LINK ─── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color var(--transition);
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.back-link:hover {
+  color: var(--white);
+  border-color: var(--gray-700);
+}
+
 /* ─── FOOTER ─── */
 .footer {
   padding: 60px 4% 40px;
@@ -814,7 +835,57 @@ img { display: block; max-width: 100%; }
   .btn { width: 100%; justify-content: center; }
   .hero-meta { font-size: 0.8rem; }
   .lang-grid { grid-template-columns: 1fr; }
+  .back-link { display: none; }
 }
+
+/* ─── EXTRA POLISH ─── */
+/* Smooth top10-card number glow on hover */
+.top10-card:hover .top10-rank {
+  opacity: 0.7;
+  -webkit-text-stroke-color: var(--white);
+  transition: all 0.3s ease;
+}
+
+/* Season card active indicator pulse */
+.season-card:first-child .season-number {
+  animation: activePulse 2.5s ease-in-out infinite;
+}
+@keyframes activePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(229,9,20,0); }
+  50% { box-shadow: 0 0 12px 3px rgba(229,9,20,0.4); }
+}
+
+/* Cert card gold shimmer */
+.cert-card.gold-cert::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(245,197,24,0.06) 50%, transparent 60%);
+  background-size: 200% 200%;
+  animation: goldShimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes goldShimmer {
+  0% { background-position: 200% 200%; }
+  100% { background-position: -200% -200%; }
+}
+
+/* Genre pills stagger entrance */
+.genre-pill { transition: all var(--transition), opacity 0.4s ease, transform 0.4s ease; }
+
+/* Footer link subtle underline effect */
+.footer-links a { position: relative; }
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gray-500);
+  transition: width var(--transition);
+}
+.footer-links a:hover::after { width: 100%; }
 </style>
 </head>
 <body>
@@ -824,14 +895,15 @@ img { display: block; max-width: 100%; }
   <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">SuzanaFlix</div>
   <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#inicio">In&iacute;cio</a></li>
     <li><a href="#carreira">Carreira</a></li>
     <li><a href="#habilidades">Habilidades</a></li>
-    <li><a href="#formacao">Formacao</a></li>
+    <li><a href="#formacao">Forma&ccedil;&atilde;o</a></li>
     <li><a href="#contato">Contato</a></li>
   </ul>
   <div class="nav-right">
-    <img src="imagem-suzana.jpg" alt="Suzana Ferreira" class="nav-avatar">
+    <a href="../" class="back-link" title="Voltar ao Menu">&larr; Menu</a>
+    <img src="imagem-suzana.jpg" alt="Suzana Ferreira" class="nav-avatar" onerror="this.style.display='none'">
   </div>
 </nav>
 
@@ -841,7 +913,7 @@ img { display: block; max-width: 100%; }
   <div class="hero-content">
     <div class="hero-badge">
       <div class="hero-s">S</div>
-      <span class="hero-original">UMA PRODUCAO SUZANAFLIX ORIGINAL</span>
+      <span class="hero-original">UMA PRODU&Ccedil;&Atilde;O SUZANAFLIX ORIGINAL</span>
     </div>
     <h1 class="hero-title">Suzana Ferreira:<br>A Jornada Completa</h1>
     <div class="hero-meta">
@@ -857,10 +929,10 @@ img { display: block; max-width: 100%; }
       <span class="dot">&middot;</span>
       <span class="badge-premium">Profissional Premium</span>
     </div>
-    <p class="hero-desc">Acompanhe a trajetoria de uma profissional que transformou caos em produto, dados em decisoes e times em maquinas de entrega. De QA Engineer a Group Product Manager &mdash; mais de uma decada de resultados epicos.</p>
+    <p class="hero-desc">Acompanhe a trajet&oacute;ria de uma profissional que transformou caos em produto, dados em decis&otilde;es e times em m&aacute;quinas de entrega. De QA Engineer a Group Product Manager &mdash; mais de uma d&eacute;cada de resultados &eacute;picos.</p>
     <div class="hero-buttons">
       <a href="#contato" class="btn btn-red">&#9654; Contratar Agora</a>
-      <a href="#carreira" class="btn btn-gray">&#8505; Mais Informacoes</a>
+      <a href="#carreira" class="btn btn-gray">&#8505; Mais Informa&ccedil;&otilde;es</a>
     </div>
     <div class="hero-tags">
       <span>Emocionante</span> &middot; <span>Inspirador</span> &middot; <span>Baseado em Fatos Reais</span>
@@ -877,7 +949,7 @@ img { display: block; max-width: 100%; }
       <div class="top10-card">
         <span class="top10-rank">1</span>
         <div class="top10-value green">+35%</div>
-        <div class="top10-label">Eficiencia Operacional</div>
+        <div class="top10-label">Efici&ecirc;ncia Operacional</div>
       </div>
       <div class="top10-card">
         <span class="top10-rank">2</span>
@@ -905,13 +977,13 @@ img { display: block; max-width: 100%; }
         <div class="top10-label">Produtividade</div>
       </div>
     </div>
-    <button class="carousel-btn right" aria-label="Proximo">&rsaquo;</button>
+    <button class="carousel-btn right" aria-label="Pr&oacute;ximo">&rsaquo;</button>
   </div>
 </section>
 
 <!-- ═══════ TEMPORADAS (CARREIRA) ═══════ -->
 <section class="section reveal" id="carreira">
-  <h2 class="section-title"><span class="emoji">&#127916;</span> Temporadas &mdash; A Serie Completa</h2>
+  <h2 class="section-title"><span class="emoji">&#127916;</span> Temporadas &mdash; A S&eacute;rie Completa</h2>
   <div class="seasons-grid">
 
     <div class="season-card">
@@ -923,11 +995,11 @@ img { display: block; max-width: 100%; }
       </div>
       <div class="season-body">
         <div class="season-title">HVAR / Renault</div>
-        <div class="season-role">Gerente de Produtos Senior + Enterprise Agile Coach</div>
-        <div class="season-desc">Lideranca estrategica de produtos digitais e transformacao agil em escala na industria automotiva. OKRs, squads e delivery de alto impacto.</div>
+        <div class="season-role">Gerente de Produtos S&ecirc;nior + Enterprise Agile Coach</div>
+        <div class="season-desc">Lideran&ccedil;a estrat&eacute;gica de produtos digitais e transforma&ccedil;&atilde;o &aacute;gil em escala na ind&uacute;stria automotiva. OKRs, squads e delivery de alto impacto.</div>
         <div class="season-footer">
           <span>2023 &mdash; presente</span>
-          <span class="ep-count">Em exibicao</span>
+          <span class="ep-count">Em exibi&ccedil;&atilde;o</span>
         </div>
       </div>
     </div>
@@ -942,7 +1014,7 @@ img { display: block; max-width: 100%; }
       <div class="season-body">
         <div class="season-title">Consultoria Independente</div>
         <div class="season-role">Digital Product &amp; Strategy</div>
-        <div class="season-desc">Consultoria para startups e empresas em estrategia de produto digital, roadmaps e go-to-market.</div>
+        <div class="season-desc">Consultoria para startups e empresas em estrat&eacute;gia de produto digital, roadmaps e go-to-market.</div>
         <div class="season-footer">
           <span>2023</span>
           <span class="ep-count">Especial</span>
@@ -958,12 +1030,12 @@ img { display: block; max-width: 100%; }
         <span class="season-number">T8</span>
       </div>
       <div class="season-body">
-        <div class="season-title">Grupo Boticario</div>
+        <div class="season-title">Grupo Botic&aacute;rio</div>
         <div class="season-role">Digital Transformation Manager</div>
-        <div class="season-desc">Gestao de transformacao digital em um dos maiores grupos de beleza do Brasil. Processos, cultura agil e inovacao em escala.</div>
+        <div class="season-desc">Gest&atilde;o de transforma&ccedil;&atilde;o digital em um dos maiores grupos de beleza do Brasil. Processos, cultura &aacute;gil e inova&ccedil;&atilde;o em escala.</div>
         <div class="season-footer">
           <span>2021 &mdash; 2023</span>
-          <span class="ep-count">24 episodios</span>
+          <span class="ep-count">24 epis&oacute;dios</span>
         </div>
       </div>
     </div>
@@ -978,10 +1050,10 @@ img { display: block; max-width: 100%; }
       <div class="season-body">
         <div class="season-title">BIP</div>
         <div class="season-role">Product Manager &mdash; Oil &amp; Gas</div>
-        <div class="season-desc">Gestao de produto no setor de Oil &amp; Gas. Discovery, backlog e entrega de solucoes digitais para operacoes criticas.</div>
+        <div class="season-desc">Gest&atilde;o de produto no setor de Oil &amp; Gas. Discovery, backlog e entrega de solu&ccedil;&otilde;es digitais para opera&ccedil;&otilde;es cr&iacute;ticas.</div>
         <div class="season-footer">
           <span>2020 &mdash; 2021</span>
-          <span class="ep-count">12 episodios</span>
+          <span class="ep-count">12 epis&oacute;dios</span>
         </div>
       </div>
     </div>
@@ -996,10 +1068,10 @@ img { display: block; max-width: 100%; }
       <div class="season-body">
         <div class="season-title">Meta / TV Globo</div>
         <div class="season-role">Agile Coach</div>
-        <div class="season-desc">Coaching agil em uma das maiores empresas de midia do mundo. Kanban, Scrum e melhoria continua em times de tecnologia.</div>
+        <div class="season-desc">Coaching &aacute;gil em uma das maiores empresas de m&iacute;dia do mundo. Kanban, Scrum e melhoria cont&iacute;nua em times de tecnologia.</div>
         <div class="season-footer">
           <span>2018 &mdash; 2019</span>
-          <span class="ep-count">18 episodios</span>
+          <span class="ep-count">18 epis&oacute;dios</span>
         </div>
       </div>
     </div>
@@ -1014,10 +1086,10 @@ img { display: block; max-width: 100%; }
       <div class="season-body">
         <div class="season-title">BossaBox</div>
         <div class="season-role">Product Manager</div>
-        <div class="season-desc">Gestao de produto em plataforma de squads on-demand. Discovery, metricas e iteracao rapida em startup.</div>
+        <div class="season-desc">Gest&atilde;o de produto em plataforma de squads on-demand. Discovery, m&eacute;tricas e itera&ccedil;&atilde;o r&aacute;pida em startup.</div>
         <div class="season-footer">
           <span>2019</span>
-          <span class="ep-count">6 episodios</span>
+          <span class="ep-count">6 epis&oacute;dios</span>
         </div>
       </div>
     </div>
@@ -1032,10 +1104,10 @@ img { display: block; max-width: 100%; }
       <div class="season-body">
         <div class="season-title">MJV Technology</div>
         <div class="season-role">Head of Agile</div>
-        <div class="season-desc">Lideranca da area agil da consultoria. Definicao de frameworks, treinamento de times e implementacao de cultura agil em clientes.</div>
+        <div class="season-desc">Lideran&ccedil;a da &aacute;rea &aacute;gil da consultoria. Defini&ccedil;&atilde;o de frameworks, treinamento de times e implementa&ccedil;&atilde;o de cultura &aacute;gil em clientes.</div>
         <div class="season-footer">
           <span>2018</span>
-          <span class="ep-count">8 episodios</span>
+          <span class="ep-count">8 epis&oacute;dios</span>
         </div>
       </div>
     </div>
@@ -1050,10 +1122,10 @@ img { display: block; max-width: 100%; }
       <div class="season-body">
         <div class="season-title">OLX Brasil</div>
         <div class="season-role">QA Engineer &amp; Agile Coach</div>
-        <div class="season-desc">Da qualidade ao agile coaching — evolucao completa dentro de uma das maiores plataformas de classificados do pais.</div>
+        <div class="season-desc">Da qualidade ao agile coaching &mdash; evolu&ccedil;&atilde;o completa dentro de uma das maiores plataformas de classificados do pa&iacute;s.</div>
         <div class="season-footer">
           <span>2013 &mdash; 2017</span>
-          <span class="ep-count">48 episodios</span>
+          <span class="ep-count">48 epis&oacute;dios</span>
         </div>
       </div>
     </div>
@@ -1066,12 +1138,12 @@ img { display: block; max-width: 100%; }
         <span class="season-number origin">T1-2</span>
       </div>
       <div class="season-body">
-        <div class="season-title">Inicio da Carreira</div>
+        <div class="season-title">In&iacute;cio da Carreira</div>
         <div class="season-role">RSI, Stefanini, Centralcard</div>
-        <div class="season-desc">Os primeiros passos: QA, testes, suporte e as fundacoes tecnicas que sustentam toda a trajetoria.</div>
+        <div class="season-desc">Os primeiros passos: QA, testes, suporte e as funda&ccedil;&otilde;es t&eacute;cnicas que sustentam toda a trajet&oacute;ria.</div>
         <div class="season-footer">
           <span>2007 &mdash; 2013</span>
-          <span class="ep-count">72 episodios</span>
+          <span class="ep-count">72 epis&oacute;dios</span>
         </div>
       </div>
     </div>
@@ -1081,7 +1153,7 @@ img { display: block; max-width: 100%; }
 
 <!-- ═══════ DOCUMENTARIOS (FORMACAO) ═══════ -->
 <section class="section reveal" id="formacao">
-  <h2 class="section-title"><span class="emoji">&#127891;</span> Documentarios &mdash; Formacao Academica</h2>
+  <h2 class="section-title"><span class="emoji">&#127891;</span> Document&aacute;rios &mdash; Forma&ccedil;&atilde;o Acad&ecirc;mica</h2>
   <div class="carousel-wrapper">
     <button class="carousel-btn left" aria-label="Anterior">&lsaquo;</button>
     <div class="carousel" id="docCarousel">
@@ -1090,7 +1162,7 @@ img { display: block; max-width: 100%; }
         <div class="doc-cover harvard">
           <div class="doc-cover-inner">HARVARD</div>
           <div class="doc-cover-gradient"></div>
-          <span class="doc-badge">Documentario</span>
+          <span class="doc-badge">Document&aacute;rio</span>
         </div>
         <div class="doc-body">
           <div class="doc-title">Executive Education</div>
@@ -1103,10 +1175,10 @@ img { display: block; max-width: 100%; }
         <div class="doc-cover pucrs">
           <div class="doc-cover-inner">PUCRS</div>
           <div class="doc-cover-gradient"></div>
-          <span class="doc-badge">Documentario</span>
+          <span class="doc-badge">Document&aacute;rio</span>
         </div>
         <div class="doc-body">
-          <div class="doc-title">MBA Lideranca, Inovacao e Gestao 4.0</div>
+          <div class="doc-title">MBA Lideran&ccedil;a, Inova&ccedil;&atilde;o e Gest&atilde;o 4.0</div>
           <div class="doc-school">PUCRS</div>
           <div class="doc-year">2020 &mdash; 2021</div>
         </div>
@@ -1116,7 +1188,7 @@ img { display: block; max-width: 100%; }
         <div class="doc-cover ohio">
           <div class="doc-cover-inner">OHIO</div>
           <div class="doc-cover-gradient"></div>
-          <span class="doc-badge">Documentario</span>
+          <span class="doc-badge">Document&aacute;rio</span>
         </div>
         <div class="doc-body">
           <div class="doc-title">MBA</div>
@@ -1129,7 +1201,7 @@ img { display: block; max-width: 100%; }
         <div class="doc-cover pucrj">
           <div class="doc-cover-inner">PUC-RJ</div>
           <div class="doc-cover-gradient"></div>
-          <span class="doc-badge">Documentario</span>
+          <span class="doc-badge">Document&aacute;rio</span>
         </div>
         <div class="doc-body">
           <div class="doc-title">Project Management</div>
@@ -1139,13 +1211,13 @@ img { display: block; max-width: 100%; }
       </div>
 
     </div>
-    <button class="carousel-btn right" aria-label="Proximo">&rsaquo;</button>
+    <button class="carousel-btn right" aria-label="Pr&oacute;ximo">&rsaquo;</button>
   </div>
 </section>
 
 <!-- ═══════ COLECAO ESPECIAL (CERTIFICACOES) ═══════ -->
 <section class="section reveal">
-  <h2 class="section-title"><span class="emoji">&#127942;</span> Colecao Especial &mdash; Certificacoes</h2>
+  <h2 class="section-title"><span class="emoji">&#127942;</span> Cole&ccedil;&atilde;o Especial &mdash; Certifica&ccedil;&otilde;es</h2>
   <div class="carousel-wrapper">
     <button class="carousel-btn left" aria-label="Anterior">&lsaquo;</button>
     <div class="carousel" id="certCarousel">
@@ -1153,19 +1225,19 @@ img { display: block; max-width: 100%; }
       <div class="cert-card">
         <div class="cert-icon">&#129302;</div>
         <div class="cert-name">AI Product Management 10x</div>
-        <div class="cert-sub">Inteligencia Artificial</div>
+        <div class="cert-sub">Intelig&ecirc;ncia Artificial</div>
       </div>
 
       <div class="cert-card">
         <div class="cert-icon">&#128260;</div>
         <div class="cert-name">Change Management</div>
-        <div class="cert-sub">Gestao de Mudancas</div>
+        <div class="cert-sub">Gest&atilde;o de Mudan&ccedil;as</div>
       </div>
 
       <div class="cert-card">
         <div class="cert-icon">&#9881;</div>
         <div class="cert-name">ITIL Foundation</div>
-        <div class="cert-sub">Gestao de Servicos</div>
+        <div class="cert-sub">Gest&atilde;o de Servi&ccedil;os</div>
       </div>
 
       <div class="cert-card">
@@ -1176,48 +1248,48 @@ img { display: block; max-width: 100%; }
 
       <div class="cert-card">
         <div class="cert-icon">&#128274;</div>
-        <div class="cert-name">LGPD + IA para Lideres</div>
+        <div class="cert-name">LGPD + IA para L&iacute;deres</div>
         <div class="cert-sub">Privacidade &amp; IA</div>
       </div>
 
       <div class="cert-card gold-cert">
         <div class="cert-icon">&#127775;</div>
         <div class="cert-name">Doutor Honoris Causa em TI</div>
-        <div class="cert-sub">Reconhecimento Maximo</div>
+        <div class="cert-sub">Reconhecimento M&aacute;ximo</div>
       </div>
 
     </div>
-    <button class="carousel-btn right" aria-label="Proximo">&rsaquo;</button>
+    <button class="carousel-btn right" aria-label="Pr&oacute;ximo">&rsaquo;</button>
   </div>
 </section>
 
 <!-- ═══════ GENEROS (COMPETENCIAS) ═══════ -->
 <section class="section reveal" id="habilidades">
-  <h2 class="section-title"><span class="emoji">&#127991;</span> Generos</h2>
+  <h2 class="section-title"><span class="emoji">&#127991;</span> G&ecirc;neros</h2>
   <div class="genres-wrap">
-    <span class="genre-pill">Gestao de Produtos</span>
+    <span class="genre-pill">Gest&atilde;o de Produtos</span>
     <span class="genre-pill">Scrum</span>
     <span class="genre-pill">Kanban</span>
     <span class="genre-pill">SAFe</span>
     <span class="genre-pill">OKRs</span>
     <span class="genre-pill">Design Thinking</span>
     <span class="genre-pill">Data &amp; AI</span>
-    <span class="genre-pill">Transformacao Digital</span>
+    <span class="genre-pill">Transforma&ccedil;&atilde;o Digital</span>
     <span class="genre-pill">Lean</span>
     <span class="genre-pill">Discovery</span>
-    <span class="genre-pill">Lideranca de Squads</span>
-    <span class="genre-pill">Coaching Agil</span>
+    <span class="genre-pill">Lideran&ccedil;a de Squads</span>
+    <span class="genre-pill">Coaching &Aacute;gil</span>
   </div>
 </section>
 
 <!-- ═══════ DISPONIVEL EM (IDIOMAS) ═══════ -->
 <section class="section reveal">
-  <h2 class="section-title"><span class="emoji">&#127760;</span> Disponivel em</h2>
+  <h2 class="section-title"><span class="emoji">&#127760;</span> Dispon&iacute;vel em</h2>
   <div class="lang-grid">
     <div class="lang-card">
       <div class="lang-flag">&#127463;&#127479;</div>
-      <div class="lang-name">Portugues</div>
-      <div class="lang-detail">&#127911; Audio Original + Legendas</div>
+      <div class="lang-name">Portugu&ecirc;s</div>
+      <div class="lang-detail">&#127911; &Aacute;udio Original + Legendas</div>
     </div>
     <div class="lang-card">
       <div class="lang-flag">&#127468;&#127463;</div>
@@ -1226,8 +1298,8 @@ img { display: block; max-width: 100%; }
     </div>
     <div class="lang-card">
       <div class="lang-flag">&#127466;&#127480;</div>
-      <div class="lang-name">Espanol</div>
-      <div class="lang-detail">&#127911; Audio Nativo + Subtitulos</div>
+      <div class="lang-name">Espa&ntilde;ol</div>
+      <div class="lang-detail">&#127911; &Aacute;udio Nativo + Subt&iacute;tulos</div>
     </div>
   </div>
 </section>
@@ -1240,14 +1312,14 @@ img { display: block; max-width: 100%; }
       <a href="https://linkedin.com/in/suzanapfernandes" target="_blank" rel="noopener">&#128279; linkedin.com/in/suzanapfernandes</a>
     </div>
     <div class="footer-links">
-      <a href="#inicio">Inicio</a>
+      <a href="#inicio">In&iacute;cio</a>
       <a href="#carreira">Carreira</a>
       <a href="#habilidades">Habilidades</a>
-      <a href="#formacao">Formacao</a>
+      <a href="#formacao">Forma&ccedil;&atilde;o</a>
       <a href="#contato">Contato</a>
     </div>
     <div class="footer-copy">
-      &copy; 2026 SuzanaFlix. Nenhum sprint foi cancelado durante a producao desta temporada.
+      &copy; 2026 SuzanaFlix. Nenhum sprint foi cancelado durante a produ&ccedil;&atilde;o desta temporada.
       <br>
       Feito com <span class="heart">&hearts;</span> e muitos story points.
     </div>

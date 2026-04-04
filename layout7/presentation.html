@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuzanaOS — Layout 07</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, 'SF Pro Display', system-ui, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #a855f7 60%, #6366f1 100%);
+    background-attachment: fixed;
+    color: #1d1d1f;
+    overflow-x: hidden;
+  }
+
+  /* Floating blobs */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 500px;
+    height: 500px;
+    background: rgba(168,85,247,0.5);
+    top: -100px;
+    right: -100px;
+  }
+  body::after {
+    width: 400px;
+    height: 400px;
+    background: rgba(99,102,241,0.4);
+    bottom: -50px;
+    left: -80px;
+  }
+
+  .back-link {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 100;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.25s;
+  }
+  .back-link:hover {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.2s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  /* Traffic lights */
+  .traffic-lights {
+    display: inline-flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: relative;
+  }
+  .dot-red { background: #ff5f57; box-shadow: 0 0 6px rgba(255,95,87,0.4); }
+  .dot-yellow { background: #febc2e; box-shadow: 0 0 6px rgba(254,188,46,0.4); }
+  .dot-green { background: #28c840; box-shadow: 0 0 6px rgba(40,200,64,0.4); }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .title {
+    font-size: clamp(48px, 9vw, 72px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+  }
+
+  .version-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 12px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* Frosted glass concept card */
+  .concept-card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 36px;
+    box-shadow:
+      0 8px 32px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  .concept-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .concept-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.88);
+    font-weight: 400;
+  }
+
+  /* Highlights */
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .pill {
+    padding: 8px 18px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    transition: all 0.25s;
+  }
+  .pill:hover {
+    background: rgba(255,255,255,0.28);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+
+  /* Preview — mini desktop */
+  .preview {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 0;
+    margin-bottom: 48px;
+    overflow: hidden;
+  }
+
+  /* Mini menu bar */
+  .preview-menubar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+  .preview-menubar-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .preview-apple {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  .preview-desktop {
+    padding: 16px;
+    min-height: 100px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  /* Mini windows */
+  .mini-window {
+    flex: 1;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: transform 0.3s;
+  }
+  .mini-window:hover {
+    transform: translateY(-3px);
+  }
+  .mini-window-bar {
+    display: flex;
+    gap: 4px;
+    padding: 5px 8px;
+    background: rgba(255,255,255,0.15);
+  }
+  .mini-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .mini-dot-r { background: #ff5f57; }
+  .mini-dot-y { background: #febc2e; }
+  .mini-dot-g { background: #28c840; }
+  .mini-window-body {
+    padding: 8px;
+    font-size: 8px;
+    color: rgba(255,255,255,0.5);
+    min-height: 36px;
+  }
+
+  /* Mini dock */
+  .preview-dock {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px 10px;
+  }
+  .dock-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .dock-icon:hover {
+    transform: scale(1.35) translateY(-6px);
+  }
+  .di-1 { background: linear-gradient(135deg, #007aff, #5856d6); }
+  .di-2 { background: linear-gradient(135deg, #34c759, #30d158); }
+  .di-3 { background: linear-gradient(135deg, #ff9500, #ff3b30); }
+  .di-4 { background: linear-gradient(135deg, #af52de, #5856d6); }
+  .di-5 { background: linear-gradient(135deg, #64d2ff, #0a84ff); }
+
+  /* CTA */
+  .cta-area {
+    text-align: center;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 36px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #fff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 14px;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .cta-btn:hover {
+    background: rgba(255,255,255,0.32);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+
+  .power-icon {
+    width: 20px;
+    height: 20px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Clock */
+  .clock {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 70px 16px 40px; }
+    .concept-card { padding: 24px 20px; }
+    .back-link { top: 16px; left: 16px; }
+    .preview-desktop { flex-direction: column; }
+    .mini-window { flex: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a href="../" class="back-link">&#8592; Voltar ao Menu</a>
+
+<div class="page">
+  <div class="header">
+    <div class="traffic-lights">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </div>
+    <br>
+    <img src="imagem-suzana.jpg" alt="Suzana" class="avatar">
+    <h1 class="title">SuzanaOS</h1>
+    <p class="subtitle">Layout 07</p>
+    <span class="version-badge">Versão 1.0 &mdash; Build 2024</span>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-label">Sobre este sistema</div>
+    <p class="concept-text">
+      Boot completo. Este layout simula um sistema operacional completo, com desktop, dock, barra de menu e janelas arrastáveis — cada seção do portfolio é um "aplicativo" que você abre e explora. A barra de menu mostra hora em tempo real, o dock tem efeito de magnificação no hover (como o macOS real), e cada janela tem os botões vermelho/amarelo/verde para fechar, minimizar e maximizar. Até a Lixeira tem um easter egg. Para quem vive no computador, este layout é como estar em casa.
+    </p>
+  </div>
+
+  <div class="highlights">
+    <span class="pill">Boot Animation</span>
+    <span class="pill">Janelas Arrastáveis</span>
+    <span class="pill">Dock com Magnificação</span>
+    <span class="pill">Relógio em Tempo Real</span>
+    <span class="pill">Easter Eggs</span>
+  </div>
+
+  <div class="preview">
+    <div class="preview-menubar">
+      <div class="preview-menubar-left">
+        <span class="preview-apple">&#63743;</span>
+        <span>Finder</span>
+        <span>Arquivo</span>
+        <span>Editar</span>
+      </div>
+      <span class="clock" id="clock">00:00</span>
+    </div>
+    <div class="preview-desktop">
+      <div class="mini-window">
+        <div class="mini-window-bar">
+          <span class="mini-dot mini-dot-r"></span>
+          <span class="mini-dot mini-dot-y"></span>
+          <span class="mini-dot mini-dot-g"></span>
+        </div>
+        <div class="mini-window-body">Sobre.app</div>
+      </div>
+      <div class="mini-window">
+        <div class="mini-window-bar">
+          <span class="mini-dot mini-dot-r"></span>
+          <span class="mini-dot mini-dot-y"></span>
+          <span class="mini-dot mini-dot-g"></span>
+        </div>
+        <div class="mini-window-body">Carreira.app</div>
+      </div>
+      <div class="mini-window">
+        <div class="mini-window-bar">
+          <span class="mini-dot mini-dot-r"></span>
+          <span class="mini-dot mini-dot-y"></span>
+          <span class="mini-dot mini-dot-g"></span>
+        </div>
+        <div class="mini-window-body">Skills.app</div>
+      </div>
+    </div>
+    <div class="preview-dock">
+      <div class="dock-icon di-1"></div>
+      <div class="dock-icon di-2"></div>
+      <div class="dock-icon di-3"></div>
+      <div class="dock-icon di-4"></div>
+      <div class="dock-icon di-5"></div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <a href="index.html" class="cta-btn">
+      <svg class="power-icon" viewBox="0 0 24 24">
+        <line x1="12" y1="2" x2="12" y2="12"/>
+        <path d="M16.24 7.76a6 6 0 1 1-8.49.01"/>
+      </svg>
+      Iniciar Sistema &#8594;
+    </a>
+  </div>
+</div>
+
+<script>
+  // Live clock in menu bar
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = h + ':' + m;
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+</script>
+
+</body>
+</html>

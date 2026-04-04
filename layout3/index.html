@@ -73,6 +73,7 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 20px;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 .glass:hover {
   border-color: rgba(124,58,237,0.3);
@@ -88,6 +89,7 @@ section { position: relative; z-index: 1; padding: 100px 0; }
   color: #f1f5f9;
   margin-bottom: 60px;
   text-align: center;
+  letter-spacing: -0.02em;
 }
 .section-title span {
   background: linear-gradient(135deg, #7c3aed, #ec4899);
@@ -136,7 +138,16 @@ nav.scrolled {
   background: linear-gradient(135deg, #7c3aed, #ec4899);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
+  letter-spacing: -0.02em;
 }
+.nav-back {
+  color: #64748b; text-decoration: none; font-size: 0.82rem; font-weight: 500;
+  display: flex; align-items: center; gap: 6px;
+  transition: color 0.3s;
+}
+.nav-back:hover { color: #ec4899; }
+.nav-back svg { transition: transform 0.3s; }
+.nav-back:hover svg { transform: translateX(-3px); }
 .nav-links { display: flex; gap: 32px; list-style: none; }
 .nav-links a {
   color: #a5b4c4; text-decoration: none; font-size: 0.9rem; font-weight: 500;
@@ -319,6 +330,8 @@ nav.scrolled {
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 8px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 .result-label {
   font-size: 0.9rem; color: #a5b4c4; font-weight: 500;
@@ -543,7 +556,12 @@ footer {
   text-align: center; padding: 40px 24px;
   border-top: 1px solid rgba(255,255,255,0.06);
   font-size: 0.82rem; color: #64748b;
+  letter-spacing: 0.02em;
 }
+footer a {
+  color: #7c3aed; text-decoration: none; transition: color 0.3s;
+}
+footer a:hover { color: #ec4899; }
 
 /* ═══════════════════ RESPONSIVE ═══════════════════ */
 @media (max-width: 900px) {
@@ -588,13 +606,17 @@ footer {
 <!-- ═══ NAV ═══ -->
 <nav id="nav">
   <div class="nav-inner">
+    <a href="../" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      Menu
+    </a>
     <a href="#" class="nav-logo">SF</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#resultados">Resultados</a></li>
       <li><a href="#jornada">Jornada</a></li>
-      <li><a href="#formacao">Formacao</a></li>
-      <li><a href="#competencias">Competencias</a></li>
+      <li><a href="#formacao">Formação</a></li>
+      <li><a href="#competencias">Competências</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">
@@ -610,7 +632,7 @@ footer {
       <span class="hero-label">Portfolio</span>
       <h1 class="hero-name">Suzana<br>Ferreira</h1>
       <p class="hero-roles">Group Product Manager &middot; <strong>Data &amp; AI</strong></p>
-      <p class="hero-tagline">Transformando dados em decisoes estrategicas</p>
+      <p class="hero-tagline">Transformando dados em decisões estratégicas</p>
       <a href="#contato" class="hero-cta">
         Vamos conversar
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -641,7 +663,7 @@ footer {
       </div>
       <div class="sobre-text">
         <h3>Prazer, Suzana!</h3>
-        <p>Mais de 10 anos transformando organizacoes atraves de produtos digitais estrategicos, metodologias ageis e decisoes orientadas por dados. De QA Engineer a Group Product Manager, uma jornada de evolucao continua em empresas como TV Globo, Grupo Boticario e Renault.</p>
+        <p>Mais de 10 anos transformando organizações através de produtos digitais estratégicos, metodologias ágeis e decisões orientadas por dados. De QA Engineer a Group Product Manager, uma jornada de evolução contínua em empresas como TV Globo, Grupo Boticário e Renault.</p>
       </div>
     </div>
   </div>
@@ -654,11 +676,11 @@ footer {
     <div class="results-grid">
       <div class="result-card glass reveal reveal-delay-1">
         <div class="result-number" data-target="10" data-suffix="+">0</div>
-        <div class="result-label">Anos de experiencia</div>
+        <div class="result-label">Anos de experiência</div>
       </div>
       <div class="result-card glass reveal reveal-delay-2">
         <div class="result-number" data-target="35" data-prefix="+" data-suffix="%">0</div>
-        <div class="result-label">Eficiencia operacional</div>
+        <div class="result-label">Eficiência operacional</div>
       </div>
       <div class="result-card glass reveal reveal-delay-3">
         <div class="result-number" data-raw="R$2,5M">0</div>
@@ -681,9 +703,9 @@ footer {
       <div class="tl-item tl-item--left reveal">
         <div class="tl-card glass">
           <div class="tl-company">HVAR</div>
-          <div class="tl-role">Gerente de Produtos Senior</div>
+          <div class="tl-role">Gerente de Produtos Sênior</div>
           <div class="tl-period">Mar 2025 &mdash; Presente</div>
-          <div class="tl-desc">Lideranca estrategica de produtos digitais com foco em inovacao e resultados.</div>
+          <div class="tl-desc">Liderança estratégica de produtos digitais com foco em inovação e resultados.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -693,7 +715,7 @@ footer {
           <div class="tl-company">HVAR &middot; Renault</div>
           <div class="tl-role">Enterprise Agile Coach</div>
           <div class="tl-period">Jul 2023 &mdash; Abr 2025</div>
-          <div class="tl-desc">Transformacao agil corporativa na Renault, otimizando processos e cultura organizacional.</div>
+          <div class="tl-desc">Transformação ágil corporativa na Renault, otimizando processos e cultura organizacional.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -703,7 +725,7 @@ footer {
           <div class="tl-company">Consultoria Independente</div>
           <div class="tl-role">Digital Product &amp; Strategy Consultant</div>
           <div class="tl-period">Jan 2023 &mdash; Nov 2023</div>
-          <div class="tl-desc">Consultoria estrategica em produtos digitais e transformacao para multiplos clientes.</div>
+          <div class="tl-desc">Consultoria estratégica em produtos digitais e transformação para múltiplos clientes.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -713,7 +735,7 @@ footer {
           <div class="tl-company">Grupo Boticario</div>
           <div class="tl-role">Digital Transformation Manager</div>
           <div class="tl-period">Jan 2021 &mdash; Jan 2023</div>
-          <div class="tl-desc">Gestao da transformacao digital, liderando equipes multidisciplinares e entregando impacto mensuravel.</div>
+          <div class="tl-desc">Gestão da transformação digital, liderando equipes multidisciplinares e entregando impacto mensurável.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -723,7 +745,7 @@ footer {
           <div class="tl-company">BIP</div>
           <div class="tl-role">Product Manager</div>
           <div class="tl-period">Fev 2020 &mdash; Jan 2021</div>
-          <div class="tl-desc">Gestao de produtos no setor de Oil &amp; Gas, com foco em eficiencia e inovacao.</div>
+          <div class="tl-desc">Gestão de produtos no setor de Oil &amp; Gas, com foco em eficiência e inovação.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -733,7 +755,7 @@ footer {
           <div class="tl-company">Meta / TV Globo</div>
           <div class="tl-role">Agile Coach</div>
           <div class="tl-period">Ago 2018 &mdash; Dez 2019</div>
-          <div class="tl-desc">Coaching agil e facilitacao de times de alta performance na TV Globo.</div>
+          <div class="tl-desc">Coaching ágil e facilitação de times de alta performance na TV Globo.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -743,7 +765,7 @@ footer {
           <div class="tl-company">BossaBox</div>
           <div class="tl-role">Product Manager</div>
           <div class="tl-period">Mar &mdash; Jul 2019</div>
-          <div class="tl-desc">Gestao de produto em startup de tecnologia com squads remotos.</div>
+          <div class="tl-desc">Gestão de produto em startup de tecnologia com squads remotos.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -753,7 +775,7 @@ footer {
           <div class="tl-company">MJV Technology &amp; Innovation</div>
           <div class="tl-role">Head of Agile</div>
           <div class="tl-period">Jul &mdash; Dez 2018</div>
-          <div class="tl-desc">Lideranca da area agil, definindo padroes e frameworks para a organizacao.</div>
+          <div class="tl-desc">Liderança da área ágil, definindo padrões e frameworks para a organização.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -763,7 +785,7 @@ footer {
           <div class="tl-company">OLX Brasil</div>
           <div class="tl-role">QA Engineer &amp; Agile Coach</div>
           <div class="tl-period">Nov 2013 &mdash; Out 2017</div>
-          <div class="tl-desc">Qualidade de software e transicao para coaching agil, impulsionando melhorias de processo.</div>
+          <div class="tl-desc">Qualidade de software e transição para coaching ágil, impulsionando melhorias de processo.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -771,9 +793,9 @@ footer {
       <div class="tl-item tl-item--right reveal">
         <div class="tl-card glass">
           <div class="tl-company">RSI &middot; Stefanini &middot; Centralcard</div>
-          <div class="tl-role">Inicio da Carreira</div>
+          <div class="tl-role">Início da Carreira</div>
           <div class="tl-period">2007 &mdash; 2013</div>
-          <div class="tl-desc">Fundacao solida em tecnologia, qualidade e processos que moldaram toda a trajetoria profissional.</div>
+          <div class="tl-desc">Fundação sólida em tecnologia, qualidade e processos que moldaram toda a trajetória profissional.</div>
         </div>
         <div class="tl-dot"></div>
       </div>
@@ -785,7 +807,7 @@ footer {
 <!-- ═══ FORMACAO ═══ -->
 <section id="formacao">
   <div class="container">
-    <h2 class="section-title reveal"><span>Formacao Academica</span></h2>
+    <h2 class="section-title reveal"><span>Formação Acadêmica</span></h2>
     <div class="edu-scroll">
       <div class="edu-card glass reveal reveal-delay-1">
         <div class="edu-icon">🎓</div>
@@ -796,7 +818,7 @@ footer {
       <div class="edu-card glass reveal reveal-delay-2">
         <div class="edu-icon">📊</div>
         <div class="edu-school">PUCRS</div>
-        <div class="edu-program">MBA em Gestao Empresarial</div>
+        <div class="edu-program">MBA em Gestão Empresarial</div>
         <div class="edu-year">2020 &mdash; 2021</div>
       </div>
       <div class="edu-card glass reveal reveal-delay-3">
@@ -808,7 +830,7 @@ footer {
       <div class="edu-card glass reveal reveal-delay-4">
         <div class="edu-icon">💡</div>
         <div class="edu-school">PUC-RJ</div>
-        <div class="edu-program">Especializacao</div>
+        <div class="edu-program">Especialização</div>
         <div class="edu-year">2015 &mdash; 2016</div>
       </div>
     </div>
@@ -818,14 +840,14 @@ footer {
 <!-- ═══ CERTIFICACOES ═══ -->
 <section id="certificacoes">
   <div class="container">
-    <h2 class="section-title reveal"><span>Certificacoes</span></h2>
+    <h2 class="section-title reveal"><span>Certificações</span></h2>
     <div class="certs-grid reveal reveal-delay-1">
       <div class="cert-badge glass cert-badge--gold">🏆 Doutor Honoris Causa em TI</div>
       <div class="cert-badge glass">AI Product Management 10x</div>
       <div class="cert-badge glass">Change Management</div>
       <div class="cert-badge glass">ITIL Foundation</div>
       <div class="cert-badge glass">Team Design</div>
-      <div class="cert-badge glass">LGPD + IA para Lideres</div>
+      <div class="cert-badge glass">LGPD + IA para Líderes</div>
     </div>
   </div>
 </section>
@@ -833,17 +855,17 @@ footer {
 <!-- ═══ COMPETENCIAS ═══ -->
 <section id="competencias">
   <div class="container">
-    <h2 class="section-title reveal"><span>Competencias</span></h2>
+    <h2 class="section-title reveal"><span>Competências</span></h2>
     <div class="skills-cloud reveal reveal-delay-1">
-      <div class="skill-hex">Gestao de Produtos</div>
+      <div class="skill-hex">Gestão de Produtos</div>
       <div class="skill-hex">Scrum</div>
       <div class="skill-hex">Kanban</div>
       <div class="skill-hex">SAFe</div>
       <div class="skill-hex">OKRs</div>
       <div class="skill-hex">Design Thinking</div>
       <div class="skill-hex">Data &amp; AI</div>
-      <div class="skill-hex">Transformacao Digital</div>
-      <div class="skill-hex">Gestao de Times</div>
+      <div class="skill-hex">Transformação Digital</div>
+      <div class="skill-hex">Gestão de Times</div>
     </div>
   </div>
 </section>
@@ -855,18 +877,18 @@ footer {
     <div class="langs-grid reveal reveal-delay-1">
       <div class="lang-card glass">
         <div class="lang-flag">🇧🇷</div>
-        <div class="lang-name">Portugues</div>
+        <div class="lang-name">Português</div>
         <div class="lang-level">Nativo</div>
       </div>
       <div class="lang-card glass">
         <div class="lang-flag">🇺🇸</div>
-        <div class="lang-name">Ingles</div>
+        <div class="lang-name">Inglês</div>
         <div class="lang-level">Fluente</div>
       </div>
       <div class="lang-card glass">
         <div class="lang-flag">🇪🇸</div>
         <div class="lang-name">Espanhol</div>
-        <div class="lang-level">Bilingue</div>
+        <div class="lang-level">Bilíngue</div>
       </div>
     </div>
   </div>
@@ -876,14 +898,14 @@ footer {
 <section id="contato" class="contato">
   <div class="contato-bg"></div>
   <div class="container">
-    <h2 class="contato-heading reveal">Vamos criar algo<br>incrivel juntas?</h2>
-    <p class="contato-sub reveal reveal-delay-1">Estou sempre aberta a novas conexoes e oportunidades.</p>
+    <h2 class="contato-heading reveal">Vamos criar algo<br>incrível juntas?</h2>
+    <p class="contato-sub reveal reveal-delay-1">Estou sempre aberta a novas conexões e oportunidades.</p>
     <div class="contato-btns reveal reveal-delay-2">
-      <a href="mailto:suzana@email.com" class="btn-gradient">
+      <a href="mailto:suzanafernandes@suzanafernandes.com" class="btn-gradient">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         E-mail
       </a>
-      <a href="https://linkedin.com/in/suzanaferreira" target="_blank" rel="noopener" class="btn-outline">
+      <a href="https://linkedin.com/in/suzanapfernandes" target="_blank" rel="noopener" class="btn-outline">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         LinkedIn
       </a>

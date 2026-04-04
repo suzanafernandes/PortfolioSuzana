@@ -336,7 +336,7 @@ section{padding:4rem 0}
   box-shadow:0 0 20px rgba(0,212,170,.1);
 }
 .quest-card.active::before{
-  content:'MISSAO ATIVA';position:absolute;top:0;right:0;
+  content:'MISS\00C3O ATIVA';position:absolute;top:0;right:0;
   background:var(--teal);color:var(--bg);
   font-family:var(--font-heading);font-size:.6rem;font-weight:700;
   padding:.3rem .8rem;letter-spacing:.1em;
@@ -521,6 +521,25 @@ section{padding:4rem 0}
 }
 .contact-btn .btn-icon{font-size:1.2rem}
 
+/* ===== BACK LINK ===== */
+.back-link{
+  position:fixed;top:1.2rem;left:1.5rem;z-index:9998;
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--font-body);font-size:.8rem;font-weight:600;
+  color:var(--parchment-dark);text-decoration:none;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:.4rem .8rem;border:1px solid rgba(255,215,0,.15);
+  border-radius:3px;background:rgba(0,0,0,.4);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:all .3s ease;
+}
+.back-link:hover{
+  color:var(--gold);border-color:var(--gold);
+  background:rgba(255,215,0,.08);
+  box-shadow:0 0 15px rgba(255,215,0,.1);
+  transform:translateY(-1px);
+}
+
 /* ===== FOOTER ===== */
 footer{
   text-align:center;padding:2rem;
@@ -556,9 +575,36 @@ footer{
   0%{background-position:-200% center}
   100%{background-position:200% center}
 }
+@keyframes bannerFadeIn{
+  0%{opacity:0;transform:translateY(20px) scale(.97)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.banner-content{animation:bannerFadeIn 1.2s ease-out}
+
+/* Smooth focus glow on quest cards */
+.quest-card{transition:all .4s ease,border-color .3s ease}
+.quest-card:hover .quest-org{text-shadow:0 0 8px rgba(255,215,0,.3)}
+
+/* Inventory shimmer on legendary hover */
+.item-slot.legendary:hover .item-icon{
+  animation:pulse-gold 1.5s ease-in-out infinite;
+}
+
+/* Stagger reveal animations */
+.reveal:nth-child(2){transition-delay:.08s}
+.reveal:nth-child(3){transition-delay:.16s}
+.reveal:nth-child(4){transition-delay:.24s}
+.reveal:nth-child(5){transition-delay:.32s}
+.reveal:nth-child(6){transition-delay:.4s}
+
+/* Section spacing refinement */
+section:last-of-type{padding-bottom:3rem}
 </style>
 </head>
 <body>
+
+<!-- ============ BACK LINK ============ -->
+<a href="../" class="back-link" title="Voltar ao Menu">&larr; Menu</a>
 
 <!-- ============ PARTICLES ============ -->
 <div class="particles" id="particles"></div>

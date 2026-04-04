@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suzana Ferreira — Group Product Manager | Data & AI</title>
-    <meta name="description" content="Portfolio profissional de Suzana Ferreira — Group Product Manager especialista em Data & AI, Transformacao Digital e Gestao de Produtos.">
+    <meta name="description" content="Portfólio profissional de Suzana Ferreira — Group Product Manager especialista em Data & AI, Transformação Digital e Gestão de Produtos.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -489,6 +489,90 @@
             transform: translateY(0);
         }
 
+        /* Staggered delays for cards */
+        .fade-in:nth-child(2) { transition-delay: 0.08s; }
+        .fade-in:nth-child(3) { transition-delay: 0.16s; }
+        .fade-in:nth-child(4) { transition-delay: 0.24s; }
+        .fade-in:nth-child(5) { transition-delay: 0.32s; }
+
+        /* ============ AVATAR PULSE ============ */
+        @keyframes avatarPulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.2); }
+            50% { box-shadow: 0 0 50px rgba(59, 130, 246, 0.35); }
+        }
+
+        .sidebar .avatar {
+            animation: avatarPulse 4s ease-in-out infinite;
+        }
+
+        /* ============ TAG HOVER GLOW ============ */
+        .tag {
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tag:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+        }
+
+        /* ============ SKILL TAG SHIMMER ============ */
+        .skill-tag {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.08), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-tag:hover::before {
+            left: 100%;
+        }
+
+        /* ============ BACK LINK ============ */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #475569;
+            transition: color 0.25s ease, transform 0.25s ease;
+            margin-bottom: 24px;
+        }
+
+        .back-link:hover {
+            color: #3b82f6;
+            transform: translateX(-3px);
+        }
+
+        .back-link svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            transition: transform 0.25s ease;
+        }
+
+        .back-link:hover svg {
+            transform: translateX(-2px);
+        }
+
+        /* ============ SECTION DIVIDER ============ */
+        section + section {
+            border-top: 1px solid rgba(51, 65, 85, 0.3);
+            padding-top: 48px;
+        }
+
         /* ============ CURSOR GLOW (subtle) ============ */
         .glow-overlay {
             pointer-events: none;
@@ -501,6 +585,8 @@
         /* ============ FOOTER ============ */
         .footer-note {
             margin-top: 96px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(51, 65, 85, 0.3);
             font-size: 0.8rem;
             color: #475569;
             line-height: 1.7;
@@ -698,11 +784,12 @@
         <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar menu">&times;</button>
         <nav>
             <ul>
+                <li><a href="../" class="mobile-nav-link" style="color: #3b82f6; font-size: 1rem; margin-bottom: 8px;">Voltar ao Menu</a></li>
                 <li><a href="#sobre" class="mobile-nav-link">Sobre</a></li>
-                <li><a href="#experiencia" class="mobile-nav-link">Experiencia</a></li>
-                <li><a href="#formacao" class="mobile-nav-link">Formacao</a></li>
-                <li><a href="#certificacoes" class="mobile-nav-link">Certificacoes</a></li>
-                <li><a href="#competencias" class="mobile-nav-link">Competencias</a></li>
+                <li><a href="#experiencia" class="mobile-nav-link">Experiência</a></li>
+                <li><a href="#formacao" class="mobile-nav-link">Formação</a></li>
+                <li><a href="#certificacoes" class="mobile-nav-link">Certificações</a></li>
+                <li><a href="#competencias" class="mobile-nav-link">Competências</a></li>
                 <li><a href="#idiomas" class="mobile-nav-link">Idiomas</a></li>
                 <li><a href="#contato" class="mobile-nav-link">Contato</a></li>
             </ul>
@@ -714,6 +801,10 @@
         <!-- ============ SIDEBAR ============ -->
         <aside class="sidebar">
             <div class="sidebar-top">
+                <a href="../" class="back-link">
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    Voltar ao Menu
+                </a>
                 <div class="avatar"><img src="imagem-suzana.jpg" alt="Suzana Ferreira"></div>
                 <h1>Suzana Ferreira</h1>
                 <p class="title">Group Product Manager | Data & AI</p>
@@ -725,10 +816,10 @@
                 <nav>
                     <ul>
                         <li><a href="#sobre" data-target="sobre"><span class="nav-line"></span>Sobre</a></li>
-                        <li><a href="#experiencia" data-target="experiencia"><span class="nav-line"></span>Experiencia</a></li>
-                        <li><a href="#formacao" data-target="formacao"><span class="nav-line"></span>Formacao</a></li>
-                        <li><a href="#certificacoes" data-target="certificacoes"><span class="nav-line"></span>Certificacoes</a></li>
-                        <li><a href="#competencias" data-target="competencias"><span class="nav-line"></span>Competencias</a></li>
+                        <li><a href="#experiencia" data-target="experiencia"><span class="nav-line"></span>Experiência</a></li>
+                        <li><a href="#formacao" data-target="formacao"><span class="nav-line"></span>Formação</a></li>
+                        <li><a href="#certificacoes" data-target="certificacoes"><span class="nav-line"></span>Certificações</a></li>
+                        <li><a href="#competencias" data-target="competencias"><span class="nav-line"></span>Competências</a></li>
                         <li><a href="#idiomas" data-target="idiomas"><span class="nav-line"></span>Idiomas</a></li>
                         <li><a href="#contato" data-target="contato"><span class="nav-line"></span>Contato</a></li>
                     </ul>
@@ -755,14 +846,14 @@
                 <h2 class="section-label">Sobre</h2>
                 <div class="about-text fade-in">
                     <p>
-                        Profissional senior em <strong>Gestao de Projetos, Produtos e Agilidade</strong>, com mais de 10 anos de experiencia liderando iniciativas estrategicas em tecnologia, marketing e transformacao digital. Especialista em estruturar produtos que transformam dados em decisoes estrategicas, com resultados comprovados: <span class="highlight-stat">+35% em eficiencia operacional</span>, reducao de <span class="highlight-stat">R$ 2,5M/ano em custos</span>, <span class="highlight-stat">+40 dashboards estrategicos</span> entregues e crescimento de <span class="highlight-stat">200% em engajamento</span> de produtos digitais.
+                        Profissional sênior em <strong>Gestão de Projetos, Produtos e Agilidade</strong>, com mais de 10 anos de experiência liderando iniciativas estratégicas em tecnologia, marketing e transformação digital. Especialista em estruturar produtos que transformam dados em decisões estratégicas, com resultados comprovados: <span class="highlight-stat">+35% em eficiência operacional</span>, redução de <span class="highlight-stat">R$ 2,5M/ano em custos</span>, <span class="highlight-stat">+40 dashboards estratégicos</span> entregues e crescimento de <span class="highlight-stat">200% em engajamento</span> de produtos digitais.
                     </p>
                 </div>
             </section>
 
             <!-- EXPERIENCIA -->
             <section id="experiencia">
-                <h2 class="section-label">Experiencia</h2>
+                <h2 class="section-label">Experiência</h2>
 
                 <!-- HVAR 1 -->
                 <div class="exp-card fade-in">
@@ -770,7 +861,7 @@
                     <div class="exp-body">
                         <h3>Gerente de Produtos Senior</h3>
                         <div class="exp-company">HVAR Consulting</div>
-                        <p>Gestao de produtos de engenharia e tecnologia, definicao de roadmaps estrategicos e acompanhamento de OKRs para entregas de alto impacto.</p>
+                        <p>Gestão de produtos de engenharia e tecnologia, definição de roadmaps estratégicos e acompanhamento de OKRs para entregas de alto impacto.</p>
                         <div class="exp-tags">
                             <span class="tag">Product Management</span>
                             <span class="tag">Roadmaps</span>
@@ -786,10 +877,10 @@
                         <h3>Enterprise Agile Coach | Product Manager</h3>
                         <div class="exp-company">HVAR Consulting</div>
                         <div class="exp-client">Cliente: Renault</div>
-                        <p>Transformacao agil em escala, gestao de produtos de engenharia e tecnologia, estruturacao de roadmaps e definicao de OKRs para areas estrategicas.</p>
+                        <p>Transformação ágil em escala, gestão de produtos de engenharia e tecnologia, estruturação de roadmaps e definição de OKRs para áreas estratégicas.</p>
                         <div class="exp-tags">
                             <span class="tag">Agile Coaching</span>
-                            <span class="tag">Transformacao Agil</span>
+                            <span class="tag">Transformação Ágil</span>
                             <span class="tag">OKRs</span>
                             <span class="tag">Roadmaps</span>
                         </div>
@@ -802,9 +893,9 @@
                     <div class="exp-body">
                         <h3>Digital Product & Strategy Consultant</h3>
                         <div class="exp-company">Consultoria Independente</div>
-                        <p>Consultoria estrategica em produtos digitais, PMO, go-to-market e discovery para empresas em fase de transformacao digital.</p>
+                        <p>Consultoria estratégica em produtos digitais, PMO, go-to-market e discovery para empresas em fase de transformação digital.</p>
                         <div class="exp-tags">
-                            <span class="tag">Estrategia Digital</span>
+                            <span class="tag">Estratégia Digital</span>
                             <span class="tag">PMO</span>
                             <span class="tag">Go-to-Market</span>
                             <span class="tag">Discovery</span>
@@ -818,10 +909,10 @@
                     <div class="exp-body">
                         <h3>Digital Transformation Manager</h3>
                         <div class="exp-company">Grupo Boticario</div>
-                        <p>Gestao de portfolio de produtos digitais, estruturacao da area de Venda Direta e formacao de times ageis de alta performance.</p>
+                        <p>Gestão de portfólio de produtos digitais, estruturação da área de Venda Direta e formação de times ágeis de alta performance.</p>
                         <div class="exp-tags">
-                            <span class="tag">Transformacao Digital</span>
-                            <span class="tag">Portfolio</span>
+                            <span class="tag">Transformação Digital</span>
+                            <span class="tag">Portfólio</span>
                             <span class="tag">Times Ageis</span>
                             <span class="tag">Venda Direta</span>
                         </div>
@@ -834,7 +925,7 @@
                     <div class="exp-body">
                         <h3>Product Manager</h3>
                         <div class="exp-company">BIP — Business Integration Partners</div>
-                        <p>Transformacao agil no setor de Oil & Gas, desenvolvimento de MVPs e mentoria de times em metodologias ageis.</p>
+                        <p>Transformação ágil no setor de Oil & Gas, desenvolvimento de MVPs e mentoria de times em metodologias ágeis.</p>
                         <div class="exp-tags">
                             <span class="tag">Product Management</span>
                             <span class="tag">MVPs</span>
@@ -851,7 +942,7 @@
                         <h3>Enterprise Agile Coach / Agile Coach</h3>
                         <div class="exp-company">Meta</div>
                         <div class="exp-client">Cliente: TV Globo</div>
-                        <p>Transformacao agil no Centro de Excelencia (CoE), coaching de lideranca, facilitacao de Design Thinking e Lean Inception.</p>
+                        <p>Transformação ágil no Centro de Excelência (CoE), coaching de liderança, facilitação de Design Thinking e Lean Inception.</p>
                         <div class="exp-tags">
                             <span class="tag">Agile Coaching</span>
                             <span class="tag">Design Thinking</span>
@@ -867,11 +958,11 @@
                     <div class="exp-body">
                         <h3>Product Manager</h3>
                         <div class="exp-company">BossaBox</div>
-                        <p>Lancamento de produtos digitais e lideranca de squads ageis em ambiente de startup.</p>
+                        <p>Lançamento de produtos digitais e liderança de squads ágeis em ambiente de startup.</p>
                         <div class="exp-tags">
                             <span class="tag">Startup</span>
                             <span class="tag">Squads Ageis</span>
-                            <span class="tag">Lancamento</span>
+                            <span class="tag">Lançamento</span>
                         </div>
                     </div>
                 </div>
@@ -882,10 +973,10 @@
                     <div class="exp-body">
                         <h3>Head of Agile</h3>
                         <div class="exp-company">MJV Technology & Innovation</div>
-                        <p>Estrategia comercial da pratica Agile, lideranca de Agile Coaches e desenvolvimento de treinamentos corporativos.</p>
+                        <p>Estratégia comercial da prática Agile, liderança de Agile Coaches e desenvolvimento de treinamentos corporativos.</p>
                         <div class="exp-tags">
-                            <span class="tag">Lideranca</span>
-                            <span class="tag">Estrategia Comercial</span>
+                            <span class="tag">Liderança</span>
+                            <span class="tag">Estratégia Comercial</span>
                             <span class="tag">Treinamentos</span>
                         </div>
                     </div>
@@ -897,10 +988,10 @@
                     <div class="exp-body">
                         <h3>QA Engineer | Agile Coach</h3>
                         <div class="exp-company">OLX Brasil</div>
-                        <p>Automacao de testes, CI/CD, BDD e A/B Testing. Transicao para Agile Coaching com foco em melhoria continua de processos.</p>
+                        <p>Automação de testes, CI/CD, BDD e A/B Testing. Transição para Agile Coaching com foco em melhoria contínua de processos.</p>
                         <div class="exp-tags">
                             <span class="tag">QA</span>
-                            <span class="tag">Automacao</span>
+                            <span class="tag">Automação</span>
                             <span class="tag">CI/CD</span>
                             <span class="tag">BDD</span>
                             <span class="tag">A/B Testing</span>
@@ -912,9 +1003,9 @@
                 <div class="exp-card fade-in">
                     <div class="exp-date">2007 — 2013</div>
                     <div class="exp-body">
-                        <h3>Posicoes Anteriores</h3>
+                        <h3>Posições Anteriores</h3>
                         <div class="exp-company">RSI, Stefanini, Centralcard, Estacio de Sa</div>
-                        <p>Atuacao em desenvolvimento, qualidade de software e suporte tecnico, construindo a base tecnica que sustenta a visao estrategica de produto atual.</p>
+                        <p>Atuação em desenvolvimento, qualidade de software e suporte tecnico, construindo a base tecnica que sustenta a visão estratégica de produto atual.</p>
                         <div class="exp-tags">
                             <span class="tag">Desenvolvimento</span>
                             <span class="tag">QA</span>
@@ -926,7 +1017,7 @@
 
             <!-- FORMACAO -->
             <section id="formacao">
-                <h2 class="section-label">Formacao</h2>
+                <h2 class="section-label">Formação</h2>
 
                 <div class="edu-card fade-in">
                     <div class="edu-date">2013</div>
@@ -939,7 +1030,7 @@
                 <div class="edu-card fade-in">
                     <div class="edu-date">2020 — 2021</div>
                     <div class="edu-body">
-                        <h3>MBA em Lideranca, Inovacao e Gestao 4.0</h3>
+                        <h3>MBA em Liderança, Inovação e Gestão 4.0</h3>
                         <div class="edu-school">PUCRS</div>
                     </div>
                 </div>
@@ -955,7 +1046,7 @@
                 <div class="edu-card fade-in">
                     <div class="edu-date">2015 — 2016</div>
                     <div class="edu-body">
-                        <h3>Gestao de Projetos</h3>
+                        <h3">Gestão de Projetos</h3>
                         <div class="edu-school">PUC-RJ</div>
                     </div>
                 </div>
@@ -963,52 +1054,52 @@
 
             <!-- CERTIFICACOES -->
             <section id="certificacoes">
-                <h2 class="section-label">Certificacoes & Conquistas</h2>
+                <h2 class="section-label">Certificações & Conquistas</h2>
 
                 <div class="cert-grid">
                     <div class="cert-item fade-in">
                         <h4>AI Product Management 10x</h4>
-                        <p>Gestao de Produtos com Inteligencia Artificial</p>
+                        <p>Gestão de Produtos com Inteligência Artificial</p>
                     </div>
                     <div class="cert-item fade-in">
                         <h4>Change Management</h4>
-                        <p>Gestao de Mudanca Organizacional</p>
+                        <p>Gestão de Mudança Organizacional</p>
                     </div>
                     <div class="cert-item fade-in">
                         <h4>ITIL Foundation</h4>
-                        <p>Gestao de Servicos de TI</p>
+                        <p>Gestão de Servicos de TI</p>
                     </div>
                     <div class="cert-item fade-in">
                         <h4>Team Design</h4>
-                        <p>Design e Estruturacao de Times</p>
+                        <p>Design e Estruturação de Times</p>
                     </div>
                     <div class="cert-item fade-in">
                         <h4>LGPD + IA para Lideres</h4>
-                        <p>Privacidade de Dados e Inteligencia Artificial</p>
+                        <p>Privacidade de Dados e Inteligência Artificial</p>
                     </div>
                     <div class="cert-item fade-in">
                         <h4>Doutor Honoris Causa em TI</h4>
-                        <p>Reconhecimento academico em Tecnologia da Informacao</p>
+                        <p>Reconhecimento acadêmico em Tecnologia da Informação</p>
                     </div>
                 </div>
             </section>
 
             <!-- COMPETENCIAS -->
             <section id="competencias">
-                <h2 class="section-label">Competencias</h2>
+                <h2 class="section-label">Competências</h2>
 
                 <div class="skills-wrap fade-in">
-                    <span class="skill-tag">Comunicacao</span>
-                    <span class="skill-tag">Gestao de Produtos</span>
+                    <span class="skill-tag">Comunicação</span>
+                    <span class="skill-tag"">Gestão de Produtos</span>
                     <span class="skill-tag">Scrum</span>
                     <span class="skill-tag">Kanban</span>
                     <span class="skill-tag">SAFe</span>
                     <span class="skill-tag">OKRs</span>
                     <span class="skill-tag">Design Thinking</span>
-                    <span class="skill-tag">Transformacao Digital</span>
+                    <span class="skill-tag">Transformação Digital</span>
                     <span class="skill-tag">Data & AI</span>
-                    <span class="skill-tag">Gestao de Times</span>
-                    <span class="skill-tag">Metodologias Ageis</span>
+                    <span class="skill-tag"">Gestão de Times</span>
+                    <span class="skill-tag">Metodologias Ágeis</span>
                 </div>
             </section>
 
@@ -1018,16 +1109,16 @@
 
                 <div class="lang-grid fade-in">
                     <div class="lang-item">
-                        <h4>Portugues</h4>
+                        <h4>Português</h4>
                         <p>Nativo</p>
                     </div>
                     <div class="lang-item">
-                        <h4>Ingles</h4>
+                        <h4>Inglês</h4>
                         <p>Fluente profissional</p>
                     </div>
                     <div class="lang-item">
                         <h4>Espanhol</h4>
-                        <p>Nativo / Bilingue</p>
+                        <p>Nativo / Bilíngue</p>
                     </div>
                 </div>
             </section>

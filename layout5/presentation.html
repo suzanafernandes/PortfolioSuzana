@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPG Character Sheet - Layout 05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: #1a1a2e;
+    color: #c8c8d8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated background particles */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(0,212,170,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255,215,0,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(26,26,46,1) 0%, #0f0f23 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Scanline effect */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .back-link {
+    position: fixed;
+    top: 28px;
+    left: 32px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5a5a7a;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s, text-shadow 0.3s;
+    z-index: 10;
+  }
+  .back-link:hover {
+    color: #00d4aa;
+    text-shadow: 0 0 12px rgba(0,212,170,0.4);
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    width: 100%;
+    padding: 80px 24px 60px;
+    animation: fadeUp 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes barFill {
+    from { width: 0; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Level badge */
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255,215,0,0.3);
+    background: rgba(255,215,0,0.08);
+    color: #ffd700;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s 0.15s cubic-bezier(0.23, 1, 0.32, 1) both;
+    text-shadow: 0 0 10px rgba(255,215,0,0.3);
+  }
+  .level-badge svg { width: 14px; height: 14px; fill: #ffd700; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeUp 0.9s 0.1s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .avatar-wrap {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 2px solid rgba(255,215,0,0.4);
+    box-shadow:
+      0 0 20px rgba(255,215,0,0.15),
+      0 0 40px rgba(0,212,170,0.08),
+      inset 0 0 20px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .avatar-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,212,170,0.2);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .subtitle-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #00d4aa;
+    margin-bottom: 10px;
+    text-shadow: 0 0 8px rgba(0,212,170,0.3);
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #ffd700;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    text-shadow: 0 0 30px rgba(255,215,0,0.2), 0 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 0.04em;
+  }
+
+  .layout-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    color: #5a5a7a;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* Stat bars preview */
+  .stat-bars {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 24px 0 8px;
+    animation: fadeUp 0.9s 0.2s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .stat-bar {
+    text-align: center;
+  }
+  .stat-bar-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .stat-bar-label.hp { color: #e83a5a; }
+  .stat-bar-label.mp { color: #3a8ae8; }
+  .stat-bar-label.exp { color: #00d4aa; }
+  .stat-bar-track {
+    width: 100px;
+    height: 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    animation: barFill 1.5s 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .stat-bar-fill.hp {
+    width: 92%;
+    background: linear-gradient(90deg, #e83a5a, #ff6b8a);
+    box-shadow: 0 0 8px rgba(232,58,90,0.4);
+  }
+  .stat-bar-fill.mp {
+    width: 78%;
+    background: linear-gradient(90deg, #3a8ae8, #6bb5ff);
+    box-shadow: 0 0 8px rgba(58,138,232,0.4);
+  }
+  .stat-bar-fill.exp {
+    width: 99%;
+    background: linear-gradient(90deg, #00d4aa, #40ffce);
+    box-shadow: 0 0 8px rgba(0,212,170,0.4);
+  }
+
+  /* Concept card */
+  .concept-card {
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,215,0,0.1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.9s 0.3s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  /* Corner decorations - RPG frame */
+  .concept-card::before,
+  .concept-card::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: rgba(255,215,0,0.25);
+    border-style: solid;
+  }
+  .concept-card::before {
+    top: 8px;
+    left: 8px;
+    border-width: 2px 0 0 2px;
+  }
+  .concept-card::after {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .corner-tr, .corner-bl {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: rgba(255,215,0,0.25);
+    border-style: solid;
+  }
+  .corner-tr {
+    top: 8px;
+    right: 8px;
+    border-width: 2px 2px 0 0;
+  }
+  .corner-bl {
+    bottom: 8px;
+    left: 8px;
+    border-width: 0 0 2px 2px;
+  }
+
+  .concept-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ffd700;
+    margin-bottom: 14px;
+    text-shadow: 0 0 8px rgba(255,215,0,0.2);
+  }
+
+  .concept-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #a0a0be;
+    font-weight: 400;
+  }
+
+  /* Highlights */
+  .highlights {
+    margin-bottom: 40px;
+    animation: fadeUp 0.9s 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .highlights-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ffd700;
+    margin-bottom: 14px;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(255,215,0,0.2);
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,212,170,0.15);
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #c8c8d8;
+    transition: all 0.3s;
+    letter-spacing: 0.03em;
+  }
+  .pill:hover {
+    border-color: #00d4aa;
+    background: rgba(0,212,170,0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,212,170,0.12);
+    color: #00d4aa;
+  }
+  .pill-icon {
+    font-size: 0.95rem;
+  }
+
+  /* Shield decoration */
+  .shield-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.9s 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .shield-line {
+    height: 1px;
+    flex: 1;
+    max-width: 120px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+  }
+  .shield-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .shield-icon svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: #ffd700;
+    stroke-width: 1.2;
+    filter: drop-shadow(0 0 8px rgba(255,215,0,0.25));
+  }
+  .shield-icon::after {
+    content: '⚔';
+    position: absolute;
+    font-size: 14px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* CTA */
+  .cta-area {
+    text-align: center;
+    animation: fadeUp 0.9s 0.65s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4e 100%);
+    color: #ffd700;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,215,0,0.35);
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow:
+      0 0 20px rgba(255,215,0,0.1),
+      inset 0 1px 0 rgba(255,215,0,0.1);
+    text-shadow: 0 0 10px rgba(255,215,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.06), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  .cta-btn:hover {
+    border-color: #ffd700;
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 30px rgba(255,215,0,0.2),
+      0 8px 28px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,215,0,0.15);
+  }
+  .cta-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    transition: transform 0.3s;
+  }
+  .cta-btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  .quest-hint {
+    margin-top: 16px;
+    font-size: 0.78rem;
+    color: #5a5a7a;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .quest-hint span {
+    color: #00d4aa;
+    text-shadow: 0 0 6px rgba(0,212,170,0.3);
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.9rem; }
+    .concept-card { padding: 28px 22px; }
+    .back-link { top: 16px; left: 16px; }
+    .container { padding: 60px 16px 40px; }
+    .stat-bars { gap: 14px; }
+    .stat-bar-track { width: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<a href="../" class="back-link">&larr; Voltar ao Menu</a>
+
+<div class="container">
+  <div class="header">
+    <div class="level-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      LVL 99 &mdash; LENDARIO
+    </div>
+    <div class="avatar-wrap">
+      <img src="imagem-suzana.jpg" alt="Suzana">
+    </div>
+    <div class="subtitle-tag">Layout 05</div>
+    <h1>RPG Character Sheet</h1>
+    <p class="layout-label">Portfolio criativo em formato ficha de RPG</p>
+
+    <div class="stat-bars">
+      <div class="stat-bar">
+        <div class="stat-bar-label hp">HP</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill hp"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-bar-label mp">MP</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill mp"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-bar-label exp">EXP</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill exp"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="corner-tr"></div>
+    <div class="corner-bl"></div>
+    <div class="concept-label">Pergaminho da Quest</div>
+    <p class="concept-text">
+      Level 99 desbloqueado. Este layout reimagina o portfolio como uma ficha de personagem
+      de RPG, onde cada experiência é uma missão completada, cada habilidade é um nó na
+      árvore de talentos e cada certificação é uma conquista desbloqueada. Barras de HP, MP
+      e EXP animadas mostram o "status" da profissional, enquanto o inventário lista suas
+      ferramentas e metodologias com níveis de raridade — do comum ao lendário. Para quem
+      cresceu jogando Final Fantasy e D&amp;D, este layout fala a língua certa.
+    </p>
+  </div>
+
+  <div class="highlights">
+    <div class="highlights-label">Habilidades do Layout</div>
+    <div class="pills">
+      <div class="pill"><span class="pill-icon">&#9876;</span> Stats RPG</div>
+      <div class="pill"><span class="pill-icon">&#127795;</span> Skill Tree</div>
+      <div class="pill"><span class="pill-icon">&#128220;</span> Quest Log</div>
+      <div class="pill"><span class="pill-icon">&#127890;</span> Inventario com Raridade</div>
+      <div class="pill"><span class="pill-icon">&#127942;</span> Conquistas Desbloqueadas</div>
+    </div>
+  </div>
+
+  <div class="shield-decoration">
+    <div class="shield-line"></div>
+    <div class="shield-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+    </div>
+    <div class="shield-line"></div>
+  </div>
+
+  <div class="cta-area">
+    <a href="index.html" class="cta-btn">
+      Ver Layout
+      <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+    </a>
+    <div class="quest-hint"><span>&#9656;</span> Nova quest disponivel. Aceitar?</div>
+  </div>
+</div>
+
+</body>
+</html>
