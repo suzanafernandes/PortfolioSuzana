@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Ordema, estúdio de inovação, produto e IA. Sites que vendem, produtos digitais SaaS e aplicativos, infraestrutura inteligente e direcionamento estratégico de negócios. Do caos à direção." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M50 18 A22 22 0 1 0 50 46' fill='none' stroke='%23182420' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='32' r='5' fill='%23B49A67'/%3E%3C/svg%3E" />
+<title>Ordema · do caos à direção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#F6F1E7;
+    --ivory-2:#EEE6D8;
+    --paper:#FCF9F2;
+    --green:#182420;
+    --green-2:#1F2F29;
+    --green-3:#2D3F37;
+    --mist:#D9DED7;
+    --mist-2:#E9EAE2;
+    --graphite:#292A26;
+    --graphite-soft:#5D5D55;
+    --champagne:#B49A67;
+    --champagne-dark:#8A6F42;
+    --champagne-soft:#D9C69E;
+    --champagne-hover:#C4A979;
+    --line:rgba(24,36,32,.14);
+    --line-light:rgba(246,241,231,.18);
+    --radius:28px;
+    --radius-sm:20px;
+    --shadow:0 24px 50px -32px rgba(24,36,32,.30);
+    --shadow-soft:0 14px 34px -24px rgba(24,36,32,.22);
+    --ease:cubic-bezier(.22,.61,.21,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--graphite);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  ::selection{background:var(--champagne-soft);color:var(--green)}
+  img,svg{display:block}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--champagne);outline-offset:3px;border-radius:999px}
+
+  /* linha de direção: progresso da leitura */
+  .progress{
+    position:fixed;inset:0 auto auto 0;height:3px;width:100%;
+    transform-origin:0 50%;transform:scaleX(0);
+    background:var(--champagne);
+    z-index:60;pointer-events:none;
+  }
+
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  /* ---------- topo ---------- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .5s var(--ease),box-shadow .5s var(--ease),backdrop-filter .5s;
+  }
+  .topbar.scrolled{background:rgba(246,241,231,.88);backdrop-filter:blur(14px);box-shadow:0 10px 30px -22px rgba(24,36,32,.45)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ivory);transition:color .5s var(--ease)}
+  .topbar.scrolled .logo{color:var(--green)}
+  .logo-mark{width:34px;height:34px;flex:none}
+  .logo-word{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;line-height:1}
+  .logo-word i{font-style:normal;color:var(--champagne)}
+  .logo-tag{display:none;font-size:.78rem;font-weight:600;letter-spacing:.04em;opacity:.75}
+  .top-cta{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    padding:10px 20px;border-radius:999px;text-decoration:none;
+    background:var(--champagne);color:var(--green);border:1px solid rgba(138,111,66,.55);font-weight:800;font-size:.92rem;
+    transition:background .4s var(--ease),color .4s var(--ease),transform .4s var(--ease);
+  }
+  .top-cta:hover{background:var(--champagne-hover);transform:translateY(-1px)}
+
+  /* ---------- botões ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:52px;padding:14px 28px;border-radius:999px;border:1px solid transparent;
+    font-weight:700;font-size:1rem;text-decoration:none;text-align:center;
+    transition:transform .45s var(--ease),background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-champagne{background:var(--champagne);color:var(--green);border-color:rgba(138,111,66,.55);box-shadow:0 16px 30px -18px rgba(138,111,66,.65)}
+  .btn-champagne:hover{background:var(--champagne-hover);border-color:var(--champagne-dark)}
+  .btn-ghost-light{background:transparent;color:var(--ivory);border-color:rgba(246,241,231,.45)}
+  .btn-ghost-light:hover{border-color:var(--ivory);color:var(--ivory)}
+  .btn-ghost-green{background:transparent;color:var(--green);border-color:rgba(24,36,32,.35)}
+  .btn-ghost-green:hover{border-color:var(--green);color:var(--green)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;color:var(--ivory);overflow:hidden;
+    background:linear-gradient(165deg,var(--green-2),var(--green) 58%,#121C18);
+    border-radius:0 0 44px 44px;
+  }
+  .hero-glow{
+    position:absolute;inset:auto -20% -45% auto;width:70vmin;height:70vmin;border-radius:50%;
+    background:radial-gradient(circle,rgba(180,154,103,.10),transparent 65%);
+    animation:breathe 9s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes breathe{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.14);opacity:1}}
+  .hero-in{position:relative;padding:132px 0 64px}
+  .hero-kicker{
+    display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+    border:1px solid var(--line-light);background:rgba(246,241,231,.06);
+    font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.82);
+  }
+  .hero-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--champagne)}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.04;margin:0}
+  .hero h1{font-size:clamp(3.4rem,12vw,6.4rem);letter-spacing:.005em;margin-top:30px;max-width:12ch}
+  .hero h1 em{font-style:italic;color:var(--ivory)}
+  .hero-sub{margin:26px 0 0;max-width:52ch;font-size:1.09rem;line-height:1.72;color:rgba(246,241,231,.84)}
+  .hero-sub strong{color:var(--ivory)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero-ctas .btn{flex:1 1 200px}
+
+  /* fragmentos que se organizam */
+  .chaos{position:relative;height:64px;margin-top:40px}
+  .chaos span{
+    position:absolute;height:2px;border-radius:999px;background:rgba(246,241,231,.5);
+    transform-origin:left center;
+  }
+  .chaos .dot{
+    position:absolute;width:11px;height:11px;border-radius:50%;background:var(--champagne);
+    box-shadow:0 0 0 0 rgba(180,154,103,.55);animation:pulse 3.2s ease-out infinite;
+  }
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,154,103,.5)}70%{box-shadow:0 0 0 16px rgba(180,154,103,0)}100%{box-shadow:0 0 0 0 rgba(180,154,103,0)}}
+  .chaos-caption{margin-top:6px;font-size:.86rem;color:rgba(246,241,231,.65);font-weight:600;letter-spacing:.03em}
+
+  /* frentes em grade tocável */
+  .front-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .front-chip{
+    display:flex;flex-direction:column;gap:6px;text-align:left;text-decoration:none;
+    padding:18px;border-radius:var(--radius-sm);min-height:104px;
+    background:rgba(246,241,231,.07);border:1px solid var(--line-light);color:var(--ivory);
+    transition:background .45s var(--ease),border-color .45s var(--ease),transform .45s var(--ease);
+  }
+  .front-chip:hover{background:rgba(246,241,231,.10);border-color:rgba(246,241,231,.45);transform:translateY(-2px)}
+  .front-chip .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.05rem;color:rgba(246,241,231,.75)}
+  .front-chip .name{font-weight:800;font-size:1rem;line-height:1.3}
+  .front-chip .hint{font-size:.85rem;color:rgba(246,241,231,.7);line-height:1.45}
+
+  /* ---------- seções ---------- */
+  section{padding:64px 0 4px}
+  .chapter{display:flex;align-items:center;gap:14px;color:var(--graphite-soft);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+  .chapter::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--champagne),transparent)}
+  h2{font-size:clamp(2.45rem,7.5vw,3.9rem);letter-spacing:.005em;color:var(--green);margin-top:20px;max-width:18ch}
+  h2 em{font-style:italic;color:inherit}
+  .lede{margin:20px 0 0;max-width:56ch;color:var(--graphite-soft);font-size:1.06rem;line-height:1.72}
+
+  /* seletor de gargalo */
+  .gargalo-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .g-chip{
+    min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);color:var(--green);font-weight:700;font-size:.95rem;
+    transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease);
+  }
+  .g-chip:hover{border-color:var(--champagne);transform:translateY(-1px)}
+  .g-chip[aria-pressed="true"]{background:var(--green);color:var(--ivory);border-color:var(--green)}
+  .g-result{
+    margin-top:18px;padding:26px;border-radius:var(--radius);
+    background:var(--paper);
+    border:1px solid rgba(24,36,32,.12);box-shadow:var(--shadow-soft);
+  }
+  .g-result h3{font-size:1.7rem;color:var(--green)}
+  .g-result p{margin:10px 0 0;color:var(--graphite-soft);max-width:62ch}
+  .g-result .g-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+  .pill-tag{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+    background:var(--mist-2);color:var(--green);font-weight:800;font-size:.85rem;
+  }
+  .g-link{font-weight:800;color:var(--green);text-decoration:none;border-bottom:2px solid var(--champagne);padding:6px 2px;min-height:36px;display:inline-flex;align-items:center}
+  .fade-swap{animation:swap .55s var(--ease)}
+  @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* frentes em abas */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;padding:4px 0 10px}
+  .tab{
+    min-width:0;min-height:50px;padding:12px 10px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);color:var(--green);font-weight:800;font-size:.95rem;white-space:nowrap;
+    transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease);
+  }
+  .tab:hover{border-color:var(--champagne)}
+  .tab[aria-selected="true"]{background:var(--green);color:var(--ivory);border-color:var(--green)}
+  .panel{
+    margin-top:8px;padding:30px 26px;border-radius:var(--radius);
+    background:var(--paper);border:1px solid rgba(24,36,32,.10);box-shadow:var(--shadow-soft);
+  }
+  .panel[hidden]{display:none}
+  .panel .panel-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;color:var(--graphite-soft)}
+  .panel h3{font-size:2rem;color:var(--green);margin-top:6px}
+  .panel>p{margin:12px 0 0;color:var(--graphite-soft);max-width:64ch}
+  .panel ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+  .panel li{display:flex;gap:12px;align-items:flex-start;color:var(--graphite)}
+  .panel li::before{
+    content:"";flex:none;width:9px;height:9px;border-radius:50%;margin-top:9px;
+    background:var(--green);box-shadow:0 0 0 4px rgba(24,36,32,.08);
+  }
+  .proof{
+    margin-top:24px;padding:20px 22px;border-radius:var(--radius-sm);
+    background:var(--ivory);border:1px solid rgba(24,36,32,.10);
+  }
+  .proof strong{color:var(--green)}
+  .proof p{margin:6px 0 0;color:var(--graphite-soft);font-size:.97rem}
+  .proof a{font-weight:800;color:var(--green);text-decoration:none;border-bottom:2px solid var(--champagne)}
+
+  /* autoridade */
+  .authority{
+    margin-top:72px;padding:64px 0 68px;border-radius:44px;color:var(--graphite);
+    background:var(--ivory-2);
+  }
+  .authority h2{font-size:clamp(2.8rem,8.5vw,4.6rem)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+  .stat{
+    padding:22px 20px;border-radius:var(--radius-sm);
+    background:var(--paper);border:1px solid rgba(24,36,32,.10);
+  }
+  .stat .value{font-family:"Cormorant Garamond",serif;font-size:2.5rem;font-weight:600;line-height:1;color:var(--champagne-dark)}
+  .stat .label{margin-top:8px;font-size:.9rem;color:var(--graphite-soft);line-height:1.45}
+  .trajectory{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .trajectory span{
+    padding:9px 18px;border-radius:999px;border:1px solid rgba(24,36,32,.22);
+    font-weight:700;font-size:.9rem;color:var(--green);
+  }
+  .trajectory-note{margin:16px 0 0;font-size:.88rem;color:var(--graphite-soft);max-width:56ch}
+
+  /* método */
+  .steps{position:relative;margin-top:36px;display:grid;gap:14px}
+  .steps::before{
+    content:"";position:absolute;left:27px;top:14px;bottom:14px;width:2px;border-radius:999px;
+    background:linear-gradient(180deg,var(--champagne),var(--mist));
+  }
+  .step{
+    position:relative;display:flex;gap:20px;align-items:flex-start;
+    padding:22px;border-radius:var(--radius-sm);
+    background:var(--paper);border:1px solid rgba(24,36,32,.10);
+  }
+  .step .step-dot{
+    position:relative;z-index:1;flex:none;width:56px;height:56px;border-radius:50%;
+    display:grid;place-items:center;background:var(--green);color:var(--ivory);
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;font-weight:600;
+    box-shadow:0 0 0 6px var(--ivory);
+  }
+  .step h3{font-size:1.55rem;color:var(--green)}
+  .step p{margin:6px 0 0;color:var(--graphite-soft);font-size:.98rem;max-width:58ch}
+
+  /* ofertas */
+  .offers{display:grid;gap:16px;margin-top:32px}
+  .offer{
+    position:relative;padding:30px 26px;border-radius:var(--radius);
+    background:var(--paper);border:1px solid rgba(24,36,32,.12);box-shadow:var(--shadow-soft);
+    display:flex;flex-direction:column;
+  }
+  .offer.featured{
+    background:var(--paper);color:var(--graphite);
+    border:1.5px solid var(--green);box-shadow:var(--shadow);
+  }
+  .offer .badge{
+    align-self:flex-start;padding:7px 16px;border-radius:999px;font-size:.8rem;font-weight:800;
+    letter-spacing:.05em;text-transform:uppercase;background:var(--mist-2);color:var(--green);
+  }
+  .offer.featured .badge{background:var(--green);color:var(--ivory)}
+  .offer h3{font-size:2.05rem;color:var(--green);margin-top:16px}
+  .offer.featured h3{color:var(--green)}
+  .offer .offer-invite{margin-top:10px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.5rem;font-weight:600;line-height:1.15;color:var(--green)}
+  .offer.featured .offer-invite{color:var(--green)}
+  .offer>p{margin:12px 0 0;color:var(--graphite-soft);font-size:.98rem}
+  .offer.featured>p{color:var(--graphite-soft)}
+  .offer ul{list-style:none;margin:18px 0 26px;padding:0;display:grid;gap:10px;font-size:.96rem}
+  .offer li{display:flex;gap:11px;align-items:flex-start}
+  .offer li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:9px;background:var(--green)}
+  .offer .btn{margin-top:auto;width:100%}
+  .offers-note{margin:18px 4px 0;font-size:.9rem;color:var(--graphite-soft)}
+
+  /* acordeões */
+  .faq{display:grid;gap:12px;margin-top:28px}
+  details{
+    border-radius:var(--radius-sm);background:var(--paper);
+    border:1px solid rgba(24,36,32,.12);overflow:hidden;
+  }
+  summary{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:58px;padding:16px 22px;cursor:pointer;list-style:none;
+    font-weight:800;color:var(--green);font-size:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{
+    flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:var(--mist-2);color:var(--green);font-size:1.25rem;font-weight:600;line-height:1;
+    transition:transform .45s var(--ease),background .45s var(--ease),color .45s var(--ease);
+  }
+  details[open ] summary .plus{transform:rotate(45deg);background:var(--green);color:var(--ivory)}
+  details .answer{padding:0 22px 22px;color:var(--graphite-soft);font-size:.98rem;max-width:66ch}
+  details .answer p{margin:0}
+
+  /* contato */
+  .contact{
+    margin:64px 0 0;padding:48px 0 56px;border-radius:44px 44px 0 0;color:var(--ivory);
+    background:linear-gradient(165deg,var(--green-2),var(--green) 60%,#101915);
+  }
+  .contact .chapter{color:rgba(246,241,231,.72)}
+  .contact h2{color:var(--ivory)}
+  .contact h2 em{color:inherit}
+  .contact .lede{color:rgba(246,241,231,.82)}
+  .contact-grid{display:grid;gap:28px;margin-top:34px}
+  .direct{display:grid;gap:12px;align-content:start}
+  .direct a{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    min-height:64px;padding:16px 22px;border-radius:999px;text-decoration:none;
+    border:1px solid var(--line-light);background:rgba(246,241,231,.06);
+    transition:background .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease);
+  }
+  .direct a:hover{background:rgba(246,241,231,.10);border-color:rgba(246,241,231,.45);transform:translateY(-1px)}
+  .direct .d-label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.72)}
+  .direct .d-value{font-weight:800;font-size:1.02rem;word-break:break-word}
+  .direct .arrow{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--green);font-weight:800}
+  form{
+    padding:28px 24px;border-radius:var(--radius);
+    background:rgba(246,241,231,.07);border:1px solid var(--line-light);
+  }
+  form h3{font-size:1.7rem;color:var(--ivory)}
+  form .form-sub{margin:8px 0 0;color:rgba(246,241,231,.75);font-size:.95rem}
+  .field{margin-top:18px}
+  label{display:block;font-weight:800;font-size:.9rem;margin-bottom:8px;color:rgba(246,241,231,.92)}
+  input,select,textarea{
+    width:100%;min-height:54px;padding:14px 20px;border-radius:999px;
+    border:1px solid rgba(246,241,231,.28);background:rgba(18,28,24,.55);color:var(--ivory);
+    transition:border-color .4s var(--ease),background .4s var(--ease);
+  }
+  textarea{border-radius:24px;min-height:104px;resize:vertical;line-height:1.55}
+  input::placeholder,textarea::placeholder{color:rgba(246,241,231,.45)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--champagne);background:rgba(18,28,24,.8)}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23E4CF9F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 22px center;padding-right:48px}
+  select option{color:var(--graphite);background:var(--paper)}
+  .form-actions{display:grid;gap:12px;margin-top:24px}
+  .form-note{margin:14px 2px 0;font-size:.85rem;color:rgba(246,241,231,.6)}
+
+  footer{background:#101915;color:rgba(246,241,231,.72);padding:34px 0 40px}
+  .footer-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  .footer-logo{display:inline-flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none}
+  .footer-logo .logo-mark{width:30px;height:30px}
+  .footer-logo .logo-word{font-size:1.2rem}
+  footer p{margin:0;font-size:.9rem}
+  footer a{color:var(--ivory);text-decoration:none;font-weight:700;padding:6px 0;display:inline-block}
+
+  /* CTA fixo mobile */
+  .sticky-cta{
+    position:fixed;left:14px;right:14px;z-index:55;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:10px;padding:10px;border-radius:999px;
+    background:rgba(24,36,32,.94);backdrop-filter:blur(14px);
+    box-shadow:0 24px 44px -18px rgba(18,28,24,.65);
+    transition:transform .55s var(--ease),opacity .55s var(--ease);
+  }
+  .sticky-cta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  .sticky-cta a{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:12px 14px;border-radius:999px;text-decoration:none;
+    font-weight:800;font-size:.94rem;text-align:center;line-height:1.25;
+  }
+  .sticky-cta .s-wa{background:var(--champagne);color:var(--green);border:1px solid rgba(138,111,66,.55)}
+  .sticky-cta .s-wa:hover{background:var(--champagne-hover)}
+  .sticky-cta .s-diag{background:transparent;color:var(--ivory);border:1px solid rgba(246,241,231,.5)}
+
+  /* revelação na rolagem: conteúdo visível por padrão,
+     a animação entra só como aprimoramento via JS */
+
+  @media (min-width:760px){
+    body{padding-bottom:0}
+    .logo-tag{display:block}
+    .hero-in{padding:168px 0 88px}
+    .hero-ctas .btn{flex:0 1 auto}
+    .front-grid{grid-template-columns:repeat(4,1fr)}
+    section{padding:104px 0 8px}
+    .tabs{display:flex}
+    .tab{flex:none;padding:12px 24px}
+    .panel{padding:40px}
+    .panel ul{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .offers{grid-template-columns:repeat(3,1fr);align-items:stretch}
+    .contact-grid{grid-template-columns:1fr 1.15fr;gap:36px}
+    .form-actions{grid-template-columns:1fr 1fr}
+    .sticky-cta{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#inicio" aria-label="Ordema, do caos à direção">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M50 17 A23 23 0 1 0 50 47" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M20 25h13M17 32h17M20 39h13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+        <circle cx="52" cy="32" r="5" fill="#B49A67"/>
+      </svg>
+      <span>
+        <span class="logo-word">ordema<i>.</i></span>
+        <span class="logo-tag">do caos à direção</span>
+      </span>
+    </a>
+    <a class="top-cta" href="#contato">Entre em contato</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <span class="hero-kicker reveal">Estúdio de inovação, produto e IA</span>
+      <h1 class="reveal" data-delay="1">Do caos<br/>à <em>direção.</em></h1>
+      <p class="hero-sub reveal" data-delay="2">
+        A <strong>Ordema</strong> organiza o que hoje trava o seu negócio e transforma em caminho:
+        site que vende, produto digital que funciona, infraestrutura que sustenta e estratégia que prioriza.
+        Liderança sênior, sem agência genérica e sem tecnologia pela tecnologia.
+      </p>
+      <div class="hero-ctas reveal" data-delay="3">
+        <a class="btn btn-champagne" href="https://wa.me/5521999185691?text=Ol%C3%A1%2C%20Suzana.%20Quero%20conversar%20sobre%20a%20Ordema%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+        <a class="btn btn-ghost-light" href="#ofertas">Ver como começar</a>
+      </div>
+
+      <div class="chaos" id="chaos" aria-hidden="true"></div>
+      <p class="chaos-caption">Fragmentos soltos viram uma linha. É assim que a Ordema trabalha.</p>
+
+      <nav class="front-grid" aria-label="Frentes da Ordema">
+        <a class="front-chip reveal" href="#frentes" data-front="sites">
+          <span class="num">i.</span>
+          <span class="name">Sites que vendem</span>
+          <span class="hint">Presença premium que converte visita em conversa.</span>
+        </a>
+        <a class="front-chip reveal" data-delay="1" href="#frentes" data-front="produto">
+          <span class="num">ii.</span>
+          <span class="name">SaaS e aplicativos</span>
+          <span class="hint">Produto digital com direção, do discovery à entrega.</span>
+        </a>
+        <a class="front-chip reveal" data-delay="2" href="#frentes" data-front="infra">
+          <span class="num">iii.</span>
+          <span class="name">Infraestrutura inteligente</span>
+          <span class="hint">Monitoramento e dashboards sob medida para a operação.</span>
+        </a>
+        <a class="front-chip reveal" data-delay="3" href="#frentes" data-front="estrategia">
+          <span class="num">iv.</span>
+          <span class="name">Direcionamento estratégico</span>
+          <span class="hint">Prioridade clara e plano de 90 dias para decidir.</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- GARGALO -->
+  <section aria-labelledby="gargalo-titulo">
+    <div class="wrap">
+      <p class="chapter reveal">Capítulo 01 · O ponto de partida</p>
+      <h2 id="gargalo-titulo" class="reveal">Onde o seu negócio está <em>travando</em> hoje?</h2>
+      <p class="lede reveal">Toque no gargalo mais parecido com o seu momento. A Ordema indica a frente certa para começar, sem vender pacote fechado.</p>
+
+      <div class="gargalo-chips reveal" role="group" aria-label="Escolha o seu gargalo">
+        <button class="g-chip" type="button" data-g="site" aria-pressed="true">Meu site não vende</button>
+        <button class="g-chip" type="button" data-g="produto" aria-pressed="false">Tenho ideia de produto, sem direção</button>
+        <button class="g-chip" type="button" data-g="operacao" aria-pressed="false">A operação vive no escuro</button>
+        <button class="g-chip" type="button" data-g="prioridade" aria-pressed="false">Tudo é prioridade, nada anda</button>
+      </div>
+
+      <div class="g-result reveal" id="g-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- FRENTES -->
+  <section id="frentes" aria-labelledby="frentes-titulo">
+    <div class="wrap">
+      <p class="chapter reveal">Capítulo 02 · As frentes</p>
+      <h2 id="frentes-titulo" class="reveal">Quatro frentes, <em>uma direção.</em></h2>
+      <p class="lede reveal">Cada frente resolve um tipo de caos. Juntas, elas organizam presença, produto, operação e decisão.</p>
+
+      <div class="tabs reveal" role="tablist" aria-label="Frentes da Ordema">
+        <button class="tab" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="true" data-front="sites" type="button">Sites que vendem</button>
+        <button class="tab" role="tab" id="tab-produto" aria-controls="panel-produto" aria-selected="false" data-front="produto" type="button">SaaS e aplicativos</button>
+        <button class="tab" role="tab" id="tab-infra" aria-controls="panel-infra" aria-selected="false" data-front="infra" type="button">Infraestrutura</button>
+        <button class="tab" role="tab" id="tab-estrategia" aria-controls="panel-estrategia" aria-selected="false" data-front="estrategia" type="button">Estratégia</button>
+      </div>
+
+      <article class="panel" role="tabpanel" id="panel-sites" aria-labelledby="tab-sites">
+        <p class="panel-num">frente i</p>
+        <h3>Sites que vendem</h3>
+        <p>Site premium com narrativa clara, prova de autoridade e caminho curto até o contato. Nada de página bonita que não gera conversa.</p>
+        <ul>
+          <li>Posicionamento e mensagem central definidos antes do layout</li>
+          <li>Página rápida, elegante e pensada primeiro para o celular</li>
+          <li>Chamadas para WhatsApp e formulário no ponto certo da leitura</li>
+          <li>Base pronta para campanhas, conteúdo e mensuração</li>
+        </ul>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-produto" aria-labelledby="tab-produto" hidden>
+        <p class="panel-num">frente ii</p>
+        <h3>Produtos digitais, SaaS e aplicativos</h3>
+        <p>Liderança estratégica de produto para tirar a ideia do papel ou destravar o que já existe, com discovery, roadmap e prioridade de verdade.</p>
+        <ul>
+          <li>Discovery com usuários e leitura do problema antes da solução</li>
+          <li>Roadmap priorizado por impacto, esforço e risco</li>
+          <li>Gestão de produto com OKRs, KPIs e rituais enxutos</li>
+          <li>IA aplicada onde gera valor, com revisão humana no processo</li>
+        </ul>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-infra" aria-labelledby="tab-infra" hidden>
+        <p class="panel-num">frente iii</p>
+        <h3>Infraestrutura inteligente</h3>
+        <p>Soluções e dashboards sob medida para enxergar a operação em tempo real, criados pelo Rafael a partir de necessidades reais do dia a dia corporativo.</p>
+        <ul>
+          <li>Monitoramento de servidores, redes e serviços em um só lugar</li>
+          <li>Painéis de indicadores desenhados para a sua rotina, não genéricos</li>
+          <li>Alertas e visibilidade para agir antes do problema crescer</li>
+          <li>IA opcional e plugins, sem peso desnecessário na infraestrutura</li>
+        </ul>
+        <div class="proof">
+          <strong>Prova real: Epiak</strong>
+          <p>Monitoramento open source de servidores, redes e serviços em um único binário leve, com IA opcional e plugins. Criado pelo Rafael e já em uso como referência da frente de infraestrutura.
+          <a href="https://epiak-project.rafalab.dev" target="_blank" rel="noopener">Conhecer o Epiak</a></p>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-estrategia" aria-labelledby="tab-estrategia" hidden>
+        <p class="panel-num">frente iv</p>
+        <h3>Direcionamento estratégico de negócios</h3>
+        <p>Leitura do cenário, escolha do que importa e plano executável. Para quem precisa decidir com clareza em meio a muitas frentes abertas.</p>
+        <ul>
+          <li>Mapeamento de gargalos, oportunidades e riscos do negócio</li>
+          <li>Priorização com critérios explícitos, sem achismo</li>
+          <li>Plano de 90 dias com responsáveis e marcos de acompanhamento</li>
+          <li>Transformação ágil e gestão de stakeholders no caminho</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- AUTORIDADE -->
+  <div class="authority">
+    <div class="wrap">
+      <p class="chapter reveal">Capítulo 03 · Quem conduz</p>
+      <h2 class="reveal">Suzana Ferreira, <em>fundadora.</em></h2>
+      <p class="lede reveal">
+        Gerente de Produtos Sênior em Produtos de Dados e IA, com mais de 10 anos de experiência e atuação atual
+        como liderança estratégica de produtos digitais, SaaS e aplicativos. Especialidades em transformação ágil,
+        gestão de produtos, OKRs e KPIs, discovery, SAFe e Scrum, stakeholders e roadmaps.
+        Formação executiva em Harvard Business School, MBA pela Ohio University e PUC-RJ, com certificações em
+        AI Product Management, Change Management, Team Design, SAFe e LGPD com IA para líderes.
+      </p>
+
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="value"><span data-count="2.5" data-decimals="1" data-prefix="R$ " data-suffix="M">R$ 2,5M</span></div>
+          <div class="label">de redução de custos por ano em iniciativas conduzidas</div>
+        </div>
+        <div class="stat reveal" data-delay="1">
+          <div class="value"><span data-count="60" data-prefix="+" data-suffix="%">+60%</span></div>
+          <div class="label">de produtividade nas operações apoiadas</div>
+        </div>
+        <div class="stat reveal" data-delay="2">
+          <div class="value"><span data-count="40" data-prefix="+" data-suffix="">+40</span></div>
+          <div class="label">dashboards estratégicos entregues para decisão</div>
+        </div>
+        <div class="stat reveal">
+          <div class="value"><span data-count="30" data-prefix="-" data-suffix="%">-30%</span></div>
+          <div class="label">de time-to-market nos produtos liderados</div>
+        </div>
+        <div class="stat reveal" data-delay="1">
+          <div class="value"><span data-count="200" data-suffix="%">200%</span></div>
+          <div class="label">de engajamento em iniciativas de produto e dados</div>
+        </div>
+        <div class="stat reveal" data-delay="2">
+          <div class="value"><span data-count="47" data-suffix="+">47+</span></div>
+          <div class="label">empresas impactadas ao longo da trajetória</div>
+        </div>
+      </div>
+
+      <div class="trajectory reveal" aria-label="Trajetória profissional da Suzana">
+        <span>HVAR</span><span>Renault</span><span>Grupo Boticário</span><span>TV Globo</span><span>BIP</span>
+      </div>
+      <p class="trajectory-note reveal">Trajetória profissional da Suzana em produtos de dados, IA e BI, com SAP e Databricks. É o repertório que sustenta a Ordema, apresentado como experiência de quem conduz, não como carteira de clientes do estúdio.</p>
+    </div>
+  </div>
+
+  <!-- MÉTODO -->
+  <section aria-labelledby="metodo-titulo">
+    <div class="wrap">
+      <p class="chapter reveal">Capítulo 04 · O método</p>
+      <h2 id="metodo-titulo" class="reveal">Calma para ouvir. <em>Clareza para decidir.</em></h2>
+      <p class="lede reveal">Um percurso curto e sênior, do primeiro entendimento ao plano que a sua equipe consegue executar.</p>
+
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-dot">1</span>
+          <div>
+            <h3>Ouvir</h3>
+            <p>Conversa com quem decide e com quem opera. Entendemos o negócio, o cliente e onde a dor realmente está.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-dot">2</span>
+          <div>
+            <h3>Mapear</h3>
+            <p>Jornada, gargalos, dados e sistemas em um mapa único. O caos ganha forma e fica visível para todos.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-dot">3</span>
+          <div>
+            <h3>Priorizar</h3>
+            <p>Critérios explícitos de impacto, esforço e risco. Poucas apostas certas valem mais que muitas frentes abertas.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-dot">4</span>
+          <div>
+            <h3>Plano de 90 dias</h3>
+            <p>Entregas, responsáveis e marcos de acompanhamento. Direção clara para os próximos três meses, sem promessa milagrosa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTAS -->
+  <section id="ofertas" aria-labelledby="ofertas-titulo">
+    <div class="wrap">
+      <p class="chapter reveal">Capítulo 05 · Como começar</p>
+      <h2 id="ofertas-titulo" class="reveal">Três formas de <em>entrar.</em></h2>
+      <p class="lede reveal">Comece pelo diagnóstico e avance no seu ritmo. Escopo desenhado para o seu momento e conversa direta com a fundadora.</p>
+
+      <div class="offers">
+        <article class="offer featured reveal">
+          <span class="badge">Primeiro passo</span>
+          <h3>Diagnóstico de Inovação</h3>
+          <p class="offer-invite">Entre em contato para começar.</p>
+          <p>Leitura completa do seu momento e plano de 90 dias para sair do caos com direção.</p>
+          <ul>
+            <li>Ouvir, mapear e priorizar com a Suzana</li>
+            <li>Mapa de gargalos e oportunidades</li>
+            <li>Plano de 90 dias com próximos passos claros</li>
+            <li>Recomendação da frente certa para executar</li>
+          </ul>
+          <a class="btn btn-champagne" href="#contato" data-offer="Diagnóstico de Inovação">Quero o diagnóstico</a>
+        </article>
+
+        <article class="offer reveal" data-delay="1">
+          <span class="badge">Execução focada</span>
+          <h3>Sprint de Inovação</h3>
+          <p class="offer-invite">Solicite uma proposta sob medida.</p>
+          <p>Um ciclo intenso para tirar do papel a frente priorizada: site, produto, painel ou processo.</p>
+          <ul>
+            <li>Escopo fechado a partir do diagnóstico</li>
+            <li>Entrega acompanhada de perto, sem intermediários</li>
+            <li>Parceiros especialistas por projeto, quando necessário</li>
+            <li>Revisão e próximo ciclo definidos ao final</li>
+          </ul>
+          <a class="btn btn-champagne" href="#contato" data-offer="Sprint de Inovação">Falar sobre o sprint</a>
+        </article>
+
+        <article class="offer reveal" data-delay="2">
+          <span class="badge">Acompanhamento</span>
+          <h3>Consultoria Contínua</h3>
+          <p class="offer-invite">Converse com a Suzana sobre o ritmo ideal.</p>
+          <p>Liderança estratégica recorrente para produto, dados e IA, sem contratação fixa.</p>
+          <ul>
+            <li>Rituais de prioridade e acompanhamento de OKRs</li>
+            <li>Apoio à decisão de quem lidera o negócio</li>
+            <li>Evolução contínua de site, produto e operação</li>
+            <li>Presença sênior no ritmo da sua empresa</li>
+          </ul>
+          <a class="btn btn-ghost-green" href="#contato" data-offer="Consultoria Contínua">Conversar sobre continuidade</a>
+        </article>
+      </div>
+      <p class="offers-note reveal">O desenho de cada frente é definido em conversa, de acordo com o tamanho do desafio. Entre em contato para receber uma proposta para o seu momento. A Ordema não promete resultado garantido: promete método, clareza e execução acompanhada.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq-titulo">
+    <div class="wrap">
+      <p class="chapter reveal">Perguntas frequentes</p>
+      <h2 id="faq-titulo" class="reveal">Antes de <em>conversar.</em></h2>
+
+      <div class="faq">
+        <details class="reveal">
+          <summary>A Ordema é uma agência ou software house?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer"><p>Não. A Ordema é um estúdio boutique e parceiro estratégico, liderado pela Suzana. Entramos para dar direção e conduzir a execução com parceiros especialistas por projeto, sem estrutura pesada e sem vender horas.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Para quem a Ordema faz sentido?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer"><p>Para empresas de saúde e bem-estar, tecnologia e SaaS, serviços e PMEs que querem usar IA e produto digital com critério. Se o gargalo é presença, produto, operação ou prioridade, existe uma frente para começar.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Preciso começar pelo diagnóstico?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer"><p>É o caminho recomendado, porque evita investir na frente errada. Em conversa inicial de 20 minutos entendemos o seu momento e confirmamos se o diagnóstico é mesmo o primeiro passo.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Como a IA entra no trabalho?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer"><p>Onde gera valor mensurável: atendimento, conteúdo, análise de dados, automação e produto. Sempre com revisão humana, cuidado com dados pessoais e respeito à LGPD.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <div class="contact" id="contato">
+    <div class="wrap">
+      <p class="chapter reveal">Capítulo final · A conversa</p>
+      <h2 class="reveal">Vinte minutos para <em>organizar o caminho.</em></h2>
+      <p class="lede reveal">Conte onde o seu negócio está travando. A Suzana responde pessoalmente e indica, com franqueza, se a Ordema é o parceiro certo para o seu momento.</p>
+
+      <div class="contact-grid">
+        <div class="direct reveal">
+          <a href="https://wa.me/5521999185691?text=Ol%C3%A1%2C%20Suzana.%20Quero%20conversar%20sobre%20a%20Ordema%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+            <span>
+              <span class="d-label">WhatsApp</span><br/>
+              <span class="d-value">(21) 99918-5691</span>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="mailto:suzanafernandes@suzanafernandes.com?subject=Ordema%3A%20quero%20organizar%20o%20caminho">
+            <span>
+              <span class="d-label">E-mail</span><br/>
+              <span class="d-value">suzanafernandes@suzanafernandes.com</span>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <p class="form-note">Atendimento direto com a fundadora, sem robô de triagem e sem compromisso na primeira conversa.</p>
+        </div>
+
+        <form id="contact-form" class="reveal" data-delay="1" novalidate>
+          <h3>Monte a sua mensagem</h3>
+          <p class="form-sub">Preencha em menos de um minuto e envie pelo canal que preferir.</p>
+
+          <div class="field">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" />
+          </div>
+          <div class="field">
+            <label for="f-empresa">Empresa ou negócio</label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nome da empresa" />
+          </div>
+          <div class="field">
+            <label for="f-interesse">O que você procura</label>
+            <select id="f-interesse" name="interesse">
+              <option>Diagnóstico de Inovação</option>
+              <option>Sprint de Inovação</option>
+              <option>Consultoria Contínua</option>
+              <option>Site que vende</option>
+              <option>Produto digital, SaaS ou aplicativo</option>
+              <option>Infraestrutura inteligente</option>
+              <option>Direcionamento estratégico</option>
+              <option>Ainda não sei, quero conversar</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-mensagem">Onde está travando hoje?</label>
+            <textarea id="f-mensagem" name="mensagem" placeholder="Conte em poucas linhas o seu momento e o que você quer destravar."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-champagne" type="submit" data-channel="whatsapp">Enviar pelo WhatsApp</button>
+            <button class="btn btn-ghost-light" type="submit" data-channel="email">Enviar por e-mail</button>
+          </div>
+          <p class="form-note" id="form-feedback" aria-live="polite">A mensagem abre pronta no canal escolhido. Você revisa antes de enviar.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <a class="footer-logo" href="#inicio" aria-label="Voltar ao início da Ordema">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M50 17 A23 23 0 1 0 50 47" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M20 25h13M17 32h17M20 39h13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+        <circle cx="52" cy="32" r="5" fill="#B49A67"/>
+      </svg>
+      <span class="logo-word">ordema<i style="font-style:normal;color:#B49A67">.</i></span>
+    </a>
+    <p>Ordema, estúdio de inovação, produto e IA. Do caos à direção.</p>
+    <p><a href="mailto:suzanafernandes@suzanafernandes.com">suzanafernandes@suzanafernandes.com</a></p>
+  </div>
+</footer>
+
+<nav class="sticky-cta" id="sticky-cta" aria-label="Ações rápidas">
+  <a class="s-wa" href="https://wa.me/5521999185691?text=Ol%C3%A1%2C%20Suzana.%20Quero%20conversar%20sobre%20a%20Ordema%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="s-diag" href="#contato" data-offer="Diagnóstico de Inovação">Entre em contato</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* topo e progresso */
+  var topbar = document.getElementById("topbar");
+  var progress = document.getElementById("progress");
+  function onScroll(){
+    var y = window.scrollY || 0;
+    topbar.classList.toggle("scrolled", y > 40);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* fragmentos que se organizam na hero */
+  var chaos = document.getElementById("chaos");
+  if (chaos){
+    var frags = [
+      {x:0,  y:6,  w:52, r:-14}, {x:9,  y:44, w:34, r:18},
+      {x:18, y:18, w:64, r:7},   {x:30, y:50, w:40, r:-9},
+      {x:42, y:10, w:30, r:22},  {x:52, y:40, w:58, r:-5},
+      {x:66, y:16, w:36, r:11},  {x:76, y:46, w:44, r:-16}
+    ];
+    frags.forEach(function(f, i){
+      var s = document.createElement("span");
+      s.style.left = f.x + "%";
+      s.style.top = f.y + "px";
+      s.style.width = f.w + "px";
+      s.style.transform = "rotate(" + f.r + "deg)";
+      s.style.opacity = ".45";
+      chaos.appendChild(s);
+      if (!reduced){
+        s.animate([
+          {transform:"rotate(" + f.r + "deg) translateY(0)", opacity:.45},
+          {transform:"rotate(0deg) translateY(" + (26 - f.y) + "px)", opacity:.9}
+        ], {duration:1600, delay:500 + i * 140, easing:"cubic-bezier(.22,.61,.21,1)", fill:"forwards"});
+      } else {
+        s.style.top = "26px"; s.style.transform = "rotate(0deg)"; s.style.opacity = ".9";
+      }
+    });
+    var dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.right = "2%";
+    dot.style.top = "21px";
+    chaos.appendChild(dot);
+  }
+
+  /* revelação na rolagem: o conteúdo já nasce visível;
+     ao entrar na tela, ele apenas se acomoda com suavidade */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced && Element.prototype.animate){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var delay = (parseInt(e.target.getAttribute("data-delay") || "0", 10)) * 110;
+        e.target.animate([
+          {opacity:0, transform:"translateY(24px)"},
+          {opacity:1, transform:"translateY(0)"}
+        ], {duration:850, delay:delay, easing:"cubic-bezier(.22,.61,.21,1)", fill:"backwards"});
+      });
+    }, {threshold:.1, rootMargin:"0px 0px -4% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* números com contagem sóbria */
+  function formatCount(el, value){
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var text = value.toFixed(decimals).replace(".", ",");
+    return (el.getAttribute("data-prefix") || "") + text + (el.getAttribute("data-suffix") || "");
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  function runCounter(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    if (reduced){ el.textContent = formatCount(el, target); return; }
+    var start = null, duration = 1500;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatCount(el, target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ runCounter(e.target); cio.unobserve(e.target); }
+      });
+    }, {threshold:.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(runCounter);
+  }
+
+  /* seletor de gargalo */
+  var gargalos = {
+    site: {
+      titulo: "Comece pela presença que vende.",
+      texto: "Se a visita chega e não vira conversa, o problema costuma ser mensagem, caminho até o contato ou falta de prova de autoridade. A frente de sites reorganiza narrativa, página e chamadas para transformar atenção em conversa qualificada.",
+      frente: "Frente indicada: Sites que vendem",
+      front: "sites"
+    },
+    produto: {
+      titulo: "Comece pela direção do produto.",
+      texto: "Ideia boa sem discovery e prioridade vira retrabalho. A frente de SaaS e aplicativos define problema, público, roadmap e métricas antes de investir pesado em desenvolvimento.",
+      frente: "Frente indicada: SaaS e aplicativos",
+      front: "produto"
+    },
+    operacao: {
+      titulo: "Comece enxergando a operação.",
+      texto: "Sem visibilidade, a equipe apaga incêndio. A frente de infraestrutura cria monitoramento e dashboards sob medida, como o Epiak, para agir antes do problema crescer.",
+      frente: "Frente indicada: Infraestrutura inteligente",
+      front: "infra"
+    },
+    prioridade: {
+      titulo: "Comece escolhendo o que importa.",
+      texto: "Quando tudo é prioridade, nada anda. O direcionamento estratégico mapeia gargalos, aplica critérios claros e entrega um plano de 90 dias que a equipe consegue executar.",
+      frente: "Frente indicada: Direcionamento estratégico",
+      front: "estrategia"
+    }
+  };
+  var gResult = document.getElementById("g-result");
+  var gChips = document.querySelectorAll(".g-chip");
+  function renderGargalo(key){
+    var g = gargalos[key];
+    if (!g || !gResult) return;
+    gResult.innerHTML =
+      '<h3></h3><p></p>' +
+      '<div class="g-meta"><span class="pill-tag"></span>' +
+      '<a class="g-link" href="#frentes">Ver esta frente</a>' +
+      '<a class="g-link" href="#contato">Conversar sobre o meu caso</a></div>';
+    gResult.querySelector("h3").textContent = g.titulo;
+    gResult.querySelector("p").textContent = g.texto;
+    gResult.querySelector(".pill-tag").textContent = g.frente;
+    gResult.querySelector(".g-link").setAttribute("data-front", g.front);
+    gResult.classList.remove("fade-swap");
+    void gResult.offsetWidth;
+    gResult.classList.add("fade-swap");
+    bindFrontLinks(gResult);
+  }
+  gChips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      gChips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      renderGargalo(chip.getAttribute("data-g"));
+    });
+  });
+  renderGargalo("site");
+
+  /* abas das frentes */
+  var tabs = document.querySelectorAll(".tab");
+  function selectFront(key, focusTab){
+    tabs.forEach(function(tab){
+      var active = tab.getAttribute("data-front") === key;
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (panel){
+        panel.hidden = !active;
+        if (active && !reduced){
+          panel.classList.remove("fade-swap");
+          void panel.offsetWidth;
+          panel.classList.add("fade-swap");
+        }
+      }
+      if (active && focusTab) tab.focus({preventScroll:true});
+    });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){ selectFront(tab.getAttribute("data-front"), false); });
+  });
+  function bindFrontLinks(scope){
+    (scope || document).querySelectorAll("[data-front]").forEach(function(link){
+      if (link.classList.contains("tab") || link.dataset.bound) return;
+      link.dataset.bound = "1";
+      link.addEventListener("click", function(){ selectFront(link.getAttribute("data-front"), false); });
+    });
+  }
+  bindFrontLinks(document);
+
+  /* ofertas preenchem o formulário */
+  var interest = document.getElementById("f-interesse");
+  document.querySelectorAll("[data-offer]").forEach(function(link){
+    link.addEventListener("click", function(){
+      var offer = link.getAttribute("data-offer");
+      if (interest){
+        for (var i = 0; i < interest.options.length; i++){
+          if (interest.options[i].text === offer){ interest.selectedIndex = i; break; }
+        }
+      }
+    });
+  });
+
+  /* CTA fixo some perto do contato */
+  var sticky = document.getElementById("sticky-cta");
+  var contact = document.getElementById("contato");
+  if (sticky && contact && "IntersectionObserver" in window){
+    var sio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ sticky.classList.toggle("hide", e.isIntersecting); });
+    }, {threshold:.08});
+    sio.observe(contact);
+  }
+
+  /* formulário monta a mensagem */
+  var form = document.getElementById("contact-form");
+  var feedback = document.getElementById("form-feedback");
+  if (form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var channel = (ev.submitter && ev.submitter.getAttribute("data-channel")) || "whatsapp";
+      var nome = document.getElementById("f-nome").value.trim();
+      var empresa = document.getElementById("f-empresa").value.trim();
+      var interesse = interest ? interest.value : "";
+      var mensagem = document.getElementById("f-mensagem").value.trim();
+
+      var linhas = ["Olá, Suzana. Quero conversar sobre a Ordema."];
+      if (nome) linhas.push("Meu nome é " + nome + (empresa ? ", da empresa " + empresa : "") + ".");
+      else if (empresa) linhas.push("Sou da empresa " + empresa + ".");
+      if (interesse) linhas.push("Tenho interesse em: " + interesse + ".");
+      if (mensagem) linhas.push("Onde está travando hoje: " + mensagem);
+      linhas.push("Podemos marcar uma conversa de 20 minutos?");
+      var texto = linhas.join("\n");
+
+      if (channel === "email"){
+        var assunto = "Ordema: " + (interesse || "quero conversar");
+        window.location.href = "mailto:suzanafernandes@suzanafernandes.com?subject=" +
+          encodeURIComponent(assunto) + "&body=" + encodeURIComponent(texto);
+        if (feedback) feedback.textContent = "Abrimos o seu e-mail com a mensagem pronta. É só revisar e enviar.";
+      } else {
+        window.open("https://wa.me/5521999185691?text=" + encodeURIComponent(texto), "_blank", "noopener");
+        if (feedback) feedback.textContent = "Abrimos o WhatsApp com a mensagem pronta. É só revisar e enviar.";
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
